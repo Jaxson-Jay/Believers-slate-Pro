@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- iPad & iOS Standalone PWA Viewport Setup -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Believers Slate" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <title>BELIEVERS SLATE PRO — Digital Cinema Clapperboard</title>
+
+  <!-- Inline SVG App Icon for iPad Home Screen (100% Offline) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0b0e'/%3E%3Crect x='22' y='72' width='136' height='84' rx='12' fill='%2313161c' stroke='%232e3542' stroke-width='4'/%3E%3Cpath d='M22 66 L158 46 L158 68 L22 88 Z' fill='%23f8fafc'/%3E%3Cpath d='M48 62 L68 59 L56 83 L36 86 Z M88 56 L108 53 L96 77 L76 80 Z M128 50 L148 47 L136 71 L116 74 Z' fill='%230a0b0e'/%3E%3Ccircle cx='34' cy='76' r='4' fill='%2310b981'/%3E%3Ctext x='90' y='125' font-family='-apple-system,sans-serif' font-weight='800' font-size='26' fill='%2310b981' text-anchor='middle' letter-spacing='2'%3ESLATE%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE RESET (100% OFFLINE SYSTEM FONTS)
+    ========================================================================= */
+    :root {
+      --bg-obsidian: #0a0b0e;
+      --bg-panel: #13161c;
+      --bg-panel-elevated: #191d26;
+      --bg-input: #0e1015;
+      --border-subtle: #242934;
+      --border-strong: #323949;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-emerald: #10b981;
+      --accent-emerald-glow: rgba(16, 185, 129, 0.35);
+      --accent-amber: #f59e0b;
+      --accent-red: #ff1e2d;
+      --accent-red-glow: rgba(255, 30, 45, 0.55);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, "Cascadia Mono", Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 60%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.008) 0px, rgba(255,255,255,0.008) 1px, transparent 1px, transparent 3px);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      user-select: none;
+      -webkit-user-select: none;
+      overscroll-behavior: none;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       2. FULL-EDGE RED RECORDING BORDER OVERLAY
+    ========================================================================= */
+    #rec-border-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      border: 6px solid transparent;
+      box-shadow: inset 0 0 0 transparent;
+      opacity: 0;
+      transition: opacity 0.14s ease-out;
+    }
+
+    body.is-recording #rec-border-overlay {
+      opacity: 1;
+      border-color: var(--accent-red);
+      box-shadow: inset 0 0 28px var(--accent-red-glow), inset 0 0 8px rgba(255, 30, 45, 0.75);
+      animation: recBorderPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes recBorderPulse {
+      0%, 100% {
+        box-shadow: inset 0 0 28px rgba(255, 30, 45, 0.58), inset 0 0 8px rgba(255, 30, 45, 0.8);
+        border-color: #ff1e2d;
+      }
+      50% {
+        box-shadow: inset 0 0 16px rgba(255, 30, 45, 0.30), inset 0 0 4px rgba(255, 30, 45, 0.45);
+        border-color: #d91422;
+      }
+    }
+
+    /* 1-Frame White Sync Flash */
+    #sync-flash {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 9995;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.04s linear;
+    }
+    #sync-flash.active {
+      opacity: 0.96;
+      transition: none;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 9998;
+      background: rgba(19, 22, 28, 0.95);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #ecfdf5;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    /* Alarm Alert Banner */
+    #alarm-banner {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 560px);
+      z-index: 9999;
+      background: linear-gradient(135deg, #271a08, #191d26);
+      border: 2px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+    }
+    #alarm-banner.show {
+      display: flex;
+    }
+
+    /* =========================================================================
+       3. MAIN SLATE SHELL (100dvh x 100vw, SAFE AREA AWARE)
+    ========================================================================= */
+    .slate-shell {
+      width: 100%;
+      height: 100dvh;
+      padding:
+        max(10px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 1.1vh, 12px);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================================
+       4. TOP CLAPPER BAR WITH 3-BOLT METALLIC HINGE
+    ========================================================================= */
+    .clapper-header {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(8px, 1.2vw, 14px);
+      height: clamp(60px, 10.5vh, 84px);
+      flex-shrink: 0;
+    }
+
+    .clapper-stick-wrap {
+      position: relative;
+      flex: 1;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .clapper-stick-wrap:active {
+      transform: scale(0.995);
+    }
+
+    .clapper-arm {
+      width: 100%;
+      height: calc(50% - 2px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .clapper-arm-top {
+      border-radius: 6px 6px 2px 2px;
+      background: repeating-linear-gradient(-55deg, #f8fafc 0px, #f8fafc 24px, #0d1016 24px, #0d1016 48px);
+      transform-origin: 20px 100%;
+      transform: rotate(-10deg);
+      transition: transform 0.07s cubic-bezier(0.2, 0.9, 0.3, 1);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .clapper-arm-top.clapped {
+      transform: rotate(0deg);
+    }
+    .clapper-arm-bottom {
+      border-radius: 2px 2px 6px 6px;
+      background: repeating-linear-gradient(55deg, #f8fafc 0px, #f8fafc 24px, #0d1016 24px, #0d1016 48px);
+      margin-top: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3-Bolt Metallic Hinge */
+    .clapper-hinge {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      width: clamp(42px, 5vw, 56px);
+      height: calc(100% - 12px);
+      background: linear-gradient(145deg, #333b4a, #171b24 65%, #0d1016);
+      border: 1px solid #4b5568;
+      border-radius: 8px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.65);
+    }
+    .hinge-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .hinge-row.center {
+      justify-content: center;
+    }
+    .hinge-bolt {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e2e8f0, #64748b 70%, #1e293b);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 1px 2px rgba(0,0,0,0.8);
+    }
+
+    .btn-tap-clap {
+      width: clamp(120px, 19vw, 210px);
+      background: linear-gradient(180deg, #1b202b, #12151c);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 0.15s, transform 0.08s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-tap-clap:hover {
+      border-color: var(--accent-emerald);
+    }
+    .btn-tap-clap:active {
+      transform: scale(0.97);
+    }
+    .btn-tap-clap .clap-title {
+      font-size: clamp(13px, 1.8vw, 19px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+    .btn-tap-clap .clap-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+    }
+    body.is-recording .btn-tap-clap {
+      border-color: var(--accent-red);
+      background: linear-gradient(180deg, #2b1216, #190c0f);
+    }
+    body.is-recording .btn-tap-clap .clap-sub {
+      color: #ff6b75;
+    }
+
+    /* =========================================================================
+       5. METADATA GRID (PRODUCTION, DIRECTOR, CAMERA, DATE, FPS, PILLS)
+    ========================================================================= */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(6px, 0.9vh, 10px);
+      flex-shrink: 0;
+    }
+
+    .field-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: clamp(6px, 0.9vh, 10px) clamp(10px, 1.2vw, 14px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color 0.15s;
+    }
+    .field-card:focus-within {
+      border-color: var(--accent-emerald);
+    }
+
+    .field-label {
+      font-size: clamp(9px, 1.1vw, 11px);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: clamp(13px, 1.6vw, 17px);
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .field-select {
+      background-color: var(--bg-panel);
+      cursor: pointer;
+    }
+    .field-input[type="date"] {
+      color-scheme: dark;
+      text-transform: none;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.4vw, 15px);
+    }
+
+    /* Grid spans (Landscape Default) */
+    .span-prod { grid-column: span 5; }
+    .span-dir  { grid-column: span 4; }
+    .span-file { grid-column: span 3; }
+    .span-cam  { grid-column: span 4; }
+    .span-date { grid-column: span 3; }
+    .span-fps  { grid-column: span 2; }
+    .span-pills { grid-column: span 3; justify-content: space-between; gap: 6px; }
+
+    .pill-toggle {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      font-size: clamp(10px, 1.2vw, 12px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .pill-toggle:active {
+      transform: scale(0.96);
+    }
+    .pill-toggle.pill-amber {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    /* =========================================================================
+       6. BIG 3-COLUMN SCENE / TAKE / ROLL TILES
+    ========================================================================= */
+    .str-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(6px, 1vw, 12px);
+      flex-shrink: 0;
+    }
+
+    .str-tile {
+      background: linear-gradient(180deg, #161a22, #11141a);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: clamp(6px, 1.1vh, 12px) clamp(8px, 1.2vw, 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .str-label {
+      font-size: clamp(10px, 1.1vw, 12px);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+    }
+    .str-controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .str-step {
+      width: clamp(30px, 3.8vw, 42px);
+      height: clamp(30px, 3.8vw, 42px);
+      border-radius: var(--radius-sm);
+      background: #1d222d;
+      border: 1px solid var(--border-strong);
+      color: #cbd5e1;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.12s, transform 0.08s;
+    }
+    .str-step:active {
+      transform: scale(0.92);
+      background: #283040;
+    }
+    .str-input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: clamp(26px, 4.5vw, 54px);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    /* =========================================================================
+       7. MASSIVE GLOWING OLED TIMECODE PANEL
+    ========================================================================= */
+    .timecode-panel {
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 50%, #141923, #0c0e13);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(8px, 1.4vh, 16px) clamp(12px, 2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    body.is-recording .timecode-panel {
+      border-color: rgba(255, 30, 45, 0.45);
+      background: radial-gradient(circle at 50% 50%, #1f1014, #0c0d11);
+    }
+
+    .tc-top-bar {
+      position: absolute;
+      top: clamp(8px, 1.2vh, 14px);
+      left: clamp(12px, 1.6vw, 20px);
+      right: clamp(12px, 1.6vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(10px, 1.2vw, 13px);
+    }
+
+    .tc-clock-info {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tc-clock-info strong {
+      color: var(--text-primary);
+    }
+
+    .tc-status-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rec-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    body.is-recording .rec-indicator {
+      color: var(--accent-red);
+    }
+    body.is-recording .rec-dot {
+      background: var(--accent-red);
+      box-shadow: 0 0 10px var(--accent-red);
+      animation: recDotBlink 0.9s infinite;
+    }
+    @keyframes recDotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .tc-digits {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: clamp(42px, 9.5vw, 108px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #ecfdf5;
+      text-shadow: 0 0 24px var(--accent-emerald-glow), 0 0 4px rgba(255, 255, 255, 0.3);
+      margin-top: 8px;
+    }
+    body.is-recording .tc-digits {
+      color: #fff1f2;
+      text-shadow: 0 0 26px rgba(255, 30, 45, 0.55), 0 0 4px rgba(255, 255, 255, 0.3);
+    }
+
+    .tc-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 1.1vw, 11px);
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       8. DIALOGUE & BOUNCE QUICK PREVIEW STRIP
+    ========================================================================= */
+    .prep-strip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .prep-strip:hover {
+      border-color: var(--accent-amber);
+    }
+    .prep-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .prep-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prep-text {
+      font-size: clamp(11px, 1.3vw, 13px);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .prep-bounce-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       9. BOTTOM ACTION DOCK
+    ========================================================================= */
+    .action-dock {
+      display: grid;
+      grid-template-columns: 1.5fr 1.3fr 0.7fr 1.1fr;
+      gap: clamp(6px, 1vw, 12px);
+      height: clamp(54px, 8.5vh, 72px);
+      flex-shrink: 0;
+    }
+
+    .dock-btn {
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: clamp(12px, 1.5vw, 16px);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    }
+    .dock-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-start {
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid var(--accent-emerald);
+      color: #ecfdf5;
+    }
+    .btn-start:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-stop {
+      background: rgba(255, 30, 45, 0.14);
+      border: 2px solid var(--accent-red);
+      color: #fff1f2;
+    }
+    .btn-stop:hover {
+      background: rgba(255, 30, 45, 0.24);
+    }
+
+    .btn-reset {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: clamp(11px, 1.3vw, 14px);
+    }
+    .btn-reset:hover {
+      color: #ffffff;
+    }
+
+    .btn-hub {
+      background: linear-gradient(180deg, #1b202c, #13161c);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      position: relative;
+    }
+    .btn-hub:hover {
+      border-color: var(--accent-emerald);
+    }
+    .hub-count-badge {
+      background: var(--accent-emerald);
+      color: #052e16;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       10. PORTRAIT ORIENTATION ADAPTATION (iPad Vertical & Phones)
+    ========================================================================= */
+    @media (orientation: portrait) {
+      .slate-shell {
+        gap: clamp(8px, 1.3vh, 14px);
+      }
+      .clapper-header {
+        height: clamp(64px, 8.5vh, 84px);
+      }
+      .span-prod  { grid-column: span 12; }
+      .span-dir   { grid-column: span 6; }
+      .span-file  { grid-column: span 6; }
+      .span-cam   { grid-column: span 6; }
+      .span-date  { grid-column: span 6; }
+      .span-fps   { grid-column: span 5; }
+      .span-pills { grid-column: span 7; }
+
+      .str-tile {
+        padding: clamp(10px, 1.6vh, 18px) 8px;
+      }
+      .str-input {
+        font-size: clamp(28px, 6.5vw, 52px);
+      }
+      .tc-digits {
+        font-size: clamp(46px, 13vw, 96px);
+      }
+      .action-dock {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        height: clamp(104px, 14vh, 132px);
+      }
+    }
+
+    /* =========================================================================
+       11. PRODUCTION HUB MODAL (4 TABS)
+    ========================================================================= */
+    .hub-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(5, 6, 9, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+    }
+    .hub-overlay.open {
+      display: flex;
+    }
+
+    .hub-modal {
+      width: 100%;
+      max-width: 1040px;
+      height: 100%;
+      max-height: 88dvh;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .hub-header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .hub-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+    .hub-title span {
+      color: var(--accent-emerald);
+    }
+    .hub-close {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: #1f2430;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* 4-Tab Bar */
+    .hub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #0f1217;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .hub-tab {
+      padding: 11px 6px;
+      font-size: clamp(11px, 1.4vw, 13px);
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      text-align: center;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .hub-tab.active {
+      color: var(--accent-emerald);
+      border-bottom-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .hub-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-pane.active {
+      display: flex;
+    }
+
+    /* Reusable Hub UI Elements */
+    .hub-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hub-card-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+    }
+    .hub-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .hub-input, .hub-textarea, .hub-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #ffffff;
+      outline: none;
+    }
+    .hub-input:focus, .hub-textarea:focus, .hub-select:focus {
+      border-color: var(--accent-emerald);
+    }
+    .hub-textarea {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #1d222d;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .btn-sm.primary {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #052e16;
+    }
+    .btn-sm.amber {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+    .btn-sm.danger {
+      background: rgba(255, 30, 45, 0.15);
+      border-color: rgba(255, 30, 45, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Shot Log Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+    table.log-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    table.log-table th {
+      background: #151922;
+      color: var(--accent-emerald);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    table.log-table td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(36, 41, 52, 0.6);
+      vertical-align: middle;
+    }
+    .mono { font-family: var(--font-mono); }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(36, 41, 52, 0.6);
+    }
+    .switch-row:last-child { border-bottom: none; }
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FULL-EDGE RED RECORDING BORDER -->
+  <div id="rec-border-overlay" aria-hidden="true"></div>
+
+  <!-- 1-FRAME SYNC FLASH -->
+  <div id="sync-flash" aria-hidden="true"></div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-msg">Ready</span>
+  </div>
+
+  <!-- ALARM ALERT BANNER -->
+  <div id="alarm-banner" role="alert">
+    <div>
+      <div style="font-size:11px;font-weight:800;color:#fcd34d;letter-spacing:0.1em;text-transform:uppercase;">SHOOT ALARM</div>
+      <div id="alarm-banner-text" style="font-size:15px;font-weight:700;color:#fff;margin-top:2px;">Alarm Triggered</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button id="btn-alarm-snooze" class="btn-sm amber" type="button">Snooze 5m</button>
+      <button id="btn-alarm-dismiss" class="btn-sm primary" type="button">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN SLATE SHELL ==================== -->
+  <main class="slate-shell">
+
+    <!-- 1. TOP CLAPPER BAR -->
+    <header class="clapper-header">
+      <div id="clapper-trigger" class="clapper-stick-wrap" role="button" tabindex="0" aria-label="Tap Clapperboard to Clap">
+        <div id="clapper-top-arm" class="clapper-arm clapper-arm-top"></div>
+        <div class="clapper-arm clapper-arm-bottom"></div>
+        <!-- 3-Bolt Metallic Hinge -->
+        <div class="clapper-hinge">
+          <div class="hinge-row">
+            <span class="hinge-bolt"></span>
+            <span class="hinge-bolt"></span>
+          </div>
+          <div class="hinge-row center">
+            <span class="hinge-bolt"></span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-tap-clap" class="btn-tap-clap" type="button">
+        <span class="clap-title">TAP TO CLAP</span>
+        <span id="clap-sub-label" class="clap-sub">SYNC &amp; START</span>
+      </button>
+    </header>
+
+    <!-- 2. METADATA GRID -->
+    <section class="meta-grid">
+      <div class="field-card span-prod">
+        <label class="field-label" for="in-prod">PROD</label>
+        <input id="in-prod" class="field-input" type="text" value="BELIEVERS PRODUCTION" />
+      </div>
+
+      <div class="field-card span-dir">
+        <label class="field-label" for="in-dir">DIR</label>
+        <input id="in-dir" class="field-input" type="text" value="JAXSON_JAY" />
+      </div>
+
+      <div class="field-card span-file">
+        <label class="field-label" for="sel-file">DAY</label>
+        <select id="sel-file" class="field-select"></select>
+      </div>
+
+      <div class="field-card span-cam">
+        <label class="field-label" for="in-cam">CAM</label>
+        <input id="in-cam" class="field-input" type="text" value="A-CAM · Z8" />
+      </div>
+
+      <div class="field-card span-date">
+        <label class="field-label" for="in-date">DATE</label>
+        <input id="in-date" class="field-input" type="date" />
+      </div>
+
+      <div class="field-card span-fps">
+        <label class="field-label" for="sel-fps">FPS</label>
+        <select id="sel-fps" class="field-select">
+          <option value="23.976">23.976</option>
+          <option value="24" selected>24</option>
+          <option value="25">25</option>
+          <option value="29.97">29.97</option>
+          <option value="30">30</option>
+          <option value="50">50</option>
+          <option value="60">60</option>
+          <option value="120">120</option>
+        </select>
+      </div>
+
+      <div class="field-card span-pills">
+        <button id="pill-int-ext" class="pill-toggle" type="button">INT</button>
+        <button id="pill-day-night" class="pill-toggle pill-amber" type="button">DAY</button>
+      </div>
+    </section>
+
+    <!-- 3. BIG 3-COLUMN SCENE / TAKE / ROLL -->
+    <section class="str-grid">
+      <!-- SCENE -->
+      <div class="str-tile">
+        <span class="str-label">SCENE</span>
+        <div class="str-controls">
+          <button class="str-step" type="button" data-step="scene" data-dir="-1">−</button>
+          <input id="in-scene" class="str-input" type="text" value="1A" />
+          <button class="str-step" type="button" data-step="scene" data-dir="1">+</button>
+        </div>
+      </div>
+
+      <!-- TAKE -->
+      <div class="str-tile">
+        <span class="str-label">TAKE</span>
+        <div class="str-controls">
+          <button class="str-step" type="button" data-step="take" data-dir="-1">−</button>
+          <input id="in-take" class="str-input" type="number" min="1" value="1" />
+          <button class="str-step" type="button" data-step="take" data-dir="1">+</button>
+        </div>
+      </div>
+
+      <!-- ROLL -->
+      <div class="str-tile">
+        <span class="str-label">ROLL</span>
+        <div class="str-controls">
+          <button class="str-step" type="button" data-step="roll" data-dir="-1">−</button>
+          <input id="in-roll" class="str-input" type="text" value="A001" />
+          <button class="str-step" type="button" data-step="roll" data-dir="1">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MASSIVE GLOWING OLED TIMECODE -->
+    <section class="timecode-panel">
+      <div class="tc-top-bar">
+        <div class="tc-clock-info">
+          <span>START:</span>
+          <strong id="disp-start-clock">--:--:--</strong>
+        </div>
+        <div class="tc-status-right">
+          <div class="rec-indicator">
+            <span class="rec-dot"></span>
+            <span>REC</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tc-display" class="tc-digits">00:00:00:00</div>
+      <div class="tc-sub">HH : MM : SS : FR</div>
+    </section>
+
+    <!-- 5. DIALOGUE & BOUNCE QUICK PREVIEW STRIP -->
+    <section id="prep-preview-strip" class="prep-strip" title="Tap to edit Scene Dialogue & Bounce">
+      <div class="prep-strip-left">
+        <span class="prep-badge">PREP</span>
+        <span id="strip-dialogue" class="prep-text">Tap to set upcoming Dialogue &amp; Audio cue...</span>
+      </div>
+      <span id="strip-bounce" class="prep-bounce-tag">White Bounce</span>
+    </section>
+
+    <!-- 6. BOTTOM ACTION DOCK -->
+    <footer class="action-dock">
+      <button id="btn-start" class="dock-btn btn-start" type="button">
+        <span>●</span>
+        <span>CLAP / START</span>
+      </button>
+
+      <button id="btn-stop" class="dock-btn btn-stop" type="button">
+        <span>■</span>
+        <span>STOP &amp; LOG</span>
+      </button>
+
+      <button id="btn-reset" class="dock-btn btn-reset" type="button">RESET</button>
+
+      <button id="btn-open-hub" class="dock-btn btn-hub" type="button">
+        <span>HUB</span>
+        <span id="hub-log-count" class="hub-count-badge">0</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ==================== PRODUCTION HUB MODAL (4 TABS) ==================== -->
+  <div id="hub-overlay" class="hub-overlay" role="dialog" aria-modal="true" aria-label="Production Hub">
+    <div class="hub-modal">
+      <div class="hub-header">
+        <div class="hub-title">BELIEVERS <span>PRODUCTION HUB</span></div>
+        <button id="btn-close-hub" class="hub-close" type="button">Close ✕</button>
+      </div>
+
+      <nav class="hub-tabs">
+        <button class="hub-tab active" data-tab="tab-logs" type="button">1. Files &amp; Logs</button>
+        <button class="hub-tab" data-tab="tab-prep" type="button">2. Scene Prep</button>
+        <button class="hub-tab" data-tab="tab-vault" type="button">3. Patch Vault</button>
+        <button class="hub-tab" data-tab="tab-alarms" type="button">4. Alarms &amp; Settings</button>
+      </nav>
+
+      <div class="hub-body">
+
+        <!-- TAB 1: FILES & LOGS -->
+        <div id="tab-logs" class="tab-pane active">
+          <div class="hub-card">
+            <div class="hub-card-title">Shoot Day / Program Files</div>
+            <div class="hub-row">
+              <input id="new-file-name" class="hub-input" style="flex:1;min-width:160px;" type="text" placeholder="e.g. Day 02 - Outdoor Night" />
+              <input id="new-file-date" class="hub-input" type="date" style="color-scheme:dark;" />
+              <button id="btn-create-file" class="btn-sm primary" type="button">+ New File</button>
+            </div>
+            <div id="files-pill-list" class="hub-row"></div>
+          </div>
+
+          <div class="hub-card">
+            <div class="hub-row" style="justify-content:space-between;">
+              <div>
+                <div class="hub-card-title" id="active-file-heading">Day 01 - Main Shoot</div>
+                <div id="active-file-sub" style="font-size:12px;color:var(--text-secondary);margin-top:2px;">0 takes logged</div>
+              </div>
+              <div class="hub-row">
+                <button id="btn-exp-csv" class="btn-sm primary" type="button">Export CSV</button>
+                <button id="btn-exp-txt" class="btn-sm" type="button">Export TXT</button>
+                <button id="btn-copy-log" class="btn-sm" type="button">Copy Log</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="log-table">
+                <thead>
+                  <tr>
+                    <th>★</th>
+                    <th>Sc / Tk / Roll</th>
+                    <th>Cam</th>
+                    <th>FPS</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Duration</th>
+                    <th>Notes</th>
+                    <th>Del</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SCENE PREP (DIALOGUE & BOUNCE) -->
+        <div id="tab-prep" class="tab-pane">
+          <div class="hub-card">
+            <div class="hub-card-title">Active Scene Dialogue &amp; Bounce Cues</div>
+            <div class="hub-row">
+              <label style="font-size:12px;color:var(--text-secondary);">Lighting Bounce:</label>
+              <select id="prep-bounce-sel" class="hub-select">
+                <option value="White Bounce">White Bounce</option>
+                <option value="Silver Bounce">Silver Bounce</option>
+                <option value="Gold Bounce">Gold Bounce</option>
+                <option value="Negative Fill">Negative Fill</option>
+                <option value="1/2 Silk Diff">1/2 Silk Diff</option>
+                <option value="Custom">Custom</option>
+              </select>
+              <input id="prep-bounce-custom" class="hub-input" style="flex:1;min-width:140px;" type="text" placeholder="Custom bounce / lighting note..." />
+            </div>
+            <input id="prep-audio-cue" class="hub-input" type="text" placeholder="Audio Cue (e.g. Boom + Lav Ch1, Room Tone needed)" />
+            <textarea id="prep-dialogue-text" class="hub-textarea" placeholder="Enter key dialogue line or action beat for this scene..."></textarea>
+            <div class="hub-row">
+              <button id="btn-save-preset" class="btn-sm primary" type="button">+ Save to Scene Script List</button>
+            </div>
+          </div>
+
+          <div class="hub-card">
+            <div class="hub-card-title">Saved Scene Script List (1-Tap Load to Slate)</div>
+            <div id="scene-presets-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PATCH VAULT (ZERO-DATA-LOSS) -->
+        <div id="tab-vault" class="tab-pane">
+          <div class="hub-card">
+            <div class="hub-card-title">Zero-Data-Loss Backup &amp; iPad Files Export</div>
+            <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
+              Every logged take or file update automatically saves a timestamped JSON patch into <strong>IndexedDB</strong> (mirrored to localStorage). Save a full backup anytime directly to your iPad's <strong>Files</strong> app.
+            </p>
+            <div class="hub-row">
+              <button id="btn-backup-ipad" class="btn-sm primary" type="button">Save Full Backup to iPad Files (.json)</button>
+              <button id="btn-import-trigger" class="btn-sm amber" type="button">Import Backup (.json)</button>
+              <input id="import-file-input" type="file" accept=".json,application/json" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="hub-card">
+            <div class="hub-card-title">Auto-Saved Patch Snapshots (IndexedDB)</div>
+            <div id="vault-snapshots-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ALARMS & SETTINGS -->
+        <div id="tab-alarms" class="tab-pane">
+          <div class="hub-card">
+            <div class="hub-card-title">Shoot Alarms &amp; Quick Countdowns</div>
+            <div class="hub-row">
+              <input id="alarm-label" class="hub-input" style="flex:1;min-width:140px;" type="text" placeholder="e.g. Golden Hour / Pack Up" />
+              <input id="alarm-time" class="hub-input" type="time" style="color-scheme:dark;" />
+              <button id="btn-add-clock-alarm" class="btn-sm primary" type="button">+ Set Clock Alarm</button>
+            </div>
+            <div class="hub-row">
+              <span style="font-size:12px;color:var(--text-secondary);">Quick Countdown:</span>
+              <button class="btn-sm amber quick-cd" data-mins="5" type="button">+5 min</button>
+              <button class="btn-sm amber quick-cd" data-mins="15" type="button">+15 min</button>
+              <button class="btn-sm amber quick-cd" data-mins="30" type="button">+30 min</button>
+            </div>
+            <div id="alarms-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <div class="hub-card">
+            <div class="hub-card-title">Slate Hardware Settings</div>
+            <label class="switch-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Clap Sound (Web Audio 'TAK!')</div>
+                <div style="font-size:11px;color:var(--text-secondary);">100% offline synthesized wooden clap</div>
+              </div>
+              <input id="set-sound" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">1-Frame White Sync Flash</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Brief white flash on clap for timeline sync</div>
+              </div>
+              <input id="set-flash" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Auto-Increment Take</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Automatically advance Take # on Stop &amp; Log</div>
+              </div>
+              <input id="set-autotake" type="checkbox" />
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. STATE & STORAGE (localStorage + IndexedDB Patch Vault)
+      ----------------------------------------------------------------------- */
+      const LS_KEY = 'believers_slate_pro_v2';
+      const IDB_NAME = 'BelieversSlateVaultDB';
+      const IDB_STORE = 'patches';
+
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      const initFileId = 'day_' + Date.now();
+      const defaultState = {
+        slate: {
+          production: 'BELIEVERS PRODUCTION',
+          director: 'JAXSON_JAY',
+          camera: 'A-CAM · Z8',
+          scene: '1A',
+          take: 1,
+          roll: 'A001',
+          date: todayISO(),
+          fps: 24,
+          intExt: 'INT',
+          dayNight: 'DAY'
+        },
+        prep: {
+          bounce: 'White Bounce',
+          bounceCustom: '',
+          audioCue: '',
+          dialogue: ''
+        },
+        presets: [],
+        alarms: [],
+        settings: {
+          soundOn: true,
+          syncFlash: true,
+          autoIncrementTake: true
+        },
+        activeFileId: initFileId,
+        files: [
+          { id: initFileId, name: 'Day 01 - Main Shoot', date: todayISO(), logs: [] }
+        ]
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const p = JSON.parse(raw);
+          if (!p.files || !p.files.length) return structuredClone(defaultState);
+          return {
+            slate: { ...defaultState.slate, ...(p.slate || {}) },
+            prep: { ...defaultState.prep, ...(p.prep || {}) },
+            presets: Array.isArray(p.presets) ? p.presets : [],
+            alarms: Array.isArray(p.alarms) ? p.alarms : [],
+            settings: { ...defaultState.settings, ...(p.settings || {}) },
+            activeFileId: p.activeFileId || p.files[0].id,
+            files: p.files
+          };
+        } catch (e) {
+          console.error('State load error:', e);
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState(createPatchReason) {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.error('localStorage save error:', e);
+        }
+        if (createPatchReason) {
+          savePatchToIDB(createPatchReason);
+        }
+      }
+
+      function getActiveFile() {
+        let f = state.files.find(x => x.id === state.activeFileId);
+        if (!f) {
+          f = state.files[0];
+          state.activeFileId = f.id;
+        }
+        return f;
+      }
+
+      /* IndexedDB Patch Vault */
+      let idb = null;
+      function openVaultDB() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      async function savePatchToIDB(reason) {
+        try {
+          const db = idb || await openVaultDB();
+          if (!db) return;
+          const now = new Date();
+          const stamp = `${todayISO()}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}-${String(now.getSeconds()).padStart(2,'0')}`;
+          const patch = {
+            id: 'PATCH_' + Date.now(),
+            filename: `PATCH_${stamp}.json`,
+            timestamp: now.toLocaleString(),
+            reason: reason,
+            data: structuredClone(state)
+          };
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(patch);
+        } catch (e) {
+          console.error('IDB patch error:', e);
+        }
+      }
+
+      async function getAllPatches() {
+        try {
+          const db = idb || await openVaultDB();
+          if (!db) return [];
+          return new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).getAll();
+            req.onsuccess = () => resolve((req.result || []).reverse().slice(0, 25));
+            req.onerror = () => resolve([]);
+          });
+        } catch {
+          return [];
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         2. DOM ELEMENTS
+      ----------------------------------------------------------------------- */
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        syncFlash: $('sync-flash'),
+        toast: $('toast'),
+        toastMsg: $('toast-msg'),
+        alarmBanner: $('alarm-banner'),
+        alarmBannerText: $('alarm-banner-text'),
+        btnAlarmSnooze: $('btn-alarm-snooze'),
+        btnAlarmDismiss: $('btn-alarm-dismiss'),
+
+        clapperTrigger: $('clapper-trigger'),
+        clapperTopArm: $('clapper-top-arm'),
+        btnTapClap: $('btn-tap-clap'),
+        clapSubLabel: $('clap-sub-label'),
+
+        inProd: $('in-prod'),
+        inDir: $('in-dir'),
+        selFile: $('sel-file'),
+        inCam: $('in-cam'),
+        inDate: $('in-date'),
+        selFps: $('sel-fps'),
+        pillIntExt: $('pill-int-ext'),
+        pillDayNight: $('pill-day-night'),
+        inScene: $('in-scene'),
+        inTake: $('in-take'),
+        inRoll: $('in-roll'),
+
+        dispStartClock: $('disp-start-clock'),
+        tcDisplay: $('tc-display'),
+        prepPreviewStrip: $('prep-preview-strip'),
+        stripDialogue: $('strip-dialogue'),
+        stripBounce: $('strip-bounce'),
+
+        btnStart: $('btn-start'),
+        btnStop: $('btn-stop'),
+        btnReset: $('btn-reset'),
+        btnOpenHub: $('btn-open-hub'),
+        hubLogCount: $('hub-log-count'),
+
+        hubOverlay: $('hub-overlay'),
+        btnCloseHub: $('btn-close-hub'),
+
+        newFileName: $('new-file-name'),
+        newFileDate: $('new-file-date'),
+        btnCreateFile: $('btn-create-file'),
+        filesPillList: $('files-pill-list'),
+        activeFileHeading: $('active-file-heading'),
+        activeFileSub: $('active-file-sub'),
+        logsTbody: $('logs-tbody'),
+        btnExpCsv: $('btn-exp-csv'),
+        btnExpTxt: $('btn-exp-txt'),
+        btnCopyLog: $('btn-copy-log'),
+
+        prepBounceSel: $('prep-bounce-sel'),
+        prepBounceCustom: $('prep-bounce-custom'),
+        prepAudioCue: $('prep-audio-cue'),
+        prepDialogueText: $('prep-dialogue-text'),
+        btnSavePreset: $('btn-save-preset'),
+        scenePresetsList: $('scene-presets-list'),
+
+        btnBackupIpad: $('btn-backup-ipad'),
+        btnImportTrigger: $('btn-import-trigger'),
+        importFileInput: $('import-file-input'),
+        vaultSnapshotsList: $('vault-snapshots-list'),
+
+        alarmLabel: $('alarm-label'),
+        alarmTime: $('alarm-time'),
+        btnAddClockAlarm: $('btn-add-clock-alarm'),
+        alarmsList: $('alarms-list'),
+        setSound: $('set-sound'),
+        setFlash: $('set-flash'),
+        setAutotake: $('set-autotake')
+      };
+
+      /* -----------------------------------------------------------------------
+         3. TOAST & WEB AUDIO SYNTHESIS (CLAP + ALARM CHIME)
+      ----------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastMsg.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
+      }
+
+      let audioCtx = null;
+      function getAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playClapSound() {
+        if (!state.settings.soundOn) return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Sharp wooden snap noise burst
+          const len = Math.floor(ctx.sampleRate * 0.085);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4);
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1750, now);
+          bp.Q.setValueAtTime(1.3, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(1.7, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+
+          noise.connect(bp);
+          bp.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+
+          // Woody body 'TAK!'
+          const osc = ctx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(430, now);
+          osc.frequency.exponentialRampToValueAtTime(135, now + 0.045);
+
+          const og = ctx.createGain();
+          og.gain.setValueAtTime(0.95, now);
+          og.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+          osc.connect(og);
+          og.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } catch (e) {
+          console.error('Clap audio error:', e);
+        }
+      }
+
+      function playAlarmChime() {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [880, 1174.66, 1318.51].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            g.gain.setValueAtTime(0.25, now + idx * 0.16);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.45);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.46);
+          });
+        } catch (e) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         4. CLAPPERBOARD, RED RECORDING BORDER & TIMECODE ENGINE
+      ----------------------------------------------------------------------- */
+      let isRecording = false;
+      let startPerf = 0;
+      let startClock = null;
+      let rafId = null;
+
+      function fmtClock(d) {
+        if (!d) return '--:--:--';
+        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      }
+
+      function fmtTC(ms, fps) {
+        const totalSec = Math.floor(ms / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        const efps = Math.round(Number(fps) || 24);
+        const fr = Math.min(efps - 1, Math.floor(((ms % 1000) / 1000) * efps));
+        return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}:${String(fr).padStart(2,'0')}`;
+      }
+
+      function tickTC() {
+        if (!isRecording) return;
+        el.tcDisplay.textContent = fmtTC(performance.now() - startPerf, state.slate.fps);
+        rafId = requestAnimationFrame(tickTC);
+      }
+
+      function triggerClapVisuals() {
+        el.clapperTopArm.classList.add('clapped');
+        setTimeout(() => el.clapperTopArm.classList.remove('clapped'), 210);
+        if (state.settings.syncFlash) {
+          el.syncFlash.classList.add('active');
+          setTimeout(() => el.syncFlash.classList.remove('active'), 42);
+        }
+      }
+
+      function startClap() {
+        playClapSound();
+        triggerClapVisuals();
+
+        if (!isRecording) {
+          isRecording = true;
+          document.body.classList.add('is-recording');
+          el.clapSubLabel.textContent = 'RECORDING';
+          startPerf = performance.now();
+          startClock = new Date();
+          el.dispStartClock.textContent = fmtClock(startClock);
+          tickTC();
+        } else {
+          showToast('Sync / Tail Clap Triggered');
+        }
+      }
+
+      function stopAndLog() {
+        if (!isRecording) {
+          showToast('Not currently recording');
+          return;
+        }
+        const elapsed = performance.now() - startPerf;
+        const endClock = new Date();
+        const dur = fmtTC(elapsed, state.slate.fps);
+
+        isRecording = false;
+        document.body.classList.remove('is-recording');
+        el.clapSubLabel.textContent = 'SYNC & START';
+        if (rafId) cancelAnimationFrame(rafId);
+
+        const entry = {
+          id: 'log_' + Date.now(),
+          starred: false,
+          scene: state.slate.scene || '-',
+          take: state.slate.take || 1,
+          roll: state.slate.roll || '-',
+          camera: state.slate.camera || '-',
+          fps: state.slate.fps,
+          startTime: fmtClock(startClock),
+          endTime: fmtClock(endClock),
+          duration: dur,
+          note: ''
+        };
+
+        getActiveFile().logs.push(entry);
+
+        if (state.settings.autoIncrementTake) {
+          state.slate.take = (parseInt(state.slate.take, 10) || 0) + 1;
+          el.inTake.value = state.slate.take;
+        }
+
+        el.tcDisplay.textContent = '00:00:00:00';
+        el.dispStartClock.textContent = '--:--:--';
+
+        saveState(`Logged Sc ${entry.scene} / Tk ${entry.take}`);
+        updateLogCount();
+        showToast(`Logged Sc ${entry.scene} / Tk ${entry.take} (${dur})`);
+      }
+
+      function resetTimer() {
+        isRecording = false;
+        document.body.classList.remove('is-recording');
+        el.clapSubLabel.textContent = 'SYNC & START';
+        if (rafId) cancelAnimationFrame(rafId);
+        el.tcDisplay.textContent = '00:00:00:00';
+        el.dispStartClock.textContent = '--:--:--';
+        showToast('Timer Reset');
+      }
+
+      /* -----------------------------------------------------------------------
+         5. SMART STEPPERS & UI SYNC
+      ----------------------------------------------------------------------- */
+      function stepAlphaNum(val, dir) {
+        const s = String(val || '').trim().toUpperCase();
+        const m = s.match(/^(.*?)(\d+)([A-Z]*)$/);
+        if (!m) return s;
+        const next = Math.max(1, parseInt(m[2], 10) + dir);
+        return `${m[1]}${String(next).padStart(m[2].length, '0')}${m[3]}`;
+      }
+
+      document.querySelectorAll('.str-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.step;
+          const d = parseInt(btn.dataset.dir, 10);
+          if (f === 'take') {
+            state.slate.take = Math.max(1, (parseInt(el.inTake.value, 10) || 1) + d);
+            el.inTake.value = state.slate.take;
+          } else if (f === 'scene') {
+            state.slate.scene = stepAlphaNum(el.inScene.value || '1', d);
+            el.inScene.value = state.slate.scene;
+          } else if (f === 'roll') {
+            state.slate.roll = stepAlphaNum(el.inRoll.value || 'A001', d);
+            el.inRoll.value = state.slate.roll;
+          }
+          saveState();
+        });
+      });
+
+      function syncAllUI() {
+        el.inProd.value = state.slate.production;
+        el.inDir.value = state.slate.director;
+        el.inCam.value = state.slate.camera;
+        el.inScene.value = state.slate.scene;
+        el.inTake.value = state.slate.take;
+        el.inRoll.value = state.slate.roll;
+        el.inDate.value = state.slate.date;
+        el.selFps.value = String(state.slate.fps);
+        el.pillIntExt.textContent = state.slate.intExt;
+        el.pillDayNight.textContent = state.slate.dayNight;
+
+        el.prepBounceSel.value = state.prep.bounce;
+        el.prepBounceCustom.value = state.prep.bounceCustom;
+        el.prepAudioCue.value = state.prep.audioCue;
+        el.prepDialogueText.value = state.prep.dialogue;
+
+        el.setSound.checked = state.settings.soundOn;
+        el.setFlash.checked = state.settings.syncFlash;
+        el.setAutotake.checked = state.settings.autoIncrementTake;
+
+        renderFileDropdown();
+        updatePrepStrip();
+        updateLogCount();
+      }
+
+      function updatePrepStrip() {
+        const bounceLabel = state.prep.bounce === 'Custom' && state.prep.bounceCustom.trim()
+          ? state.prep.bounceCustom.trim()
+          : state.prep.bounce;
+        el.stripBounce.textContent = bounceLabel;
+
+        const parts = [];
+        if (state.prep.dialogue.trim()) parts.push(`"${state.prep.dialogue.trim()}"`);
+        if (state.prep.audioCue.trim()) parts.push(`[Audio: ${state.prep.audioCue.trim()}]`);
+        el.stripDialogue.textContent = parts.length ? parts.join('  •  ') : 'Tap to set upcoming Dialogue & Audio cue...';
+      }
+
+      function updateLogCount() {
+        el.hubLogCount.textContent = getActiveFile().logs.length;
+      }
+
+      function renderFileDropdown() {
+        el.selFile.innerHTML = '';
+        state.files.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = f.name;
+          if (f.id === state.activeFileId) opt.selected = true;
+          el.selFile.appendChild(opt);
+        });
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      /* -----------------------------------------------------------------------
+         6. HUB RENDERERS (LOGS, PREP, VAULT, ALARMS)
+      ----------------------------------------------------------------------- */
+      function renderHubLogs() {
+        const active = getActiveFile();
+        el.filesPillList.innerHTML = '';
+        state.files.forEach(f => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = f.id === active.id ? 'btn-sm primary' : 'btn-sm';
+          btn.textContent = `${f.name} (${f.logs.length})`;
+          btn.addEventListener('click', () => {
+            state.activeFileId = f.id;
+            saveState();
+            renderFileDropdown();
+            updateLogCount();
+            renderHubLogs();
+          });
+          el.filesPillList.appendChild(btn);
+        });
+
+        el.activeFileHeading.textContent = `${active.name} (${active.date})`;
+        el.activeFileSub.textContent = `${active.logs.length} takes logged • ${state.slate.production}`;
+
+        el.logsTbody.innerHTML = '';
+        if (!active.logs.length) {
+          el.logsTbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted);">No takes logged in this Shoot File yet.</td></tr>`;
+          return;
+        }
+
+        active.logs.forEach(log => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><button type="button" class="star-btn" style="font-size:16px;color:${log.starred ? '#f59e0b' : '#475569'}">★</button></td>
+            <td><strong>Sc ${esc(log.scene)} / Tk ${esc(log.take)}</strong> <span style="color:var(--text-secondary)">(${esc(log.roll)})</span></td>
+            <td>${esc(log.camera)}</td>
+            <td class="mono">${esc(log.fps)}</td>
+            <td class="mono">${esc(log.startTime)}</td>
+            <td class="mono">${esc(log.endTime)}</td>
+            <td class="mono" style="color:var(--accent-emerald);font-weight:700;">${esc(log.duration)}</td>
+            <td><input type="text" class="hub-input note-in" style="padding:4px 7px;width:130px;" value="${esc(log.note || '')}" placeholder="Note..." /></td>
+            <td><button type="button" class="btn-sm danger del-in" style="padding:4px 8px;">✕</button></td>
+          `;
+          tr.querySelector('.star-btn').addEventListener('click', () => {
+            log.starred = !log.starred;
+            saveState();
+            renderHubLogs();
+          });
+          tr.querySelector('.note-in').addEventListener('input', (e) => {
+            log.note = e.target.value;
+            saveState();
+          });
+          tr.querySelector('.del-in').addEventListener('click', () => {
+            active.logs = active.logs.filter(x => x.id !== log.id);
+            saveState('Deleted take');
+            updateLogCount();
+            renderHubLogs();
+          });
+          el.logsTbody.appendChild(tr);
+        });
+      }
+
+      function renderPresets() {
+        el.scenePresetsList.innerHTML = '';
+        if (!state.presets.length) {
+          el.scenePresetsList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No saved scene presets yet. Fill the fields above and tap "+ Save to Scene Script List".</div>`;
+          return;
+        }
+        state.presets.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'hub-row';
+          row.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:10px;border-radius:8px;border:1px solid var(--border-subtle);';
+          row.innerHTML = `
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13px;font-weight:700;color:#fff;">Sc ${esc(p.scene)} • ${esc(p.intExt)} ${esc(p.dayNight)} • <span style="color:var(--accent-emerald)">${esc(p.bounce)}</span></div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${esc(p.dialogue || 'No dialogue')}</div>
+            </div>
+            <div class="hub-row">
+              <button type="button" class="btn-sm primary load-preset">Load</button>
+              <button type="button" class="btn-sm danger del-preset">✕</button>
+            </div>
+          `;
+          row.querySelector('.load-preset').addEventListener('click', () => {
+            state.slate.scene = p.scene;
+            state.slate.intExt = p.intExt;
+            state.slate.dayNight = p.dayNight;
+            state.prep.bounce = p.bounce;
+            state.prep.bounceCustom = p.bounceCustom || '';
+            state.prep.audioCue = p.audioCue || '';
+            state.prep.dialogue = p.dialogue || '';
+            saveState();
+            syncAllUI();
+            closeHub();
+            showToast(`Loaded Scene ${p.scene}`);
+          });
+          row.querySelector('.del-preset').addEventListener('click', () => {
+            state.presets = state.presets.filter(x => x.id !== p.id);
+            saveState();
+            renderPresets();
+          });
+          el.scenePresetsList.appendChild(row);
+        });
+      }
+
+      async function renderVault() {
+        const patches = await getAllPatches();
+        el.vaultSnapshotsList.innerHTML = '';
+        if (!patches.length) {
+          el.vaultSnapshotsList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No patches yet. Log a take or create a Shoot File to auto-generate your first patch.</div>`;
+          return;
+        }
+        patches.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'hub-row';
+          row.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:9px 10px;border-radius:8px;border:1px solid var(--border-subtle);';
+          row.innerHTML = `
+            <div>
+              <div class="mono" style="font-size:12px;font-weight:700;color:#fff;">${esc(p.filename)}</div>
+              <div style="font-size:11px;color:var(--text-secondary);">${esc(p.reason)} • ${esc(p.timestamp)}</div>
+            </div>
+            <button type="button" class="btn-sm amber restore-patch">Restore</button>
+          `;
+          row.querySelector('.restore-patch').addEventListener('click', () => {
+            if (p.data && p.data.files) {
+              state = structuredClone(p.data);
+              saveState();
+              syncAllUI();
+              renderHubLogs();
+              showToast(`Restored ${p.filename}`);
+            }
+          });
+          el.vaultSnapshotsList.appendChild(row);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         7. ALARMS ENGINE
+      ----------------------------------------------------------------------- */
+      let activeRingingAlarm = null;
+
+      function renderAlarms() {
+        el.alarmsList.innerHTML = '';
+        if (!state.alarms.length) {
+          el.alarmsList.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No active alarms.</div>`;
+          return;
+        }
+        state.alarms.forEach(a => {
+          const row = document.createElement('div');
+          row.className = 'hub-row';
+          row.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:8px 10px;border-radius:8px;border:1px solid var(--border-subtle);';
+          const timeStr = new Date(a.triggerAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          row.innerHTML = `
+            <div>
+              <strong style="font-size:13px;">${esc(a.label)}</strong>
+              <span class="mono" style="font-size:12px;color:var(--accent-amber);margin-left:8px;">${timeStr}</span>
+            </div>
+            <button type="button" class="btn-sm danger del-alarm">✕</button>
+          `;
+          row.querySelector('.del-alarm').addEventListener('click', () => {
+            state.alarms = state.alarms.filter(x => x.id !== a.id);
+            saveState();
+            renderAlarms();
+          });
+          el.alarmsList.appendChild(row);
+        });
+      }
+
+      setInterval(() => {
+        const now = Date.now();
+        state.alarms.forEach(a => {
+          if (!a.fired && now >= a.triggerAt) {
+            a.fired = true;
+            activeRingingAlarm = a;
+            el.alarmBannerText.textContent = a.label;
+            el.alarmBanner.classList.add('show');
+            playAlarmChime();
+            saveState();
+            renderAlarms();
+          }
+        });
+      }, 1000);
+
+      el.btnAlarmDismiss.addEventListener('click', () => {
+        el.alarmBanner.classList.remove('show');
+        if (activeRingingAlarm) {
+          state.alarms = state.alarms.filter(x => x.id !== activeRingingAlarm.id);
+          activeRingingAlarm = null;
+          saveState();
+          renderAlarms();
+        }
+      });
+
+      el.btnAlarmSnooze.addEventListener('click', () => {
+        el.alarmBanner.classList.remove('show');
+        if (activeRingingAlarm) {
+          activeRingingAlarm.triggerAt = Date.now() + 5 * 60 * 1000;
+          activeRingingAlarm.fired = false;
+          activeRingingAlarm = null;
+          saveState();
+          renderAlarms();
+          showToast('Snoozed for 5 minutes');
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         8. EXPORTS (CSV, TXT, COPY, JSON BACKUP)
+      ----------------------------------------------------------------------- */
+      function downloadBlob(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function buildTextReport() {
+        const f = getActiveFile();
+        const lines = [
+          `==================================================`,
+          `PRODUCTION : ${state.slate.production}`,
+          `DIRECTOR   : ${state.slate.director}`,
+          `SHOOT FILE : ${f.name} (${f.date})`,
+          `TOTAL TAKES: ${f.logs.length}`,
+          `==================================================`,
+          ''
+        ];
+        f.logs.forEach((l, i) => {
+          lines.push(`${String(i+1).padStart(2,'0')}. Sc ${l.scene}/Tk ${l.take} (${l.roll}) | ${l.camera} | ${l.fps}fps | ${l.startTime} -> ${l.endTime} | Dur: ${l.duration} ${l.starred ? '★' : ''}`);
+          if (l.note) lines.push(`    Note: ${l.note}`);
+        });
+        return lines.join('\n');
+      }
+
+      el.btnExpCsv.addEventListener('click', () => {
+        const f = getActiveFile();
+        if (!f.logs.length) return showToast('No takes to export');
+        const h = ['Circle','Production','Director','File','Date','Scene','Take','Roll','Camera','FPS','Start','End','Duration','Note'];
+        const rows = f.logs.map(l => [
+          l.starred ? 'YES' : '', state.slate.production, state.slate.director, f.name, f.date,
+          l.scene, l.take, l.roll, l.camera, l.fps, l.startTime, l.endTime, l.duration, l.note || ''
+        ].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
+        downloadBlob([h.join(','), ...rows].join('\n'), `${f.date}_${f.name.replace(/\W+/g,'_')}.csv`, 'text/csv;charset=utf-8;');
+        showToast('CSV Downloaded');
+      });
+
+      el.btnExpTxt.addEventListener('click', () => {
+        const f = getActiveFile();
+        if (!f.logs.length) return showToast('No takes to export');
+        downloadBlob(buildTextReport(), `${f.date}_${f.name.replace(/\W+/g,'_')}.txt`, 'text/plain;charset=utf-8;');
+        showToast('TXT Report Downloaded');
+      });
+
+      el.btnCopyLog.addEventListener('click', () => {
+        const f = getActiveFile();
+        if (!f.logs.length) return showToast('No takes to copy');
+        const ta = document.createElement('textarea');
+        ta.value = buildTextReport();
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Shot Log Copied');
+        } catch {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      });
+
+      el.btnBackupIpad.addEventListener('click', () => {
+        downloadBlob(JSON.stringify(state, null, 2), `BELIEVERS_SLATE_BACKUP_${todayISO()}.json`, 'application/json');
+        showToast('Backup saved to iPad Files');
+      });
+
+      el.btnImportTrigger.addEventListener('click', () => el.importFileInput.click());
+      el.importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed.files || !Array.isArray(parsed.files)) throw new Error('Invalid backup');
+            state = parsed;
+            saveState('Imported Backup');
+            syncAllUI();
+            renderHubLogs();
+            renderVault();
+            showToast('Backup Imported Successfully');
+          } catch {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      /* -----------------------------------------------------------------------
+         9. HUB MODAL & EVENT WIRING
+      ----------------------------------------------------------------------- */
+      function openHub(tabId) {
+        el.newFileDate.value = state.slate.date || todayISO();
+        renderHubLogs();
+        renderPresets();
+        renderVault();
+        renderAlarms();
+        if (tabId) switchTab(tabId);
+        el.hubOverlay.classList.add('open');
+      }
+
+      function closeHub() {
+        el.hubOverlay.classList.remove('open');
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.hub-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === tabId));
+        if (tabId === 'tab-vault') renderVault();
+      }
+
+      document.querySelectorAll('.hub-tab').forEach(t => {
+        t.addEventListener('click', () => switchTab(t.dataset.tab));
+      });
+
+      el.btnOpenHub.addEventListener('click', () => openHub('tab-logs'));
+      el.prepPreviewStrip.addEventListener('click', () => openHub('tab-prep'));
+      el.btnCloseHub.addEventListener('click', closeHub);
+      el.hubOverlay.addEventListener('click', (e) => { if (e.target === el.hubOverlay) closeHub(); });
+
+      // Main Slate Triggers
+      el.clapperTrigger.addEventListener('click', startClap);
+      el.btnTapClap.addEventListener('click', startClap);
+      el.btnStart.addEventListener('click', startClap);
+      el.btnStop.addEventListener('click', stopAndLog);
+      el.btnReset.addEventListener('click', resetTimer);
+
+      // Spacebar shortcut
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.code === 'Space') { e.preventDefault(); startClap(); }
+      });
+
+      // Slate Field Listeners
+      el.inProd.addEventListener('input', e => { state.slate.production = e.target.value; saveState(); });
+      el.inDir.addEventListener('input', e => { state.slate.director = e.target.value; saveState(); });
+      el.inCam.addEventListener('input', e => { state.slate.camera = e.target.value; saveState(); });
+      el.inScene.addEventListener('input', e => { state.slate.scene = e.target.value; saveState(); });
+      el.inTake.addEventListener('input', e => { state.slate.take = parseInt(e.target.value, 10) || 1; saveState(); });
+      el.inRoll.addEventListener('input', e => { state.slate.roll = e.target.value; saveState(); });
+      el.inDate.addEventListener('change', e => { state.slate.date = e.target.value; saveState(); });
+      el.selFps.addEventListener('change', e => { state.slate.fps = parseFloat(e.target.value); saveState(); });
+      el.selFile.addEventListener('change', e => {
+        state.activeFileId = e.target.value;
+        saveState();
+        updateLogCount();
+        showToast(`Switched to ${getActiveFile().name}`);
+      });
+
+      el.pillIntExt.addEventListener('click', () => {
+        state.slate.intExt = state.slate.intExt === 'INT' ? 'EXT' : 'INT';
+        el.pillIntExt.textContent = state.slate.intExt;
+        saveState();
+      });
+      el.pillDayNight.addEventListener('click', () => {
+        state.slate.dayNight = state.slate.dayNight === 'DAY' ? 'NIGHT' : 'DAY';
+        el.pillDayNight.textContent = state.slate.dayNight;
+        saveState();
+      });
+
+      // Create New Shoot File
+      el.btnCreateFile.addEventListener('click', () => {
+        const name = el.newFileName.value.trim() || `Day ${String(state.files.length + 1).padStart(2,'0')} - Shoot`;
+        const date = el.newFileDate.value || todayISO();
+        const nf = { id: 'day_' + Date.now(), name, date, logs: [] };
+        state.files.unshift(nf);
+        state.activeFileId = nf.id;
+        el.newFileName.value = '';
+        saveState(`Created ${name}`);
+        renderFileDropdown();
+        updateLogCount();
+        renderHubLogs();
+        showToast(`Created "${name}"`);
+      });
+
+      // Scene Prep Inputs
+      el.prepBounceSel.addEventListener('change', e => { state.prep.bounce = e.target.value; saveState(); updatePrepStrip(); });
+      el.prepBounceCustom.addEventListener('input', e => { state.prep.bounceCustom = e.target.value; saveState(); updatePrepStrip(); });
+      el.prepAudioCue.addEventListener('input', e => { state.prep.audioCue = e.target.value; saveState(); updatePrepStrip(); });
+      el.prepDialogueText.addEventListener('input', e => { state.prep.dialogue = e.target.value; saveState(); updatePrepStrip(); });
+
+      el.btnSavePreset.addEventListener('click', () => {
+        state.presets.unshift({
+          id: 'pre_' + Date.now(),
+          scene: state.slate.scene,
+          intExt: state.slate.intExt,
+          dayNight: state.slate.dayNight,
+          bounce: state.prep.bounce,
+          bounceCustom: state.prep.bounceCustom,
+          audioCue: state.prep.audioCue,
+          dialogue: state.prep.dialogue
+        });
+        saveState();
+        renderPresets();
+        showToast(`Saved Scene ${state.slate.scene} to Script List`);
+      });
+
+      // Alarms
+      el.btnAddClockAlarm.addEventListener('click', () => {
+        const t = el.alarmTime.value;
+        if (!t) return showToast('Select a time first');
+        const [hh, mm] = t.split(':').map(Number);
+        const target = new Date();
+        target.setHours(hh, mm, 0, 0);
+        if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
+        state.alarms.push({
+          id: 'alm_' + Date.now(),
+          label: el.alarmLabel.value.trim() || 'Shoot Alarm',
+          triggerAt: target.getTime(),
+          fired: false
+        });
+        el.alarmLabel.value = '';
+        saveState();
+        renderAlarms();
+        showToast('Clock Alarm Set');
+      });
+
+      document.querySelectorAll('.quick-cd').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mins = parseInt(btn.dataset.mins, 10);
+          state.alarms.push({
+            id: 'alm_' + Date.now(),
+            label: el.alarmLabel.value.trim() || `${mins}m Countdown`,
+            triggerAt: Date.now() + mins * 60 * 1000,
+            fired: false
+          });
+          saveState();
+          renderAlarms();
+          showToast(`${mins}m Countdown Set`);
+        });
+      });
+
+      // Settings
+      el.setSound.addEventListener('change', e => { state.settings.soundOn = e.target.checked; saveState(); });
+      el.setFlash.addEventListener('change', e => { state.settings.syncFlash = e.target.checked; saveState(); });
+      el.setAutotake.addEventListener('change', e => { state.settings.autoIncrementTake = e.target.checked; saveState(); });
+
+      // Init
+      openVaultDB();
+      syncAllUI();
+    })();
+  </script>
+</body>
+</html>
