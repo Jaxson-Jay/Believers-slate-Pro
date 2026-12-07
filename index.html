@@ -12,32 +12,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Believers Slate" />
-  <meta name="theme-color" content="#050608" />
+  <meta name="theme-color" content="#050507" />
   <title>BELIEVERS SLATE PRO</title>
 
   <!-- Inline SVG App Icon for iPad Home Screen (100% Offline) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23050608'/%3E%3Crect x='14' y='14' width='152' height='26' rx='6' fill='%23f8fafc'/%3E%3Cpath d='M36 14h22l-14 26H22zm44 0h22l-14 26H66zm44 0h22l-14 26h-22z' fill='%23050608'/%3E%3Ctext x='90' y='105' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='900' font-size='44'%3EBSP%3C/text%3E%3Ccircle cx='90' cy='140' r='10' fill='%23ef4444'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23050608'/%3E%3Crect x='14' y='14' width='152' height='26' rx='6' fill='%23f8fafc'/%3E%3Cpath d='M36 14h22l-14 26H22zm44 0h22l-14 26H66zm44 0h22l-14 26h-22z' fill='%23050608'/%3E%3Ctext x='90' y='105' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='900' font-size='44'%3EBSP%3C/text%3E%3Ccircle cx='90' cy='140' r='10' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23050507'/%3E%3Crect x='14' y='14' width='152' height='32' rx='6' fill='%23f5f5f7'/%3E%3Cpath d='M36 14h24l-16 32H20zm48 0h24l-16 32H68zm48 0h24l-16 32h-24z' fill='%230b0b0e'/%3E%3Ctext x='90' y='112' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='900' font-size='44'%3EBSP%3C/text%3E%3Ccircle cx='90' cy='144' r='10' fill='%23ff2a3c'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23050507'/%3E%3Crect x='14' y='14' width='152' height='32' rx='6' fill='%23f5f5f7'/%3E%3Cpath d='M36 14h24l-16 32H20zm48 0h24l-16 32H68zm48 0h24l-16 32h-24z' fill='%230b0b0e'/%3E%3Ctext x='90' y='112' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='900' font-size='44'%3EBSP%3C/text%3E%3Ccircle cx='90' cy='144' r='10' fill='%23ff2a3c'/%3E%3C/svg%3E" />
 
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & RESET (100% OFFLINE MATTE-OBSIDIAN OLED)
     ========================================================================= */
     :root {
-      --bg-obsidian: #050608;
-      --bg-surface: #0a0c10;
-      --bg-elevated: #12151c;
+      --bg-obsidian: #050507;
+      --bg-surface: #0a0b0f;
+      --bg-elevated: #12141b;
       --hairline: rgba(255, 255, 255, 0.12);
       --hairline-strong: rgba(255, 255, 255, 0.22);
-      --text-primary: #f8fafc;
+      --text-primary: #ffffff;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-green: #22c55e;
       --accent-green-dim: rgba(34, 197, 94, 0.14);
-      --accent-red: #ef4444;
-      --accent-red-dim: rgba(239, 68, 68, 0.14);
+      --accent-red: #ff2a3c;
+      --accent-red-dim: rgba(255, 42, 60, 0.14);
       --accent-amber: #f59e0b;
       --accent-amber-dim: rgba(245, 158, 11, 0.14);
+      --accent-blue: #38bdf8;
+      --accent-blue-dim: rgba(56, 189, 248, 0.14);
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
       --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -81,28 +83,28 @@
     }
 
     /* =========================================================================
-       2. CRISP 3PX RED RECORDING EDGE LINE (MINIMAL SUBTLE GLOW)
+       2. CRISP 3PX CRIMSON-RED RECORDING EDGE LINE (SUBTLE GLOW)
     ========================================================================= */
     #rec-edge-border {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 50;
+      z-index: 60;
       border: 0px solid var(--accent-red);
       box-shadow: none;
-      transition: border-width 0.14s ease, box-shadow 0.2s ease;
+      transition: border-width 0.12s ease, box-shadow 0.18s ease;
     }
 
     body.is-recording #rec-edge-border {
       border: 3px solid var(--accent-red);
-      box-shadow: inset 0 0 8px rgba(239, 68, 68, 0.25);
+      box-shadow: inset 0 0 10px rgba(255, 42, 60, 0.35), 0 0 10px rgba(255, 42, 60, 0.35);
     }
 
     /* 1-Frame White Sync Flash */
     #sync-flash {
       position: fixed;
       inset: 0;
-      z-index: 120;
+      z-index: 140;
       background: #ffffff;
       opacity: 0;
       pointer-events: none;
@@ -114,7 +116,7 @@
     }
 
     /* =========================================================================
-       3. MAIN SLATE SHELL (100vw x 100dvh EDGE-TO-EDGE)
+       3. MAIN SLATE SHELL (100vw x 100dvh, NO EMPTY MIDDLE GAP)
     ========================================================================= */
     .slate-shell {
       width: 100vw;
@@ -123,62 +125,71 @@
       flex-direction: column;
       background: var(--bg-obsidian);
       padding-top: var(--safe-top);
-      padding-bottom: var(--safe-bottom);
       padding-left: var(--safe-left);
       padding-right: var(--safe-right);
     }
 
     /* =========================================================================
-       4. TOP FULL-WIDTH SLIM CLAPPER STRIPE BAR
+       4. TOP DOUBLE-HEIGHT FLUSH CLAPPER STRIPE BAR (NO DISTURBING BOTTOM EDGE)
     ========================================================================= */
     .clapper-stripe-bar {
       width: 100%;
-      height: clamp(22px, 3.2vh, 28px);
+      height: clamp(34px, 5.2vh, 48px);
       flex-shrink: 0;
       cursor: pointer;
       position: relative;
-      border-bottom: 1px solid var(--hairline-strong);
+      border: none;
+      box-shadow: none;
       background: repeating-linear-gradient(
-        -52deg,
-        #f8fafc 0px,
-        #f8fafc 28px,
-        #0a0c10 28px,
-        #0a0c10 56px
+        125deg,
+        #f5f5f7 0px,
+        #f5f5f7 28px,
+        #0b0b0e 28px,
+        #0b0b0e 56px
       );
       transform-origin: left center;
       transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.12s ease;
     }
 
     .clapper-stripe-bar:active {
-      filter: brightness(1.15);
+      filter: brightness(1.12);
     }
 
     .clapper-stripe-bar.clapping {
-      animation: clapperSnap 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: clapperSnap 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes clapperSnap {
       0% { transform: rotate(0deg) scaleY(1); }
-      35% { transform: rotate(-1.4deg) scaleY(0.92); filter: brightness(1.25); }
+      35% { transform: rotate(-1.2deg) scaleY(0.92); filter: brightness(1.2); }
       100% { transform: rotate(0deg) scaleY(1); }
     }
 
     /* =========================================================================
-       5. CLASSIC INLINE SLATE HEADER ROW (DIRECTOR LEFT | PRODUCTION RIGHT)
+       5. UPPER METADATA BLOCK (~48-50% OF VIEWPORT — ZERO EMPTY GAP)
     ========================================================================= */
+    .upper-metadata-block {
+      flex: 1.35;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* ROW 1: DIRECTOR (LEFT) | PRODUCTION (RIGHT) — MUCH LARGER BOLD NAMES */
     .slate-header-row {
+      flex: 0.95;
+      min-height: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-bottom: 1px solid var(--hairline);
-      flex-shrink: 0;
-      background: var(--bg-obsidian);
     }
 
     .header-half {
       display: flex;
-      align-items: baseline;
-      gap: clamp(8px, 1.2vw, 16px);
-      padding: clamp(10px, 1.5vh, 18px) clamp(14px, 2vw, 24px);
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 18px);
+      padding: clamp(6px, 1vh, 14px) clamp(14px, 2vw, 24px);
       min-width: 0;
     }
 
@@ -187,7 +198,7 @@
     }
 
     .inline-label {
-      font-size: clamp(10px, 1.1vw, 12px);
+      font-size: clamp(10px, 1.15vw, 13px);
       font-weight: 800;
       letter-spacing: 0.16em;
       color: var(--text-muted);
@@ -201,30 +212,25 @@
       background: transparent;
       border: none;
       outline: none;
-      font-size: clamp(18px, 2.8vw, 34px);
-      font-weight: 900;
+      font-size: clamp(26px, 4vw, 48px);
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--text-primary);
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .inline-value-input:focus {
       color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.05;
     }
 
-    /* =========================================================================
-       6. CORE SLATE GRID (ROW 2: SCENE | TAKE | ROLL)
-    ========================================================================= */
+    /* ROW 2: SCENE | TAKE | ROLL — GENEROUS HEIGHT & BIG CAMERA-READABLE NUMBERS */
     .slate-row-2 {
+      flex: 1.25;
+      min-height: 0;
       display: grid;
       grid-template-columns: 1.1fr 1fr 1fr;
       border-bottom: 1px solid var(--hairline);
-      flex-shrink: 0;
     }
 
     .grid-cell {
-      padding: clamp(8px, 1.3vh, 14px) clamp(12px, 1.6vw, 20px);
+      padding: clamp(6px, 1vh, 14px) clamp(12px, 1.8vw, 22px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -237,12 +243,44 @@
     }
 
     .cell-label {
-      font-size: clamp(9px, 1vw, 11px);
+      font-size: clamp(10px, 1.05vw, 12px);
       font-weight: 800;
       letter-spacing: 0.16em;
       color: var(--text-muted);
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-caret {
+      font-size: 9px;
+      color: var(--text-secondary);
+      opacity: 0.75;
+    }
+
+    .cell-big-btn {
+      width: 100%;
+      text-align: left;
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.02;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.12s ease;
+    }
+    .cell-big-btn:active { opacity: 0.7; }
+
+    .take-inline-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .cell-big-input {
@@ -251,129 +289,93 @@
       background: transparent;
       border: none;
       outline: none;
-      font-size: clamp(28px, 4.4vw, 54px);
-      font-weight: 900;
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 800;
       letter-spacing: 0.02em;
-      color: var(--text-primary);
-      text-transform: uppercase;
-      line-height: 1.05;
-    }
-
-    .take-inline-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      color: #ffffff;
+      line-height: 1.02;
     }
 
     .take-step-btn {
-      width: clamp(26px, 2.8vw, 34px);
-      height: clamp(26px, 2.8vw, 34px);
-      border-radius: 6px;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-secondary);
-      font-size: 16px;
+      width: clamp(32px, 3.4vw, 42px);
+      height: clamp(32px, 3.4vw, 42px);
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 20px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: background 0.12s ease, color 0.12s ease;
     }
+    .take-step-btn:active { background: rgba(255, 255, 255, 0.16); }
 
-    .take-step-btn:active {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    /* =========================================================================
-       7. CORE SLATE GRID (ROW 3: CAMERA | DATE | FPS | INT/EXT · DAY/NIGHT)
-    ========================================================================= */
+    /* ROW 3: CAMERA | DATE | FPS | INT/EXT · DAY/NIGHT */
     .slate-row-3 {
+      flex: 0.95;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 1.35fr 1.15fr 0.85fr 1.15fr;
-      border-bottom: 1px solid var(--hairline);
-      flex-shrink: 0;
+      grid-template-columns: 1.3fr 1.15fr 0.9fr 1.25fr;
     }
 
-    .cell-med-input {
+    .cell-med-btn {
       width: 100%;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      font-size: clamp(14px, 1.75vw, 22px);
-      font-weight: 800;
-      color: var(--text-primary);
+      text-align: left;
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 700;
+      color: #ffffff;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .cam-preset-row {
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
     }
+    .cell-med-btn:active { opacity: 0.72; }
 
-    .cam-cycle-btn {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--hairline);
-      color: var(--text-secondary);
-      letter-spacing: 0.06em;
-      flex-shrink: 0;
-    }
-    .cam-cycle-btn:active {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-    }
-
-    .fps-cycle-btn {
-      text-align: left;
-      font-size: clamp(15px, 1.85vw, 23px);
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: 0.02em;
+    .cell-med-btn.mono {
       font-family: var(--font-mono);
     }
 
     .toggle-inline-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       margin-top: 2px;
     }
 
     .slate-chip-btn {
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
       border: 1px solid var(--hairline-strong);
-      background: rgba(255, 255, 255, 0.04);
-      font-size: clamp(11px, 1.25vw, 14px);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: clamp(13px, 1.55vw, 18px);
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--text-primary);
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .slate-chip-btn:active {
-      background: rgba(255, 255, 255, 0.14);
-    }
+    .slate-chip-btn:active { background: rgba(255, 255, 255, 0.16); }
 
     /* =========================================================================
-       8. LOWER-MIDDLE ENLARGED TIMECODE & STATUS SECTION
+       6. LOWER SECTION: TIMECODE & STATUS (RIGHT BELOW METADATA)
     ========================================================================= */
     .timecode-stage {
-      flex: 1;
+      flex: 1.4;
       min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding: clamp(10px, 2vh, 24px) clamp(14px, 2vw, 28px) clamp(12px, 2.2vh, 24px);
-      gap: clamp(8px, 1.4vh, 16px);
-      position: relative;
+      justify-content: center;
+      padding: clamp(8px, 1.4vh, 18px) clamp(14px, 2vw, 28px);
+      gap: clamp(8px, 1.4vh, 14px);
     }
 
     .tc-center-wrap {
@@ -386,61 +388,52 @@
 
     .tc-digits {
       font-family: var(--font-mono);
-      font-size: clamp(46px, 9.2vw, 126px);
+      font-size: clamp(54px, 11.5vw, 132px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 0.98;
+      line-height: 0.96;
       font-variant-numeric: tabular-nums;
-      color: #f8fafc;
-      text-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
-      transition: color 0.15s ease;
-    }
-
-    body.is-recording .tc-digits {
       color: #ffffff;
+      text-shadow: 0 0 22px rgba(255, 255, 255, 0.08);
     }
 
     .tc-sub-format {
       margin-top: clamp(4px, 0.8vh, 8px);
       font-family: var(--font-mono);
-      font-size: clamp(11px, 1.35vw, 16px);
+      font-size: clamp(13px, 1.5vw, 18px);
       font-weight: 700;
       letter-spacing: 0.24em;
       color: var(--text-secondary);
     }
 
-    /* Prominent Status Indicators Row */
     .status-indicators-row {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: clamp(10px, 1.8vw, 24px);
-      margin-top: clamp(2px, 0.6vh, 8px);
+      gap: clamp(8px, 1.6vw, 20px);
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 8px;
       border: 1px solid var(--hairline);
       background: rgba(255, 255, 255, 0.03);
       font-size: clamp(12px, 1.45vw, 16px);
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
-    .status-badge.rec-badge {
-      color: var(--text-muted);
-    }
+    .status-badge.rec-badge { color: var(--text-muted); }
     body.is-recording .status-badge.rec-badge {
       color: var(--accent-red);
-      border-color: rgba(239, 68, 68, 0.55);
+      border-color: rgba(255, 42, 60, 0.6);
       background: var(--accent-red-dim);
     }
 
@@ -452,34 +445,34 @@
     }
     body.is-recording .rec-dot {
       background: var(--accent-red);
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+      box-shadow: 0 0 8px rgba(255, 42, 60, 0.8);
       animation: recPulse 1s infinite ease-in-out;
     }
 
     @keyframes recPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      50% { opacity: 0.28; }
     }
 
     .status-badge.sound-on {
       color: var(--accent-green);
-      border-color: rgba(34, 197, 94, 0.35);
+      border-color: rgba(34, 197, 94, 0.4);
     }
 
     .status-badge.bounce-badge {
       color: var(--accent-amber);
-      border-color: rgba(245, 158, 11, 0.35);
+      border-color: rgba(245, 158, 11, 0.4);
     }
 
     /* =========================================================================
-       9. MOVED UTILITY STRIP (BELOW TIMECODE) & BOTTOM ACTION BAR
+       7. UTILITY STRIP & IPAD-SAFE BOTTOM ACTION BAR
     ========================================================================= */
     .utility-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: clamp(6px, 1vh, 10px) clamp(12px, 1.8vw, 22px);
+      gap: 6px;
+      padding: 6px 10px;
       border-top: 1px solid var(--hairline);
       background: var(--bg-surface);
       flex-shrink: 0;
@@ -489,26 +482,25 @@
     .util-left, .util-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .util-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
+      gap: 6px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--hairline);
       background: var(--bg-obsidian);
-      font-size: clamp(10px, 1.15vw, 12px);
+      font-size: clamp(10px, 1.1vw, 12px);
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      transition: all 0.15s ease;
+      white-space: nowrap;
     }
-
     .util-pill:active { transform: scale(0.96); }
 
     .util-pill.is-live {
@@ -516,98 +508,96 @@
       border-color: rgba(34, 197, 94, 0.45);
       background: var(--accent-green-dim);
     }
-
+    .util-pill.is-blue {
+      color: var(--accent-blue);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: var(--accent-blue-dim);
+    }
     .util-pill.is-active-red {
       color: var(--accent-red);
-      border-color: rgba(239, 68, 68, 0.5);
+      border-color: rgba(255, 42, 60, 0.5);
       background: var(--accent-red-dim);
     }
-
     .util-pill.is-active-amber {
       color: var(--accent-amber);
       border-color: rgba(245, 158, 11, 0.45);
       background: var(--accent-amber-dim);
     }
 
-    .sync-dot {
+    .pill-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--text-muted);
     }
-    .util-pill.is-live .sync-dot {
-      background: var(--accent-green);
-      box-shadow: 0 0 6px var(--accent-green);
-    }
+    .util-pill.is-live .pill-dot { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
+    .util-pill.is-blue .pill-dot { background: var(--accent-blue); box-shadow: 0 0 6px var(--accent-blue); }
 
-    /* Bottom Action Bar */
+    /* iPad-Safe Bottom Action Bar (Never clips on Portrait or Landscape) */
     .action-bar {
       display: grid;
-      grid-template-columns: 2fr 1.6fr 0.85fr 1.15fr;
+      grid-template-columns: 1.35fr 1.35fr 0.85fr 0.85fr;
+      gap: 6px;
+      padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
       border-top: 1px solid var(--hairline);
-      height: clamp(54px, 8.2vh, 70px);
-      flex-shrink: 0;
       background: var(--bg-obsidian);
+      flex-shrink: 0;
     }
 
     .action-btn {
+      min-height: clamp(46px, 6.8vh, 60px);
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       font-size: clamp(12px, 1.45vw, 16px);
       font-weight: 900;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      transition: background 0.14s ease;
-      position: relative;
+      border: 1px solid var(--hairline);
+      transition: filter 0.12s ease, transform 0.1s ease;
+      padding: 0 6px;
+      white-space: nowrap;
     }
-
-    .action-btn + .action-btn {
-      border-left: 1px solid var(--hairline);
-    }
-
-    .action-btn:active {
-      filter: brightness(1.2);
-    }
+    .action-btn:active { transform: scale(0.98); filter: brightness(1.2); }
 
     .btn-start {
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.35);
       color: var(--accent-green);
     }
-    .btn-start:hover { background: rgba(34, 197, 94, 0.2); }
-
     .btn-stop {
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(255, 42, 60, 0.14);
+      border-color: rgba(255, 42, 60, 0.35);
       color: var(--accent-red);
     }
-    .btn-stop:hover { background: rgba(239, 68, 68, 0.2); }
-
     .btn-reset {
+      background: var(--bg-elevated);
       color: var(--text-secondary);
-      font-size: clamp(11px, 1.2vw, 13px);
     }
-    .btn-reset:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
-
     .btn-hub {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
       color: var(--accent-amber);
-      background: rgba(245, 158, 11, 0.07);
     }
-    .btn-hub:hover { background: rgba(245, 158, 11, 0.15); }
 
     .hub-count-badge {
       background: var(--accent-amber);
-      color: #050608;
+      color: #050507;
       font-size: 11px;
       font-weight: 900;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
     }
 
     /* =========================================================================
-       10. PORTRAIT RESPONSIVE ADAPTATION
+       8. PORTRAIT RESPONSIVE ADAPTATION
     ========================================================================= */
     @media (orientation: portrait), (max-width: 780px) {
+      .upper-metadata-block {
+        flex: 1.5;
+      }
       .slate-header-row {
         grid-template-columns: 1fr;
       }
@@ -625,21 +615,88 @@
       .slate-row-3 .grid-cell:nth-child(4) {
         border-top: 1px solid var(--hairline);
       }
-      .timecode-stage {
-        justify-content: center;
-      }
       .action-bar {
-        grid-template-columns: 1.5fr 1.3fr 0.7fr 1fr;
+        grid-template-columns: 1.25fr 1.25fr 0.75fr 0.85fr;
+        gap: 5px;
+      }
+      .action-btn {
+        font-size: 11px;
+        letter-spacing: 0.04em;
       }
     }
 
     /* =========================================================================
-       11. 5-TAB PRODUCTION HUB MODAL
+       9. INLINE FLOATING DROPDOWN PICKER POPOVER (ANCHORED & VIEWPORT-CLAMPED)
+    ========================================================================= */
+    #inline-popover {
+      position: fixed;
+      z-index: 110;
+      min-width: 210px;
+      max-width: min(300px, 92vw);
+      max-height: min(340px, 65dvh);
+      background: #0e1017;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #inline-popover.open { display: flex; }
+
+    .pop-header {
+      padding: 8px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      border-bottom: 1px solid var(--hairline);
+      background: #08090d;
+    }
+
+    .pop-list {
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pop-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pop-item:hover, .pop-item:active { background: rgba(255, 255, 255, 0.08); }
+    .pop-item.selected {
+      background: var(--accent-amber-dim);
+      color: var(--accent-amber);
+    }
+
+    .pop-custom-row {
+      padding: 8px;
+      border-top: 1px solid var(--hairline);
+      background: #08090d;
+      display: flex;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       10. 6-TAB PRODUCTION HUB MODAL
     ========================================================================= */
     .hub-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 90;
       background: rgba(2, 3, 5, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -652,7 +709,7 @@
 
     .hub-modal {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       height: 100%;
       max-height: 92dvh;
       background: var(--bg-obsidian);
@@ -687,7 +744,7 @@
     .hub-tabs::-webkit-scrollbar { display: none; }
 
     .hub-tab {
-      padding: 11px 14px;
+      padding: 11px 13px;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -744,10 +801,8 @@
       color: #fff;
       outline: none;
     }
-    .hub-input:focus, .hub-select:focus, .hub-textarea:focus {
-      border-color: var(--accent-amber);
-    }
-    .hub-textarea { min-height: 76px; resize: vertical; }
+    .hub-input:focus, .hub-select:focus, .hub-textarea:focus { border-color: var(--accent-amber); }
+    .hub-textarea { min-height: 70px; resize: vertical; }
 
     .row-flex {
       display: flex;
@@ -766,9 +821,10 @@
       color: #fff;
       white-space: nowrap;
     }
-    .btn-sm.amber { background: var(--accent-amber); color: #050608; border-color: var(--accent-amber); }
+    .btn-sm.amber { background: var(--accent-amber); color: #050507; border-color: var(--accent-amber); }
     .btn-sm.green { background: var(--accent-green-dim); color: var(--accent-green); border-color: rgba(34,197,94,0.45); }
-    .btn-sm.red { background: var(--accent-red-dim); color: var(--accent-red); border-color: rgba(239,68,68,0.45); }
+    .btn-sm.blue { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: rgba(56,189,248,0.45); }
+    .btn-sm.red { background: var(--accent-red-dim); color: var(--accent-red); border-color: rgba(255,42,60,0.45); }
 
     .list-row {
       display: flex;
@@ -795,7 +851,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 700px;
+      min-width: 720px;
       font-size: 12px;
     }
     th {
@@ -816,11 +872,11 @@
     /* Toast & Alarm Banner */
     #toast {
       position: fixed;
-      top: calc(var(--safe-top) + 34px);
+      top: calc(var(--safe-top) + 46px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      z-index: 130;
-      background: #12151c;
+      z-index: 150;
+      background: #12141b;
       border: 1px solid var(--hairline-strong);
       color: #fff;
       padding: 7px 15px;
@@ -835,10 +891,10 @@
 
     #alarm-banner {
       position: fixed;
-      top: calc(var(--safe-top) + 32px);
+      top: calc(var(--safe-top) + 44px);
       left: 50%;
       transform: translateX(-50%);
-      z-index: 125;
+      z-index: 135;
       width: min(92vw, 460px);
       background: #1a1208;
       border: 2px solid var(--accent-amber);
@@ -851,7 +907,6 @@
     }
     #alarm-banner.show { display: flex; }
 
-    /* Live Clap Tester Box */
     .clap-tester-box {
       padding: 10px;
       border-radius: 8px;
@@ -890,7 +945,7 @@
 </head>
 <body>
 
-  <!-- Crisp 3px Red Recording Edge Line (Minimal Subtle Glow) -->
+  <!-- Crisp 3px Crimson-Red Recording Border -->
   <div id="rec-edge-border"></div>
 
   <!-- Optional 1-Frame Sync Flash -->
@@ -898,6 +953,9 @@
 
   <!-- Toast -->
   <div id="toast">Ready</div>
+
+  <!-- Inline Floating Picker Popover -->
+  <div id="inline-popover" role="dialog" aria-label="Field Picker"></div>
 
   <!-- Active Alarm Banner -->
   <div id="alarm-banner">
@@ -920,76 +978,87 @@
   ========================================================================= -->
   <main class="slate-shell">
 
-    <!-- 1. TOP FULL-WIDTH SLIM CLAPPER STRIPE BAR -->
+    <!-- 1. TOP DOUBLE-HEIGHT FLUSH CLAPPER STRIPE BAR -->
     <div id="clapper-stripe" class="clapper-stripe-bar" role="button" tabindex="0" aria-label="Tap to Clap and Start Recording" title="Tap to Clap"></div>
 
-    <!-- 2. CLASSIC INLINE SLATE HEADER ROW (LEFT: DIRECTOR | RIGHT: PRODUCTION) -->
-    <section class="slate-header-row">
-      <div class="header-half">
-        <span class="inline-label">DIRECTOR</span>
-        <input id="in-director" class="inline-value-input" type="text" value="JAXSON_JAY" aria-label="Director Name" />
-      </div>
-      <div class="header-half">
-        <span class="inline-label">PRODUCTION</span>
-        <input id="in-production" class="inline-value-input" type="text" value="BELIEVERS" aria-label="Production Name" />
-      </div>
-    </section>
+    <!-- 2. UPPER METADATA BLOCK (~48-50% OF VIEWPORT — ZERO MIDDLE GAP) -->
+    <div class="upper-metadata-block">
 
-    <!-- 3. CORE SLATE GRID — ROW 2: SCENE | TAKE | ROLL -->
-    <section class="slate-row-2">
-      <div class="grid-cell">
-        <span class="cell-label">SCENE</span>
-        <input id="in-scene" class="cell-big-input" type="text" value="24B" aria-label="Scene" />
-      </div>
+      <!-- ROW 1: DIRECTOR (LEFT) | PRODUCTION (RIGHT) -->
+      <section class="slate-header-row">
+        <div class="header-half">
+          <span class="inline-label">DIRECTOR</span>
+          <input id="in-director" class="inline-value-input" type="text" value="JAXSON_JAY" aria-label="Director Name" />
+        </div>
+        <div class="header-half">
+          <span class="inline-label">PRODUCTION</span>
+          <input id="in-production" class="inline-value-input" type="text" value="BELIEVERS" aria-label="Production Name" />
+        </div>
+      </section>
 
-      <div class="grid-cell">
-        <span class="cell-label">TAKE</span>
-        <div class="take-inline-wrap">
-          <input id="in-take" class="cell-big-input" type="number" min="1" value="1" aria-label="Take" />
-          <div style="display:flex;gap:4px;">
-            <button id="btn-take-minus" class="take-step-btn" type="button" aria-label="Decrease Take">−</button>
-            <button id="btn-take-plus" class="take-step-btn" type="button" aria-label="Increase Take">+</button>
+      <!-- ROW 2: SCENE | TAKE | ROLL -->
+      <section class="slate-row-2">
+        <div class="grid-cell">
+          <span class="cell-label">SCENE <span class="dropdown-caret">▼</span></span>
+          <button id="btn-scene-pick" class="cell-big-btn" type="button">24B</button>
+        </div>
+
+        <div class="grid-cell">
+          <span class="cell-label">TAKE</span>
+          <div class="take-inline-wrap">
+            <input id="in-take" class="cell-big-input" type="number" min="1" value="1" aria-label="Take" />
+            <div style="display:flex;gap:6px;">
+              <button id="btn-take-minus" class="take-step-btn" type="button" aria-label="Decrease Take">−</button>
+              <button id="btn-take-plus" class="take-step-btn" type="button" aria-label="Increase Take">+</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="grid-cell">
-        <span class="cell-label">ROLL</span>
-        <input id="in-roll" class="cell-big-input" type="text" value="A001" aria-label="Roll" />
-      </div>
-    </section>
-
-    <!-- 4. CORE SLATE GRID — ROW 3: CAMERA | DATE | FPS | INT/EXT · DAY/NIGHT -->
-    <section class="slate-row-3">
-      <div class="grid-cell">
-        <span class="cell-label">CAMERA</span>
-        <div class="cam-preset-row">
-          <input id="in-camera" class="cell-med-input" type="text" value="NIKON Z8" aria-label="Camera" />
-          <button id="btn-cam-cycle" class="cam-cycle-btn" type="button" title="Cycle Camera Preset">PRESET</button>
+        <div class="grid-cell">
+          <span class="cell-label">ROLL <span class="dropdown-caret">▼</span></span>
+          <button id="btn-roll-pick" class="cell-big-btn" type="button">A001</button>
         </div>
-      </div>
+      </section>
 
-      <div class="grid-cell">
-        <span class="cell-label">DATE</span>
-        <input id="in-date" class="cell-med-input" type="text" value="07 DEC 2026" aria-label="Date" />
-      </div>
-
-      <div class="grid-cell">
-        <span class="cell-label">FPS</span>
-        <button id="btn-fps-cycle" class="fps-cycle-btn" type="button" title="Tap to Cycle FPS">24 fps</button>
-      </div>
-
-      <div class="grid-cell">
-        <span class="cell-label">INT/EXT · DAY/NIGHT</span>
-        <div class="toggle-inline-group">
-          <button id="btn-int-ext" class="slate-chip-btn" type="button">INT</button>
-          <span style="color:var(--text-muted);font-weight:800;">·</span>
-          <button id="btn-day-night" class="slate-chip-btn" type="button">DAY</button>
+      <!-- ROW 3: CAMERA | DATE | FPS | INT/EXT · DAY/NIGHT (ALL INLINE DROPDOWNS) -->
+      <section class="slate-row-3">
+        <div class="grid-cell">
+          <span class="cell-label">CAMERA <span class="dropdown-caret">▼</span></span>
+          <button id="btn-camera-pick" class="cell-med-btn" type="button">
+            <span id="val-camera">NIKON Z8</span>
+          </button>
         </div>
-      </div>
-    </section>
 
-    <!-- 5. LOWER-MIDDLE ENLARGED TIMECODE & STATUS SECTION -->
+        <div class="grid-cell">
+          <span class="cell-label">DATE <span class="dropdown-caret">▼</span></span>
+          <button id="btn-date-pick" class="cell-med-btn" type="button">
+            <span id="val-date">08 DEC 2026</span>
+          </button>
+        </div>
+
+        <div class="grid-cell">
+          <span class="cell-label">FPS <span class="dropdown-caret">▼</span></span>
+          <button id="btn-fps-pick" class="cell-med-btn mono" type="button">
+            <span id="val-fps">24 fps</span>
+          </button>
+        </div>
+
+        <div class="grid-cell">
+          <span class="cell-label">INT/EXT · DAY/NIGHT</span>
+          <div class="toggle-inline-group">
+            <button id="btn-intext-pick" class="slate-chip-btn" type="button">
+              <span id="val-intext">INT</span><span class="dropdown-caret">▼</span>
+            </button>
+            <span style="color:var(--text-muted);font-weight:800;">·</span>
+            <button id="btn-daynight-pick" class="slate-chip-btn" type="button">
+              <span id="val-daynight">DAY</span><span class="dropdown-caret">▼</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. LOWER SECTION: TIMECODE & ENLARGED STATUS INDICATORS -->
     <section class="timecode-stage">
       <div class="tc-center-wrap">
         <div id="tc-display" class="tc-digits">00:00:00:00</div>
@@ -1006,35 +1075,40 @@
           <span>SOUND: ON</span>
         </button>
 
-        <button id="badge-bounce" class="status-badge bounce-badge" type="button" title="Tap to Cycle Bounce Cue">
-          <span>BOUNCE: WHITE BOUNCE</span>
+        <button id="badge-bounce" class="status-badge bounce-badge" type="button">
+          <span id="val-bounce">BOUNCE: WHITE BOUNCE</span>
+          <span class="dropdown-caret">▼</span>
         </button>
       </div>
     </section>
 
-    <!-- 6. MOVED UTILITY CONTROLS STRIP (BELOW TIMECODE) -->
+    <!-- 4. UTILITY CONTROL STRIP -->
     <section class="utility-strip">
       <div class="util-left">
-        <button id="pill-sync" class="util-pill" type="button" title="Open Live Sync Settings">
-          <span class="sync-dot"></span>
+        <button id="pill-sync" class="util-pill" type="button" title="Live Sync Settings">
+          <span class="pill-dot"></span>
           <span id="pill-sync-text">SYNC: CONNECTING...</span>
         </button>
         <button id="pill-file" class="util-pill" type="button" title="Switch Shoot File">
-          <span id="pill-file-text">Day 01 - Main Shoot</span>
+          <span id="pill-file-text">DAY 01 - MAIN SHOOT</span>
         </button>
       </div>
 
       <div class="util-right">
-        <button id="btn-mic-clap" class="util-pill" type="button" title="5-Stage DSP Clap-Only Mic Detector">
+        <button id="pill-cam" class="util-pill" type="button" title="Camera Connect (Bluetooth / Wi-Fi)">
+          <span class="pill-dot"></span>
+          <span id="pill-cam-text">CAM: OFF</span>
+        </button>
+        <button id="btn-mic-clap" class="util-pill" type="button" title="5-Stage DSP Clap-Only Mic">
           <span>MIC CLAP: OFF</span>
         </button>
-        <button id="btn-pip" class="util-pill is-active-amber" type="button" title="Picture-in-Picture Floating Mini-Timer">
+        <button id="btn-pip" class="util-pill is-active-amber" type="button" title="Picture-in-Picture Timer">
           <span>PiP</span>
         </button>
       </div>
     </section>
 
-    <!-- 7. BOTTOM FULL-WIDTH ACTION BAR -->
+    <!-- 5. IPAD-SAFE BOTTOM ACTION BAR -->
     <footer class="action-bar">
       <button id="btn-start" class="action-btn btn-start" type="button">START / CLAP</button>
       <button id="btn-stop" class="action-btn btn-stop" type="button">STOP &amp; LOG</button>
@@ -1047,7 +1121,7 @@
   </main>
 
   <!-- =========================================================================
-       5-TAB PRODUCTION HUB MODAL
+       6-TAB PRODUCTION HUB MODAL
   ========================================================================= -->
   <div id="hub-backdrop" class="hub-backdrop">
     <div class="hub-modal">
@@ -1063,6 +1137,7 @@
         <button class="hub-tab active" data-tab="logs" type="button">Files &amp; Logs</button>
         <button class="hub-tab" data-tab="prep" type="button">Scene Prep</button>
         <button class="hub-tab" data-tab="vault" type="button">Patch Vault</button>
+        <button class="hub-tab" data-tab="cam" type="button">Cam Connect</button>
         <button class="hub-tab" data-tab="sync" type="button">Live Sync</button>
         <button class="hub-tab" data-tab="settings" type="button">Alarms &amp; Settings</button>
       </nav>
@@ -1127,7 +1202,9 @@
                   <option value="SILVER BOUNCE">SILVER BOUNCE</option>
                   <option value="GOLD BOUNCE">GOLD BOUNCE</option>
                   <option value="NEGATIVE FILL">NEGATIVE FILL</option>
-                  <option value="DIFFUSER">DIFFUSER</option>
+                  <option value="DIFFUSION / SILK">DIFFUSION / SILK</option>
+                  <option value="PRACTICAL ONLY">PRACTICAL ONLY</option>
+                  <option value="NO BOUNCE">NO BOUNCE</option>
                 </select>
               </div>
               <div>
@@ -1154,11 +1231,11 @@
             <div class="hub-section">
               <h3>Zero-Data-Loss Patch Vault</h3>
               <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
-                Every logged take or file change automatically saves a timestamped snapshot (`PATCH_YYYY-MM-DD_...json`) into IndexedDB + localStorage.
+                Every logged take or file change automatically saves a timestamped snapshot into IndexedDB + localStorage.
               </p>
               <div class="row-flex">
                 <button id="btn-vault-snap" class="btn-sm amber" type="button">Manual Snapshot</button>
-                <button id="btn-vault-download" class="btn-sm green" type="button">Download Full JSON Backup</button>
+                <button id="btn-vault-download" class="btn-sm green" type="button">Save Full Backup (.json)</button>
               </div>
               <div>
                 <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">Restore from JSON Backup</div>
@@ -1173,7 +1250,75 @@
           </div>
         </div>
 
-        <!-- TAB 4: LIVE SYNC (ntfy.sh SSE) -->
+        <!-- TAB 4: CAMERA CONNECT (BLUETOOTH HID / BLE / WI-FI TRIGGER) -->
+        <div id="tab-cam" class="tab-pane">
+          <div class="hub-section" style="margin-bottom:14px;">
+            <div class="row-flex" style="justify-content:space-between;">
+              <div>
+                <h3>Master Camera Connect Switch</h3>
+                <div id="cam-master-status" style="font-size:12px;font-weight:800;color:var(--text-secondary);margin-top:4px;">
+                  STATUS: DISCONNECTED
+                </div>
+              </div>
+              <button id="btn-cam-master-toggle" class="btn-sm blue" type="button">Enable Camera Connect</button>
+            </div>
+          </div>
+
+          <div class="hub-grid">
+            <!-- Mode 1: Bluetooth HID / Shutter / ESP32 -->
+            <div class="hub-section">
+              <h3>1. Bluetooth Button / Shutter / ESP32 HID</h3>
+              <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+                100% iPad Safari compatible. Works with paired Bluetooth camera shutters, remotes, or ESP32 HID buttons.
+              </p>
+              <div style="font-size:12px;color:#fff;">
+                Bound Key: <strong id="cam-bound-key" style="color:var(--accent-blue);font-family:var(--font-mono);">Space / Enter / VolUp / MediaPlay</strong>
+              </div>
+              <div class="row-flex">
+                <button id="btn-cam-learn" class="btn-sm amber" type="button">Learn Trigger Button</button>
+                <button id="btn-cam-clear-key" class="btn-sm" type="button">Reset Default Keys</button>
+              </div>
+            </div>
+
+            <!-- Mode 2: Web Bluetooth BLE Direct -->
+            <div class="hub-section">
+              <h3>2. Web Bluetooth BLE Direct</h3>
+              <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+                Scan &amp; pair directly to BLE camera triggers or ESP32 GATT devices. Sends <code>START</code>/<code>STOP</code> signals.
+              </p>
+              <div id="cam-ble-status" style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">
+                Ready to scan.
+              </div>
+              <div class="row-flex">
+                <button id="btn-ble-scan" class="btn-sm blue" type="button">Scan BLE Device</button>
+                <button id="btn-ble-disconnect" class="btn-sm red" type="button">Disconnect BLE</button>
+              </div>
+            </div>
+
+            <!-- Mode 3: Wireless Wi-Fi / Local HTTP Bridge -->
+            <div class="hub-section">
+              <h3>3. Wireless Wi-Fi / HTTP Camera Trigger</h3>
+              <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+                Auto-fires HTTP requests to your Wi-Fi camera or ESP32 bridge when START / STOP is pressed on the slate.
+              </p>
+              <input id="cam-wifi-start" class="hub-input" type="url" placeholder="Start REC URL (e.g. http://192.168.1.50/rec/start)" />
+              <input id="cam-wifi-stop" class="hub-input" type="url" placeholder="Stop REC URL (e.g. http://192.168.1.50/rec/stop)" />
+              <div class="row-flex">
+                <select id="cam-wifi-method" class="hub-select" style="width:95px;">
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                </select>
+                <input id="cam-wifi-body" class="hub-input" style="flex:1;" type="text" placeholder='Optional JSON body e.g. {"cmd":"rec"}' />
+              </div>
+              <div class="row-flex">
+                <button id="btn-wifi-test-start" class="btn-sm green" type="button">Test Start</button>
+                <button id="btn-wifi-test-stop" class="btn-sm red" type="button">Test Stop</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: LIVE SYNC (ntfy.sh SSE) -->
         <div id="tab-sync" class="tab-pane">
           <div class="hub-grid">
             <div class="hub-section">
@@ -1200,7 +1345,7 @@
           </div>
         </div>
 
-        <!-- TAB 5: ALARMS & SETTINGS -->
+        <!-- TAB 6: ALARMS & SETTINGS -->
         <div id="tab-settings" class="tab-pane">
           <div class="hub-grid">
             <div class="hub-section">
@@ -1268,20 +1413,22 @@
       /* -----------------------------------------------------------------------
          1. CONSTANTS & INITIAL STATE
       ----------------------------------------------------------------------- */
-      const STORAGE_KEY = 'believers_slate_pro_v3';
+      const STORAGE_KEY = 'believers_slate_pro_v4';
       const DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
-      const FPS_CYCLE = [24, 25, 30, 48, 50, 60, 120];
-      const CAM_PRESETS = ['NIKON Z8', 'NIKON ZR', 'A-CAM', 'B-CAM'];
-      const BOUNCE_CYCLE = ['WHITE BOUNCE', 'SILVER BOUNCE', 'GOLD BOUNCE', 'NEGATIVE FILL', 'DIFFUSER'];
 
-      function getFormattedDate() {
+      const ROLL_OPTIONS = ['A001', 'A002', 'A003', 'B001', 'B002'];
+      const CAMERA_OPTIONS = ['NIKON Z8', 'NIKON ZR', 'A-CAM', 'B-CAM', 'C-CAM', 'SONY FX3', 'RED KOMODO', 'ARRI ALEXA', 'DRONE', 'GIMBAL'];
+      const FPS_OPTIONS = [23.976, 24, 25, 29.97, 30, 48, 50, 60, 120];
+      const INTEXT_OPTIONS = ['INT', 'EXT', 'INT/EXT', 'STUDIO', 'VFX / GREEN'];
+      const DAYNIGHT_OPTIONS = ['DAY', 'NIGHT', 'DAWN', 'DUSK', 'GOLDEN HR', 'MAGIC HR'];
+      const BOUNCE_OPTIONS = ['WHITE BOUNCE', 'SILVER BOUNCE', 'GOLD BOUNCE', 'NEGATIVE FILL', 'DIFFUSION / SILK', 'PRACTICAL ONLY', 'NO BOUNCE'];
+
+      function formatDisplayDate(d = new Date()) {
         const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-        const d = new Date();
         return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
       }
 
-      function getISODate() {
-        const d = new Date();
+      function getISODate(d = new Date()) {
         return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
       }
 
@@ -1294,7 +1441,7 @@
           take: 1,
           roll: 'A001',
           camera: 'NIKON Z8',
-          date: getFormattedDate(),
+          date: formatDisplayDate(),
           fps: 24,
           intExt: 'INT',
           dayNight: 'DAY',
@@ -1309,9 +1456,17 @@
           micSensitivity: 70,
           roomId: 'believers-slate-jaxson-jay'
         },
+        camConnect: {
+          enabled: false,
+          customKey: '',
+          wifiStartUrl: '',
+          wifiStopUrl: '',
+          wifiMethod: 'GET',
+          wifiBody: ''
+        },
         activeFileId: initFileId,
         files: [
-          { id: initFileId, name: 'Day 01 - Main Shoot', date: getFormattedDate(), logs: [] }
+          { id: initFileId, name: 'Day 01 - Main Shoot', date: formatDisplayDate(), logs: [] }
         ],
         scenePresets: [
           { id: 'sp_1', scene: '24B', bounce: 'WHITE BOUNCE', audioCue: 'Boom + Lav', dialogue: 'Hero close-up dialogue beat' }
@@ -1329,6 +1484,7 @@
           return {
             slate: { ...defaultState.slate, ...(p.slate || {}) },
             settings: { ...defaultState.settings, ...(p.settings || {}) },
+            camConnect: { ...defaultState.camConnect, ...(p.camConnect || {}) },
             activeFileId: p.activeFileId || (p.files && p.files[0]?.id) || initFileId,
             files: (Array.isArray(p.files) && p.files.length) ? p.files : defaultState.files,
             scenePresets: Array.isArray(p.scenePresets) ? p.scenePresets : defaultState.scenePresets,
@@ -1357,6 +1513,7 @@
         clapperStripe: $('clapper-stripe'),
         syncFlash: $('sync-flash'),
         toast: $('toast'),
+        popover: $('inline-popover'),
         alarmBanner: $('alarm-banner'),
         alarmBannerLabel: $('alarm-banner-label'),
         btnAlarmSnooze: $('btn-alarm-snooze'),
@@ -1364,26 +1521,34 @@
 
         inDirector: $('in-director'),
         inProduction: $('in-production'),
-        inScene: $('in-scene'),
+        btnScenePick: $('btn-scene-pick'),
         inTake: $('in-take'),
         btnTakeMinus: $('btn-take-minus'),
         btnTakePlus: $('btn-take-plus'),
-        inRoll: $('in-roll'),
-        inCamera: $('in-camera'),
-        btnCamCycle: $('btn-cam-cycle'),
-        inDate: $('in-date'),
-        btnFpsCycle: $('btn-fps-cycle'),
-        btnIntExt: $('btn-int-ext'),
-        btnDayNight: $('btn-day-night'),
+        btnRollPick: $('btn-roll-pick'),
+
+        btnCameraPick: $('btn-camera-pick'),
+        valCamera: $('val-camera'),
+        btnDatePick: $('btn-date-pick'),
+        valDate: $('val-date'),
+        btnFpsPick: $('btn-fps-pick'),
+        valFps: $('val-fps'),
+        btnIntExtPick: $('btn-intext-pick'),
+        valIntExt: $('val-intext'),
+        btnDayNightPick: $('btn-daynight-pick'),
+        valDayNight: $('val-daynight'),
 
         tcDisplay: $('tc-display'),
         badgeSound: $('badge-sound'),
         badgeBounce: $('badge-bounce'),
+        valBounce: $('val-bounce'),
 
         pillSync: $('pill-sync'),
         pillSyncText: $('pill-sync-text'),
         pillFile: $('pill-file'),
         pillFileText: $('pill-file-text'),
+        pillCam: $('pill-cam'),
+        pillCamText: $('pill-cam-text'),
         btnMicClap: $('btn-mic-clap'),
         btnPip: $('btn-pip'),
 
@@ -1418,6 +1583,21 @@
         inVaultRestore: $('in-vault-restore'),
         vaultList: $('vault-list'),
 
+        camMasterStatus: $('cam-master-status'),
+        btnCamMasterToggle: $('btn-cam-master-toggle'),
+        camBoundKey: $('cam-bound-key'),
+        btnCamLearn: $('btn-cam-learn'),
+        btnCamClearKey: $('btn-cam-clear-key'),
+        camBleStatus: $('cam-ble-status'),
+        btnBleScan: $('btn-ble-scan'),
+        btnBleDisconnect: $('btn-ble-disconnect'),
+        camWifiStart: $('cam-wifi-start'),
+        camWifiStop: $('cam-wifi-stop'),
+        camWifiMethod: $('cam-wifi-method'),
+        camWifiBody: $('cam-wifi-body'),
+        btnWifiTestStart: $('btn-wifi-test-start'),
+        btnWifiTestStop: $('btn-wifi-test-stop'),
+
         syncRoomInput: $('sync-room-input'),
         btnSyncConnect: $('btn-sync-connect'),
         btnSyncDisconnect: $('btn-sync-disconnect'),
@@ -1443,7 +1623,7 @@
       };
 
       /* -----------------------------------------------------------------------
-         3. HELPERS (TOAST & HTML ESCAPE)
+         3. HELPERS (TOAST, ESCAPE & INLINE VIEWPORT-CLAMPED POPOVER)
       ----------------------------------------------------------------------- */
       let toastTimer = null;
       function showToast(msg) {
@@ -1458,6 +1638,113 @@
           .replace(/&/g, '&amp;').replace(/</g, '&lt;')
           .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
+
+      let activePopoverAnchor = null;
+
+      function closePopover() {
+        el.popover.classList.remove('open');
+        el.popover.innerHTML = '';
+        activePopoverAnchor = null;
+      }
+
+      function openPopover(anchorEl, title, items, currentVal, onSelect, customOpts = null) {
+        if (activePopoverAnchor === anchorEl && el.popover.classList.contains('open')) {
+          closePopover();
+          return;
+        }
+        activePopoverAnchor = anchorEl;
+        el.popover.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'pop-header';
+        header.textContent = title;
+        el.popover.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'pop-list';
+
+        items.forEach(item => {
+          const val = typeof item === 'object' ? item.value : item;
+          const label = typeof item === 'object' ? item.label : String(item);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pop-item' + (String(val) === String(currentVal) ? ' selected' : '');
+          btn.innerHTML = `<span>${esc(label)}</span>${String(val) === String(currentVal) ? '<span>✓</span>' : ''}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            onSelect(val);
+            closePopover();
+          });
+          list.appendChild(btn);
+        });
+        el.popover.appendChild(list);
+
+        if (customOpts) {
+          const crow = document.createElement('div');
+          crow.className = 'pop-custom-row';
+          if (customOpts.type === 'date') {
+            crow.innerHTML = `
+              <input id="pop-date-in" class="hub-input" type="date" style="flex:1;color-scheme:dark;padding:6px 8px;" value="${getISODate()}" />
+              <button id="pop-date-today" class="btn-sm amber" type="button">Today</button>
+            `;
+            el.popover.appendChild(crow);
+            crow.querySelector('#pop-date-in').addEventListener('change', e => {
+              if (!e.target.value) return;
+              const [y, m, d] = e.target.value.split('-').map(Number);
+              onSelect(formatDisplayDate(new Date(y, m - 1, d)));
+              closePopover();
+            });
+            crow.querySelector('#pop-date-today').addEventListener('click', e => {
+              e.stopPropagation();
+              onSelect(formatDisplayDate(new Date()));
+              closePopover();
+            });
+          } else {
+            crow.innerHTML = `
+              <input id="pop-custom-in" class="hub-input" type="${customOpts.inputType || 'text'}" placeholder="${esc(customOpts.placeholder || 'Custom...')}" style="flex:1;padding:6px 8px;font-size:12px;" />
+              <button id="pop-custom-ok" class="btn-sm amber" type="button">Set</button>
+            `;
+            el.popover.appendChild(crow);
+            const inp = crow.querySelector('#pop-custom-in');
+            const applyCustom = () => {
+              const v = inp.value.trim();
+              if (v) { onSelect(v); closePopover(); }
+            };
+            crow.querySelector('#pop-custom-ok').addEventListener('click', e => { e.stopPropagation(); applyCustom(); });
+            inp.addEventListener('keydown', e => { if (e.key === 'Enter') applyCustom(); });
+          }
+        }
+
+        // Show & clamp inside viewport bounds (iPad Portrait & Landscape safe)
+        el.popover.style.visibility = 'hidden';
+        el.popover.classList.add('open');
+
+        const rect = anchorEl.getBoundingClientRect();
+        const popRect = el.popover.getBoundingClientRect();
+        const pad = 10;
+
+        let left = rect.left;
+        if (left + popRect.width > window.innerWidth - pad) {
+          left = window.innerWidth - popRect.width - pad;
+        }
+        if (left < pad) left = pad;
+
+        let top = rect.bottom + 6;
+        if (top + popRect.height > window.innerHeight - pad) {
+          top = rect.top - popRect.height - 6;
+        }
+        if (top < pad) top = pad;
+
+        el.popover.style.left = `${left}px`;
+        el.popover.style.top = `${top}px`;
+        el.popover.style.visibility = 'visible';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!el.popover.classList.contains('open')) return;
+        if (el.popover.contains(e.target) || (activePopoverAnchor && activePopoverAnchor.contains(e.target))) return;
+        closePopover();
+      });
 
       /* -----------------------------------------------------------------------
          4. WEB AUDIO 'TAK!' CLAP SOUND & ALARM CHIME
@@ -1478,7 +1765,6 @@
           if (!ctx) return;
           const now = ctx.currentTime;
 
-          // Crisp wooden snap noise burst
           const len = Math.floor(ctx.sampleRate * 0.08);
           const buf = ctx.createBuffer(1, len, ctx.sampleRate);
           const ch = buf.getChannelData(0);
@@ -1502,7 +1788,6 @@
           gain.connect(ctx.destination);
           src.start(now);
 
-          // Woody body resonance
           const osc = ctx.createOscillator();
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(460, now);
@@ -1540,7 +1825,122 @@
       }
 
       /* -----------------------------------------------------------------------
-         5. TIMECODE ENGINE & RECORDING CONTROLS
+         5. CAMERA CONNECT MODULE (BLUETOOTH HID / BLE / WI-FI HTTP)
+      ----------------------------------------------------------------------- */
+      let bleDevice = null;
+      let bleCharacteristic = null;
+      let learningKey = false;
+
+      function updateCamConnectUI() {
+        const cc = state.camConnect;
+        let status = 'DISCONNECTED';
+        let pillLabel = 'CAM: OFF';
+        let activeClass = false;
+
+        if (cc.enabled) {
+          if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
+            status = `CONNECTED (BLE: ${bleDevice.name || 'Device'})`;
+            pillLabel = 'CAM: LINKED';
+            activeClass = true;
+          } else {
+            status = 'ARMED (HID / WI-FI READY)';
+            pillLabel = 'CAM: ARMED';
+            activeClass = true;
+          }
+        }
+
+        el.camMasterStatus.textContent = `STATUS: ${status}`;
+        el.camMasterStatus.style.color = activeClass ? 'var(--accent-blue)' : 'var(--text-secondary)';
+        el.btnCamMasterToggle.textContent = cc.enabled ? 'Disable Camera Connect' : 'Enable Camera Connect';
+        el.btnCamMasterToggle.className = cc.enabled ? 'btn-sm red' : 'btn-sm blue';
+
+        el.pillCam.classList.toggle('is-blue', activeClass);
+        el.pillCamText.textContent = pillLabel;
+
+        el.camBoundKey.textContent = cc.customKey
+          ? `Custom: ${cc.customKey}`
+          : 'Space / Enter / VolUp / MediaPlay';
+
+        el.camWifiStart.value = cc.wifiStartUrl || '';
+        el.camWifiStop.value = cc.wifiStopUrl || '';
+        el.camWifiMethod.value = cc.wifiMethod || 'GET';
+        el.camWifiBody.value = cc.wifiBody || '';
+      }
+
+      async function fireCameraTrigger(action) {
+        if (!state.camConnect.enabled) return;
+
+        // 1. BLE GATT Write if connected
+        if (bleCharacteristic) {
+          try {
+            const data = new TextEncoder().encode(action);
+            if (bleCharacteristic.writeValueWithoutResponse) {
+              await bleCharacteristic.writeValueWithoutResponse(data);
+            } else {
+              await bleCharacteristic.writeValue(data);
+            }
+          } catch (e) {}
+        }
+
+        // 2. Wi-Fi / Local HTTP Request if URL configured
+        const url = action === 'START' ? state.camConnect.wifiStartUrl : state.camConnect.wifiStopUrl;
+        if (url && url.trim()) {
+          try {
+            const opts = { method: state.camConnect.wifiMethod || 'GET', mode: 'no-cors' };
+            if (opts.method === 'POST' && state.camConnect.wifiBody.trim()) {
+              opts.headers = { 'Content-Type': 'application/json' };
+              opts.body = state.camConnect.wifiBody.trim();
+            }
+            fetch(url.trim(), opts).catch(() => {});
+          } catch (e) {}
+        }
+      }
+
+      async function scanBleDevice() {
+        if (!navigator.bluetooth) {
+          el.camBleStatus.textContent = 'Web Bluetooth not supported in iOS Safari. Use Mode 1 (Bluetooth HID Shutter) or Mode 3 (Wi-Fi Trigger).';
+          el.camBleStatus.style.color = 'var(--accent-amber)';
+          showToast('Use Bluetooth HID or Wi-Fi on iPad Safari');
+          return;
+        }
+        try {
+          el.camBleStatus.textContent = 'Scanning for BLE devices...';
+          bleDevice = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: ['battery_service', '0000ffe0-0000-1000-8000-00805f9b34fb']
+          });
+          const server = await bleDevice.gatt.connect();
+          const services = await server.getPrimaryServices();
+          for (const svc of services) {
+            const chars = await svc.getCharacteristics();
+            const writable = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
+            if (writable) { bleCharacteristic = writable; break; }
+          }
+          state.camConnect.enabled = true;
+          saveState();
+          el.camBleStatus.textContent = `Connected: ${bleDevice.name || 'BLE Trigger'}`;
+          el.camBleStatus.style.color = 'var(--accent-green)';
+          updateCamConnectUI();
+          showToast('BLE Camera Trigger Connected');
+        } catch (err) {
+          el.camBleStatus.textContent = 'BLE scan cancelled or failed.';
+          el.camBleStatus.style.color = 'var(--text-muted)';
+        }
+      }
+
+      function disconnectBleDevice() {
+        if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
+          bleDevice.gatt.disconnect();
+        }
+        bleDevice = null;
+        bleCharacteristic = null;
+        el.camBleStatus.textContent = 'BLE Disconnected.';
+        el.camBleStatus.style.color = 'var(--text-muted)';
+        updateCamConnectUI();
+      }
+
+      /* -----------------------------------------------------------------------
+         6. TIMECODE ENGINE & RECORDING CONTROLS
       ----------------------------------------------------------------------- */
       let isRecording = false;
       let startEpoch = 0;
@@ -1559,7 +1959,7 @@
         const h = Math.floor(totalSec / 3600);
         const m = Math.floor((totalSec % 3600) / 60);
         const s = totalSec % 60;
-        const effFps = Math.round(Number(fps) || 24);
+        const effFps = Math.max(1, Math.round(Number(fps) || 24));
         const f = Math.min(effFps - 1, Math.floor(((safe % 1000) / 1000) * effFps));
         return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}:${String(f).padStart(2,'0')}`;
       }
@@ -1592,6 +1992,7 @@
           startEpoch = remoteStartEpoch || Date.now();
           document.body.classList.add('is-recording');
           tickLoop();
+          fireCameraTrigger('START');
           if (!fromRemote) sendSyncEvent({ type: 'START', startEpoch });
         } else {
           showToast('Sync Clap Marker');
@@ -1609,6 +2010,7 @@
         isRecording = false;
         if (rafId) cancelAnimationFrame(rafId);
         document.body.classList.remove('is-recording');
+        fireCameraTrigger('STOP');
 
         const entry = {
           id: 'log_' + endEpoch,
@@ -1620,7 +2022,7 @@
           startTime: formatClock(startEpoch),
           endTime: formatClock(endEpoch),
           duration,
-          note: ''
+          note: state.slate.bounce
         };
 
         const activeFile = getActiveFile();
@@ -1658,14 +2060,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         6. 5-STAGE DSP CLAP-ONLY MIC DETECTOR
-            Rejects speech, rustling, and ambient noise; triggers ONLY on
-            sharp close-range claps using:
-            Stage 1: High-band (1.4kHz–5.5kHz) vs Low vocal band (80Hz–500Hz)
-            Stage 2: Sudden transient attack spike vs rolling baseline
-            Stage 3: Peak-to-average (crest) ratio check
-            Stage 4: Absolute close-range amplitude gate
-            Stage 5: Rapid impulse decay (~75ms) verification
+         7. 5-STAGE DSP CLAP-ONLY MIC DETECTOR
       ----------------------------------------------------------------------- */
       let micStream = null;
       let micActive = false;
@@ -1673,10 +2068,7 @@
       let lastClapTrigger = 0;
 
       async function toggleMicClap() {
-        if (micActive) {
-          stopMicClap();
-          return;
-        }
+        if (micActive) { stopMicClap(); return; }
         try {
           micStream = await navigator.mediaDevices.getUserMedia({
             audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
@@ -1712,7 +2104,6 @@
             analyser.getByteFrequencyData(freqData);
             analyser.getByteTimeDomainData(timeData);
 
-            // Compute band energies
             let lowSum = 0;
             for (let i = lowStart; i <= lowEnd; i++) lowSum += freqData[i];
             const lowAvg = lowSum / Math.max(1, lowEnd - lowStart + 1);
@@ -1721,9 +2112,7 @@
             for (let i = highStart; i <= highEnd; i++) highSum += freqData[i];
             const highAvg = highSum / Math.max(1, highEnd - highStart + 1);
 
-            // Time-domain peak & RMS for crest factor
-            let peak = 0;
-            let sumSq = 0;
+            let peak = 0, sumSq = 0;
             for (let i = 0; i < timeData.length; i++) {
               const v = Math.abs(timeData[i] - 128) / 128;
               if (v > peak) peak = v;
@@ -1732,14 +2121,12 @@
             const rms = Math.sqrt(sumSq / timeData.length) || 0.001;
             const crest = peak / rms;
 
-            // Update live meter in Settings
             el.clapMeterFill.style.width = Math.min(100, Math.round(peak * 140)) + '%';
 
-            const sens = state.settings.micSensitivity / 100; // 0.25 - 0.95
-            const ampGate = 0.52 - (sens * 0.34); // stricter at lower sensitivity
+            const sens = state.settings.micSensitivity / 100;
+            const ampGate = 0.52 - (sens * 0.34);
             const now = performance.now();
 
-            // Stage 5: Check pending candidate after ~75ms for rapid impulse decay
             if (pendingCandidate && now - pendingCandidate.time >= 75) {
               const decayed = highAvg < pendingCandidate.highPeak * 0.55;
               if (decayed && Date.now() - lastClapTrigger > 1200) {
@@ -1754,20 +2141,17 @@
               pendingCandidate = null;
             }
 
-            // Stages 1–4: Evaluate impulse candidate
             if (!pendingCandidate && peak > ampGate) {
               const highToLowRatio = highAvg / (lowAvg + 1);
               const spikeRatio = highAvg / (rollingHighAvg + 1);
-
               if (highToLowRatio < 0.95) {
-                el.clapTestStatus.textContent = 'Rejected: Voice / Low Freq';
+                el.clapTestStatus.textContent = 'Voice Rejected';
                 el.clapTestStatus.style.color = 'var(--text-muted)';
               } else if (spikeRatio > 2.2 && crest > 2.6 && highAvg > 38) {
                 pendingCandidate = { time: now, highPeak: highAvg };
               }
             }
 
-            // Slow rolling baseline update
             rollingHighAvg = rollingHighAvg * 0.92 + highAvg * 0.08;
             micRaf = requestAnimationFrame(analyzeLoop);
           }
@@ -1791,7 +2175,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         7. ZERO-DEPENDENCY MULTI-DISPLAY LIVE SYNC (ntfy.sh SSE)
+         8. ZERO-DEPENDENCY MULTI-DISPLAY LIVE SYNC (ntfy.sh SSE)
       ----------------------------------------------------------------------- */
       let sseSource = null;
       let syncLive = false;
@@ -1818,18 +2202,11 @@
         disconnectSync(true);
         const room = getCleanRoom();
         if (!room) return;
-
         setSyncPill(false, 'SYNC: CONNECTING...');
         logSync(`Connecting to ntfy.sh/${room}...`);
-
         try {
           sseSource = new EventSource(`https://ntfy.sh/${room}/sse`);
-
-          sseSource.onopen = () => {
-            setSyncPill(true, 'SYNC LIVE');
-            logSync(`Connected to room: ${room}`);
-          };
-
+          sseSource.onopen = () => { setSyncPill(true, 'SYNC LIVE'); logSync(`Connected: ${room}`); };
           sseSource.onmessage = (e) => {
             try {
               const packet = JSON.parse(e.data);
@@ -1839,89 +2216,68 @@
               handleSyncPayload(payload);
             } catch (err) {}
           };
-
-          sseSource.onerror = () => {
-            setSyncPill(false, 'SYNC: OFFLINE');
-          };
+          sseSource.onerror = () => setSyncPill(false, 'SYNC: OFFLINE');
         } catch (err) {
           setSyncPill(false, 'SYNC: OFFLINE');
-          logSync('Offline mode active.');
         }
       }
 
       function disconnectSync(silent = false) {
-        if (sseSource) {
-          sseSource.close();
-          sseSource = null;
-        }
+        if (sseSource) { sseSource.close(); sseSource = null; }
         setSyncPill(false, 'SYNC: OFF');
         if (!silent) logSync('Disconnected.');
       }
 
       function sendSyncEvent(payload) {
         if (!syncLive) return;
-        const room = getCleanRoom();
-        fetch(`https://ntfy.sh/${room}`, {
+        fetch(`https://ntfy.sh/${getCleanRoom()}`, {
           method: 'POST',
           body: JSON.stringify({ ...payload, sender: DEVICE_ID })
         }).catch(() => {});
       }
 
       function handleSyncPayload(msg) {
-        if (msg.type === 'START') {
-          logSync('Remote START received');
-          startClap(msg.startEpoch, true);
-        } else if (msg.type === 'STOP') {
-          logSync('Remote STOP received');
-          stopAndLog(true, msg.endEpoch);
-        } else if (msg.type === 'RESET') {
-          logSync('Remote RESET received');
-          resetTimer(true);
-        } else if (msg.type === 'STATE_UPDATE' && msg.slate) {
+        if (msg.type === 'START') { logSync('Remote START'); startClap(msg.startEpoch, true); }
+        else if (msg.type === 'STOP') { logSync('Remote STOP'); stopAndLog(true, msg.endEpoch); }
+        else if (msg.type === 'RESET') { logSync('Remote RESET'); resetTimer(true); }
+        else if (msg.type === 'STATE_UPDATE' && msg.slate) {
           state.slate = { ...state.slate, ...msg.slate };
           saveState();
           syncUIFromState();
-          logSync('Slate fields synced from remote');
+          logSync('Slate synced');
         } else if (msg.type === 'PING') {
-          logSync('PING received → sending PONG');
+          logSync('PING → PONG');
           sendSyncEvent({ type: 'PONG' });
         } else if (msg.type === 'PONG') {
-          logSync('PONG received — Remote device online!');
+          logSync('PONG received!');
           showToast('Remote Device Online (PONG)');
         }
       }
 
       /* -----------------------------------------------------------------------
-         8. IPAD PiP FLOATING MINI-TIMER
+         9. IPAD PiP FLOATING MINI-TIMER
       ----------------------------------------------------------------------- */
-      let pipTimer = null;
       let pipInit = false;
-
       function drawPipCanvas() {
         const ctx = el.pipCanvas.getContext('2d');
         const w = el.pipCanvas.width, h = el.pipCanvas.height;
-        ctx.fillStyle = '#050608';
+        ctx.fillStyle = '#050507';
         ctx.fillRect(0, 0, w, h);
-
-        ctx.strokeStyle = isRecording ? '#ef4444' : '#334155';
+        ctx.strokeStyle = isRecording ? '#ff2a3c' : '#334155';
         ctx.lineWidth = isRecording ? 10 : 4;
         ctx.strokeRect(5, 5, w - 10, h - 10);
-
         ctx.fillStyle = '#94a3b8';
         ctx.font = 'bold 20px -apple-system, sans-serif';
         ctx.fillText(`${state.slate.production}  •  SC ${state.slate.scene} / TK ${state.slate.take}`, 24, 44);
-
         if (isRecording) {
-          ctx.fillStyle = '#ef4444';
+          ctx.fillStyle = '#ff2a3c';
           ctx.beginPath();
           ctx.arc(w - 34, 36, 9, 0, Math.PI * 2);
           ctx.fill();
         }
-
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 66px ui-monospace, monospace';
         ctx.fillText(currentTC, 24, 158);
-
         ctx.fillStyle = '#f59e0b';
         ctx.font = 'bold 22px -apple-system, sans-serif';
         ctx.fillText(`${state.slate.camera}  •  ${state.slate.fps} FPS`, 24, 224);
@@ -1931,30 +2287,24 @@
         try {
           if (!pipInit) {
             drawPipCanvas();
-            pipTimer = setInterval(drawPipCanvas, 60);
-            if (el.pipCanvas.captureStream) {
-              el.pipVideo.srcObject = el.pipCanvas.captureStream(20);
-            }
+            setInterval(drawPipCanvas, 60);
+            if (el.pipCanvas.captureStream) el.pipVideo.srcObject = el.pipCanvas.captureStream(20);
             await el.pipVideo.play();
             pipInit = true;
           }
-          if (document.pictureInPictureElement) {
-            await document.exitPictureInPicture();
-          } else if (el.pipVideo.requestPictureInPicture) {
-            await el.pipVideo.requestPictureInPicture();
-          } else if (el.pipVideo.webkitSetPresentationMode) {
+          if (document.pictureInPictureElement) await document.exitPictureInPicture();
+          else if (el.pipVideo.requestPictureInPicture) await el.pipVideo.requestPictureInPicture();
+          else if (el.pipVideo.webkitSetPresentationMode) {
             const next = el.pipVideo.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture';
             el.pipVideo.webkitSetPresentationMode(next);
-          } else {
-            showToast('PiP unavailable in this browser');
-          }
+          } else showToast('PiP unavailable in this browser');
         } catch (e) {
           showToast('Tap PiP again after interacting');
         }
       }
 
       /* -----------------------------------------------------------------------
-         9. INDEXEDDB PATCH VAULT
+         10. INDEXEDDB PATCH VAULT & ALARMS
       ----------------------------------------------------------------------- */
       const DB_NAME = 'BelieversPatchVaultDB';
       const STORE = 'patches';
@@ -1976,9 +2326,8 @@
         try {
           const db = await openVaultDB();
           const tx = db.transaction(STORE, 'readwrite');
-          const id = `PATCH_${getISODate()}_${Date.now()}.json`;
           tx.objectStore(STORE).put({
-            id,
+            id: `PATCH_${getISODate()}_${Date.now()}.json`,
             note,
             time: new Date().toLocaleTimeString(),
             data: JSON.parse(JSON.stringify(state))
@@ -1990,8 +2339,7 @@
         el.vaultList.innerHTML = '';
         try {
           const db = await openVaultDB();
-          const tx = db.transaction(STORE, 'readonly');
-          const req = tx.objectStore(STORE).getAll();
+          const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
           req.onsuccess = () => {
             const rows = (req.result || []).sort((a, b) => b.id.localeCompare(a.id)).slice(0, 20);
             if (!rows.length) {
@@ -2021,11 +2369,7 @@
         } catch (e) {}
       }
 
-      /* -----------------------------------------------------------------------
-         10. SHOOT ALARMS ENGINE
-      ----------------------------------------------------------------------- */
       let activeAlarm = null;
-
       setInterval(() => {
         const now = Date.now();
         state.alarms.forEach(al => {
@@ -2074,24 +2418,24 @@
         const s = state.slate;
         el.inDirector.value = s.director;
         el.inProduction.value = s.production;
-        el.inScene.value = s.scene;
+        el.btnScenePick.textContent = s.scene;
         el.inTake.value = s.take;
-        el.inRoll.value = s.roll;
-        el.inCamera.value = s.camera;
-        el.inDate.value = s.date;
-        el.btnFpsCycle.textContent = `${s.fps} fps`;
-        el.btnIntExt.textContent = s.intExt;
-        el.btnDayNight.textContent = s.dayNight;
+        el.btnRollPick.textContent = s.roll;
+        el.valCamera.textContent = s.camera;
+        el.valDate.textContent = s.date;
+        el.valFps.textContent = `${s.fps} fps`;
+        el.valIntExt.textContent = s.intExt;
+        el.valDayNight.textContent = s.dayNight;
 
         el.badgeSound.classList.toggle('sound-on', state.settings.soundOn);
         el.badgeSound.innerHTML = `<span>SOUND: ${state.settings.soundOn ? 'ON' : 'OFF'}</span>`;
-        el.badgeBounce.innerHTML = `<span>BOUNCE: ${esc(s.bounce)}</span>`;
+        el.valBounce.textContent = `BOUNCE: ${s.bounce}`;
 
         const af = getActiveFile();
-        el.pillFileText.textContent = af.name;
+        el.pillFileText.textContent = af.name.toUpperCase();
         el.hubBadge.textContent = af.logs.length;
 
-        el.prepBounce.value = s.bounce;
+        el.prepBounce.value = BOUNCE_OPTIONS.includes(s.bounce) ? s.bounce : 'WHITE BOUNCE';
         el.prepAudio.value = s.audioCue || '';
         el.prepDialogue.value = s.dialogue || '';
 
@@ -2100,6 +2444,8 @@
         el.micSensLabel.textContent = state.settings.micSensitivity + '%';
         el.chkFlash.checked = state.settings.syncFlash;
         el.chkAutotake.checked = state.settings.autoTake;
+
+        updateCamConnectUI();
       }
 
       function renderHub() {
@@ -2178,8 +2524,205 @@
       }
 
       /* -----------------------------------------------------------------------
-         12. EXPORTS & EVENT WIRING
+         12. INLINE DROPDOWN PICKERS & EVENT WIRING
       ----------------------------------------------------------------------- */
+      function onSlateChange() {
+        saveState();
+        syncUIFromState();
+        sendSyncEvent({ type: 'STATE_UPDATE', slate: state.slate });
+      }
+
+      el.inDirector.addEventListener('input', e => { state.slate.director = e.target.value; onSlateChange(); });
+      el.inProduction.addEventListener('input', e => { state.slate.production = e.target.value; onSlateChange(); });
+      el.inTake.addEventListener('input', e => { state.slate.take = Math.max(1, parseInt(e.target.value, 10) || 1); onSlateChange(); });
+
+      el.btnTakeMinus.addEventListener('click', () => {
+        state.slate.take = Math.max(1, (parseInt(state.slate.take, 10) || 1) - 1);
+        onSlateChange();
+      });
+      el.btnTakePlus.addEventListener('click', () => {
+        state.slate.take = (parseInt(state.slate.take, 10) || 1) + 1;
+        onSlateChange();
+      });
+
+      // SCENE Inline Dropdown (Saved Scene Prep + Custom)
+      el.btnScenePick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const items = state.scenePresets.map(p => ({
+          value: p.scene,
+          label: `SC ${p.scene}${p.dialogue ? ' — ' + p.dialogue.slice(0, 22) : ''}`
+        }));
+        if (!items.some(i => i.value === state.slate.scene)) {
+          items.unshift({ value: state.slate.scene, label: `SC ${state.slate.scene} (Current)` });
+        }
+        openPopover(el.btnScenePick, 'Select Scene', items, state.slate.scene, (val) => {
+          state.slate.scene = String(val).toUpperCase();
+          const match = state.scenePresets.find(p => p.scene === state.slate.scene);
+          if (match) { state.slate.bounce = match.bounce; state.slate.dialogue = match.dialogue; }
+          onSlateChange();
+        }, { placeholder: 'Custom Scene (e.g. 25A)' });
+      });
+
+      // ROLL Inline Dropdown (+ Increment Roll + Custom)
+      el.btnRollPick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const items = [
+          ...ROLL_OPTIONS.map(r => ({ value: r, label: r })),
+          { value: '__INC__', label: '+ Increment Current Roll' }
+        ];
+        openPopover(el.btnRollPick, 'Select Roll', items, state.slate.roll, (val) => {
+          if (val === '__INC__') {
+            const m = state.slate.roll.match(/^([A-Z]*)(\d+)$/i);
+            if (m) {
+              const nextNum = String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0');
+              state.slate.roll = (m[1] || 'A').toUpperCase() + nextNum;
+            } else {
+              state.slate.roll = 'A002';
+            }
+          } else {
+            state.slate.roll = String(val).toUpperCase();
+          }
+          onSlateChange();
+        }, { placeholder: 'Custom Roll (e.g. C004)' });
+      });
+
+      // CAMERA Inline Dropdown
+      el.btnCameraPick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopover(el.btnCameraPick, 'Select Camera', CAMERA_OPTIONS, state.slate.camera, (val) => {
+          state.slate.camera = String(val).toUpperCase();
+          onSlateChange();
+        }, { placeholder: 'Custom Camera...' });
+      });
+
+      // DATE Inline Popover
+      el.btnDatePick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopover(el.btnDatePick, 'Select Shoot Date', [], state.slate.date, (val) => {
+          state.slate.date = String(val).toUpperCase();
+          onSlateChange();
+        }, { type: 'date' });
+      });
+
+      // FPS Inline Dropdown
+      el.btnFpsPick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const items = FPS_OPTIONS.map(f => ({ value: f, label: `${f} fps` }));
+        openPopover(el.btnFpsPick, 'Select Frame Rate (FPS)', items, state.slate.fps, (val) => {
+          const num = parseFloat(val);
+          if (!isNaN(num) && num > 0) {
+            state.slate.fps = num;
+            onSlateChange();
+          }
+        }, { inputType: 'number', placeholder: 'Custom FPS (e.g. 96)' });
+      });
+
+      // INT/EXT Inline Dropdown
+      el.btnIntExtPick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopover(el.btnIntExtPick, 'Select Location Type', INTEXT_OPTIONS, state.slate.intExt, (val) => {
+          state.slate.intExt = String(val).toUpperCase();
+          onSlateChange();
+        });
+      });
+
+      // DAY/NIGHT Inline Dropdown
+      el.btnDayNightPick.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopover(el.btnDayNightPick, 'Select Time of Day', DAYNIGHT_OPTIONS, state.slate.dayNight, (val) => {
+          state.slate.dayNight = String(val).toUpperCase();
+          onSlateChange();
+        });
+      });
+
+      // BOUNCE Inline Dropdown
+      el.badgeBounce.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopover(el.badgeBounce, 'Select Lighting Bounce', BOUNCE_OPTIONS, state.slate.bounce, (val) => {
+          state.slate.bounce = String(val).toUpperCase();
+          onSlateChange();
+        }, { placeholder: 'Custom Bounce...' });
+      });
+
+      el.badgeSound.addEventListener('click', () => {
+        state.settings.soundOn = !state.settings.soundOn;
+        saveState();
+        syncUIFromState();
+      });
+
+      // Core Action Bar & Utility Strip
+      el.clapperStripe.addEventListener('click', () => startClap());
+      el.btnStart.addEventListener('click', () => startClap());
+      el.btnStop.addEventListener('click', () => stopAndLog());
+      el.btnReset.addEventListener('click', () => resetTimer());
+      el.btnMicClap.addEventListener('click', toggleMicClap);
+      el.btnPip.addEventListener('click', togglePiP);
+
+      // Hub Navigation
+      function openHub(tab = 'logs') {
+        closePopover();
+        renderHub();
+        document.querySelectorAll('.hub-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+        el.hubBackdrop.classList.add('open');
+      }
+
+      el.btnHub.addEventListener('click', () => openHub('logs'));
+      el.pillFile.addEventListener('click', () => openHub('logs'));
+      el.pillSync.addEventListener('click', () => openHub('sync'));
+      el.pillCam.addEventListener('click', () => openHub('cam'));
+      el.btnCloseHub.addEventListener('click', () => el.hubBackdrop.classList.remove('open'));
+      el.hubBackdrop.addEventListener('click', e => {
+        if (e.target === el.hubBackdrop) el.hubBackdrop.classList.remove('open');
+      });
+      document.querySelectorAll('.hub-tab').forEach(t => t.addEventListener('click', () => openHub(t.dataset.tab)));
+
+      // Camera Connect Controls
+      el.btnCamMasterToggle.addEventListener('click', () => {
+        state.camConnect.enabled = !state.camConnect.enabled;
+        saveState();
+        updateCamConnectUI();
+        showToast(state.camConnect.enabled ? 'Camera Connect Enabled' : 'Camera Connect Disabled');
+      });
+
+      el.btnCamLearn.addEventListener('click', () => {
+        learningKey = true;
+        el.btnCamLearn.textContent = 'Press Bluetooth Button Now...';
+        showToast('Press any Bluetooth shutter/key now');
+      });
+
+      el.btnCamClearKey.addEventListener('click', () => {
+        state.camConnect.customKey = '';
+        learningKey = false;
+        el.btnCamLearn.textContent = 'Learn Trigger Button';
+        saveState();
+        updateCamConnectUI();
+        showToast('Reset to Default Trigger Keys');
+      });
+
+      el.btnBleScan.addEventListener('click', scanBleDevice);
+      el.btnBleDisconnect.addEventListener('click', disconnectBleDevice);
+
+      el.camWifiStart.addEventListener('input', e => { state.camConnect.wifiStartUrl = e.target.value; saveState(); });
+      el.camWifiStop.addEventListener('input', e => { state.camConnect.wifiStopUrl = e.target.value; saveState(); });
+      el.camWifiMethod.addEventListener('change', e => { state.camConnect.wifiMethod = e.target.value; saveState(); });
+      el.camWifiBody.addEventListener('input', e => { state.camConnect.wifiBody = e.target.value; saveState(); });
+      el.btnWifiTestStart.addEventListener('click', () => {
+        const prev = state.camConnect.enabled;
+        state.camConnect.enabled = true;
+        fireCameraTrigger('START');
+        state.camConnect.enabled = prev;
+        showToast('Sent Wi-Fi START Request');
+      });
+      el.btnWifiTestStop.addEventListener('click', () => {
+        const prev = state.camConnect.enabled;
+        state.camConnect.enabled = true;
+        fireCameraTrigger('STOP');
+        state.camConnect.enabled = prev;
+        showToast('Sent Wi-Fi STOP Request');
+      });
+
+      // Exports
       function downloadFile(content, filename, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -2206,91 +2749,9 @@
         return lines.join('\n');
       }
 
-      function onSlateChange() {
-        saveState();
-        syncUIFromState();
-        sendSyncEvent({ type: 'STATE_UPDATE', slate: state.slate });
-      }
-
-      el.inDirector.addEventListener('input', e => { state.slate.director = e.target.value; onSlateChange(); });
-      el.inProduction.addEventListener('input', e => { state.slate.production = e.target.value; onSlateChange(); });
-      el.inScene.addEventListener('input', e => { state.slate.scene = e.target.value.toUpperCase(); onSlateChange(); });
-      el.inTake.addEventListener('input', e => { state.slate.take = Math.max(1, parseInt(e.target.value, 10) || 1); onSlateChange(); });
-      el.inRoll.addEventListener('input', e => { state.slate.roll = e.target.value.toUpperCase(); onSlateChange(); });
-      el.inCamera.addEventListener('input', e => { state.slate.camera = e.target.value.toUpperCase(); onSlateChange(); });
-      el.inDate.addEventListener('input', e => { state.slate.date = e.target.value.toUpperCase(); onSlateChange(); });
-
-      el.btnTakeMinus.addEventListener('click', () => {
-        state.slate.take = Math.max(1, (parseInt(state.slate.take, 10) || 1) - 1);
-        onSlateChange();
-      });
-      el.btnTakePlus.addEventListener('click', () => {
-        state.slate.take = (parseInt(state.slate.take, 10) || 1) + 1;
-        onSlateChange();
-      });
-
-      el.btnCamCycle.addEventListener('click', () => {
-        const idx = CAM_PRESETS.indexOf(state.slate.camera.toUpperCase());
-        state.slate.camera = CAM_PRESETS[(idx + 1) % CAM_PRESETS.length];
-        onSlateChange();
-      });
-
-      el.btnFpsCycle.addEventListener('click', () => {
-        const idx = FPS_CYCLE.indexOf(Number(state.slate.fps));
-        state.slate.fps = FPS_CYCLE[(idx + 1) % FPS_CYCLE.length];
-        onSlateChange();
-      });
-
-      el.btnIntExt.addEventListener('click', () => {
-        state.slate.intExt = state.slate.intExt === 'INT' ? 'EXT' : 'INT';
-        onSlateChange();
-      });
-      el.btnDayNight.addEventListener('click', () => {
-        state.slate.dayNight = state.slate.dayNight === 'DAY' ? 'NIGHT' : 'DAY';
-        onSlateChange();
-      });
-
-      el.badgeSound.addEventListener('click', () => {
-        state.settings.soundOn = !state.settings.soundOn;
-        saveState();
-        syncUIFromState();
-      });
-
-      el.badgeBounce.addEventListener('click', () => {
-        const idx = BOUNCE_CYCLE.indexOf(state.slate.bounce);
-        state.slate.bounce = BOUNCE_CYCLE[(idx + 1) % BOUNCE_CYCLE.length];
-        onSlateChange();
-      });
-
-      // Top Clapper Stripe & Action Bar
-      el.clapperStripe.addEventListener('click', () => startClap());
-      el.btnStart.addEventListener('click', () => startClap());
-      el.btnStop.addEventListener('click', () => stopAndLog());
-      el.btnReset.addEventListener('click', () => resetTimer());
-      el.btnMicClap.addEventListener('click', toggleMicClap);
-      el.btnPip.addEventListener('click', togglePiP);
-
-      // Hub Navigation
-      function openHub(tab = 'logs') {
-        renderHub();
-        document.querySelectorAll('.hub-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
-        el.hubBackdrop.classList.add('open');
-      }
-
-      el.btnHub.addEventListener('click', () => openHub('logs'));
-      el.pillFile.addEventListener('click', () => openHub('logs'));
-      el.pillSync.addEventListener('click', () => openHub('sync'));
-      el.btnCloseHub.addEventListener('click', () => el.hubBackdrop.classList.remove('open'));
-      el.hubBackdrop.addEventListener('click', e => {
-        if (e.target === el.hubBackdrop) el.hubBackdrop.classList.remove('open');
-      });
-      document.querySelectorAll('.hub-tab').forEach(t => t.addEventListener('click', () => openHub(t.dataset.tab)));
-
-      // Files & Exports
       el.btnAddFile.addEventListener('click', () => {
         const name = el.newFileName.value.trim() || `Day ${String(state.files.length + 1).padStart(2,'0')} - Shoot`;
-        const nf = { id: 'file_' + Date.now(), name, date: getFormattedDate(), logs: [] };
+        const nf = { id: 'file_' + Date.now(), name, date: formatDisplayDate(), logs: [] };
         state.files.unshift(nf);
         state.activeFileId = nf.id;
         el.newFileName.value = '';
@@ -2370,7 +2831,7 @@
         r.readAsText(file);
       });
 
-      // Live Sync Controls
+      // Live Sync
       el.syncRoomInput.addEventListener('input', e => { state.settings.roomId = e.target.value; saveState(); });
       el.btnSyncConnect.addEventListener('click', connectSync);
       el.btnSyncDisconnect.addEventListener('click', () => disconnectSync(false));
@@ -2428,15 +2889,39 @@
             await Promise.all(keys.map(k => caches.delete(k)));
           }
         } catch (e) {}
-        const base = window.location.href.split('?')[0];
-        window.location.replace(`${base}?v=${Date.now()}`);
+        window.location.replace(`${window.location.href.split('?')[0]}?v=${Date.now()}`);
       });
 
-      // Spacebar quick clap/stop when not typing
+      // Global Keyboard & Bluetooth HID Shutter Listener
       document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closePopover();
+          el.hubBackdrop.classList.remove('open');
+          return;
+        }
+
+        if (learningKey) {
+          e.preventDefault();
+          state.camConnect.customKey = e.code || e.key;
+          state.camConnect.enabled = true;
+          learningKey = false;
+          el.btnCamLearn.textContent = 'Learn Trigger Button';
+          saveState();
+          updateCamConnectUI();
+          showToast(`Bound Trigger: ${state.camConnect.customKey}`);
+          return;
+        }
+
         const tag = document.activeElement?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        if (e.code === 'Space') {
+
+        const keyId = e.code || e.key;
+        const isCamTrigger = state.camConnect.enabled && (
+          (state.camConnect.customKey && keyId === state.camConnect.customKey) ||
+          (!state.camConnect.customKey && ['Space', 'Enter', 'AudioVolumeUp', 'MediaPlayPause'].includes(keyId))
+        );
+
+        if (isCamTrigger || e.code === 'Space') {
           e.preventDefault();
           if (!isRecording) startClap();
           else stopAndLog();
