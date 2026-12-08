@@ -951,16 +951,6 @@
       background: var(--accent-green);
       transition: width 0.05s linear;
     }
-
-    #pip-canvas, #pip-video {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.001;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
-    }
   </style>
 </head>
 <body>
@@ -988,10 +978,6 @@
 
   <!-- Viewport-Clamped Inline Dropdown / Crew Popover -->
   <div id="inline-popover" role="menu"></div>
-
-  <!-- Hidden PiP Canvas & Video (30fps Mini-Timer Clip) -->
-  <canvas id="pip-canvas" width="480" height="180"></canvas>
-  <video id="pip-video" muted playsinline autoplay></video>
 
   <!-- =========================================================================
        MAIN SLATE INTERFACE (100vw x 100dvh)
@@ -1125,11 +1111,8 @@
         <button id="pill-cam-connect" class="util-pill" type="button" title="Camera Connect (BT HID / BLE / Wi-Fi)">
           <span id="pill-cam-text">CAM: OFF</span>
         </button>
-        <button id="btn-mic-clap" class="util-pill" type="button" title="5-Stage DSP Clap-Only Mic Detector">
+        <button id="btn-mic-clap" class="util-pill" type="button" title="Pure Audio-Only Soft + Loud Clap Detector">
           <span>MIC CLAP: OFF</span>
-        </button>
-        <button id="btn-pip" class="util-pill is-active-amber" type="button" title="Floating PiP Mini-Timer Clip">
-          <span id="btn-pip-text">AUTO PiP</span>
         </button>
       </div>
     </section>
@@ -1398,15 +1381,15 @@
 
               <div>
                 <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">
-                  Clap Sensitivity: <strong id="mic-sens-label">70%</strong>
+                  Clap Detection Mode &amp; Sensitivity: <strong id="mic-sens-label">Soft + Loud (82%)</strong>
                 </div>
-                <input id="in-mic-sens" type="range" min="25" max="95" value="70" style="width:100%;accent-color:var(--accent-amber);" />
+                <div class="row-flex" style="margin-bottom:6px;">
+                  <button class="btn-sm mic-mode-btn" data-sens="82" type="button">Soft + Loud</button>
+                  <button class="btn-sm mic-mode-btn" data-sens="62" type="button">Balanced</button>
+                  <button class="btn-sm mic-mode-btn" data-sens="38" type="button">Loud Only</button>
+                </div>
+                <input id="in-mic-sens" type="range" min="25" max="95" value="82" style="width:100%;accent-color:var(--accent-amber);" />
               </div>
-
-              <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
-                <span style="font-size:12px;font-weight:700;">Auto-PiP Mini-Timer on Background</span>
-                <input id="chk-autopip" type="checkbox" style="width:17px;height:17px;accent-color:var(--accent-amber);" />
-              </label>
 
               <label class="row-flex" style="justify-content:space-between;cursor:pointer;">
                 <span style="font-size:12px;font-weight:700;">1-Frame White Sync Flash</span>
@@ -1430,7 +1413,7 @@
   </div>
 
   <!-- =========================================================================
-       APPLICATION JAVASCRIPT (100% SELF-CONTAINED, BUG-CHECKED, ZERO EXTERNAL LIBS)
+       APPLICATION JAVASCRIPT (100% SELF-CONTAINED, PURE AUDIO-ONLY, ZERO VIDEO)
   ========================================================================= -->
   <script>
     (function () {
@@ -1439,7 +1422,7 @@
       /* -----------------------------------------------------------------------
          1. CONSTANTS, PRESETS & STATE MANAGEMENT
       ----------------------------------------------------------------------- */
-      const STORAGE_KEY = 'believers_slate_pro_v4_final';
+      const STORAGE_KEY = 'believers_slate_pro_v5_audio_only';
       const DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
 
       const PRESETS = {
@@ -1491,8 +1474,7 @@
           soundOn: true,
           syncFlash: true,
           autoTake: true,
-          autoPip: true,
-          micSensitivity: 70,
+          micSensitivity: 82,
           roomId: 'believers-slate-jaxson-jay',
           camConnectEnabled: false,
           hidKey: 'Enter',
@@ -1587,8 +1569,6 @@
         pillCamConnect: $('pill-cam-connect'),
         pillCamText: $('pill-cam-text'),
         btnMicClap: $('btn-mic-clap'),
-        btnPip: $('btn-pip'),
-        btnPipText: $('btn-pip-text'),
 
         btnStart: $('btn-start'),
         btnStop: $('btn-stop'),
@@ -1650,13 +1630,9 @@
         clapMeterFill: $('clap-meter-fill'),
         inMicSens: $('in-mic-sens'),
         micSensLabel: $('mic-sens-label'),
-        chkAutopip: $('chk-autopip'),
         chkFlash: $('chk-flash'),
         chkAutotake: $('chk-autotake'),
-        btnForceRefresh: $('btn-force-refresh'),
-
-        pipCanvas: $('pip-canvas'),
-        pipVideo: $('pip-video')
+        btnForceRefresh: $('btn-force-refresh')
       };
 
       /* -----------------------------------------------------------------------
@@ -1807,9 +1783,11 @@
       });
 
       /* -----------------------------------------------------------------------
-         4. WEB AUDIO 'TAK!' CLAP SOUND & ALARM CHIME
+         4. CRISP WEB AUDIO 'TAK!' CLAP SOUND & ALARM CHIME (ZERO LATENCY)
       ----------------------------------------------------------------------- */
       let audioCtx = null;
+      let clapMuteUntil = 0;
+
       function getAudioCtx() {
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1820,49 +1798,88 @@
         } catch (e) { return null; }
       }
 
+      // Unlock AudioContext immediately on any iOS/iPadOS touch gesture
+      window.addEventListener('pointerdown', () => { getAudioCtx(); }, { passive: true });
+      window.addEventListener('touchstart', () => { getAudioCtx(); }, { passive: true });
+
       function playClapSound() {
+        // Pause mic listening for 350ms so speaker 'TAK!' never self-triggers
+        clapMuteUntil = performance.now() + 350;
         if (!state.settings.soundOn) return;
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume();
           const now = ctx.currentTime;
 
-          const len = Math.floor(ctx.sampleRate * 0.08);
+          // Master compressor for punchy, distortion-free wooden snap on iPad speakers
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.setValueAtTime(-10, now);
+          comp.knee.setValueAtTime(6, now);
+          comp.ratio.setValueAtTime(6, now);
+          comp.attack.setValueAtTime(0.001, now);
+          comp.release.setValueAtTime(0.06, now);
+          comp.connect(ctx.destination);
+
+          // Layer 1: Crisp broadband wood-slap transient noise burst (65ms)
+          const len = Math.floor(ctx.sampleRate * 0.065);
           const buf = ctx.createBuffer(1, len, ctx.sampleRate);
           const ch = buf.getChannelData(0);
           for (let i = 0; i < len; i++) {
-            ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.5);
+            const env = Math.pow(1 - i / len, 4.2);
+            ch[i] = (Math.random() * 2 - 1) * env;
           }
           const src = ctx.createBufferSource();
           src.buffer = buf;
 
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(650, now);
+
           const bp = ctx.createBiquadFilter();
           bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(1850, now);
-          bp.Q.setValueAtTime(1.4, now);
+          bp.frequency.setValueAtTime(2250, now);
+          bp.Q.setValueAtTime(1.1, now);
 
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(1.85, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.075);
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.setValueAtTime(2.4, now);
+          noiseGain.gain.exponentialRampToValueAtTime(0.008, now + 0.062);
 
-          src.connect(bp);
-          bp.connect(gain);
-          gain.connect(ctx.destination);
+          src.connect(hp);
+          hp.connect(bp);
+          bp.connect(noiseGain);
+          noiseGain.connect(comp);
           src.start(now);
 
-          const osc = ctx.createOscillator();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(460, now);
-          osc.frequency.exponentialRampToValueAtTime(130, now + 0.045);
+          // Layer 2: Hardwood clapper body resonance ('TAK' punch)
+          const osc1 = ctx.createOscillator();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(780, now);
+          osc1.frequency.exponentialRampToValueAtTime(195, now + 0.032);
 
-          const og = ctx.createGain();
-          og.gain.setValueAtTime(0.85, now);
-          og.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          const g1 = ctx.createGain();
+          g1.gain.setValueAtTime(1.35, now);
+          g1.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
 
-          osc.connect(og);
-          og.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.06);
+          osc1.connect(g1);
+          g1.connect(comp);
+          osc1.start(now);
+          osc1.stop(now + 0.042);
+
+          // Layer 3: Sharp high click attack (3.4 kHz -> 950 Hz)
+          const osc2 = ctx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(3400, now);
+          osc2.frequency.exponentialRampToValueAtTime(950, now + 0.016);
+
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.95, now);
+          g2.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+
+          osc2.connect(g2);
+          g2.connect(comp);
+          osc2.start(now);
+          osc2.stop(now + 0.024);
         } catch (e) {}
       }
 
@@ -1937,7 +1954,6 @@
       }
 
       function startClap(remoteStartEpoch = null, fromRemote = false) {
-        prewarmPiP();
         playClapSound();
         triggerVisualClap();
 
@@ -2019,7 +2035,142 @@
       }
 
       /* -----------------------------------------------------------------------
-         6. AUTOMATIC FLOATING PiP MINI-TIMER CLIP (30FPS CANVAS)
+         6. PURE AUDIO-ONLY SOFT + LOUD CLAP DETECTOR (NO VIDEO / NO STREAMING)
+      ----------------------------------------------------------------------- */
+      let micStream = null;
+      let micActive = false;
+      let micRaf = null;
+      let lastClapTrigger = 0;
+
+      async function toggleMicClap() {
+        if (micActive) { stopMicClap(); return; }
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showToast('Microphone API unavailable');
+            return;
+          }
+          // Strictly audio-only (video: false) so iPadOS never triggers media/screen video recording
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+            video: false
+          });
+          const ctx = getAudioCtx();
+          if (ctx.state === 'suspended') await ctx.resume();
+
+          const source = ctx.createMediaStreamSource(micStream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 1024;
+          analyser.smoothingTimeConstant = 0.04;
+          source.connect(analyser);
+
+          const freqData = new Uint8Array(analyser.frequencyBinCount);
+          const timeData = new Uint8Array(analyser.fftSize);
+          const binHz = ctx.sampleRate / analyser.fftSize;
+
+          const highStart = Math.max(1, Math.floor(1000 / binHz));
+          const highEnd = Math.min(analyser.frequencyBinCount - 1, Math.floor(8000 / binHz));
+
+          let noiseFloorPeak = 0.015;
+          let pendingCandidate = null;
+
+          micActive = true;
+          el.btnMicClap.classList.add('is-active-red');
+          el.btnMicClap.innerHTML = '<span>MIC CLAP: ON</span>';
+          el.clapTestStatus.textContent = 'LISTENING (SOFT + LOUD)...';
+          el.clapTestStatus.style.color = 'var(--accent-green)';
+          showToast('Audio-Only Clap Detector ON');
+
+          function analyzeLoop() {
+            if (!micActive) return;
+            const now = performance.now();
+
+            // Skip analysis during 350ms speaker self-clap mute window
+            if (now < clapMuteUntil) {
+              pendingCandidate = null;
+              el.clapMeterFill.style.width = '0%';
+              micRaf = requestAnimationFrame(analyzeLoop);
+              return;
+            }
+
+            analyser.getByteFrequencyData(freqData);
+            analyser.getByteTimeDomainData(timeData);
+
+            // Time-domain peak and RMS
+            let peak = 0;
+            let sumSq = 0;
+            for (let i = 0; i < timeData.length; i++) {
+              const v = Math.abs(timeData[i] - 128) / 128;
+              if (v > peak) peak = v;
+              sumSq += v * v;
+            }
+            const rms = Math.sqrt(sumSq / timeData.length) || 0.0008;
+            const crest = peak / rms;
+
+            // High-frequency broadband snap energy (1 kHz – 8 kHz)
+            let highSum = 0;
+            for (let i = highStart; i <= highEnd; i++) highSum += freqData[i];
+            const highAvg = highSum / Math.max(1, highEnd - highStart + 1);
+
+            el.clapMeterFill.style.width = Math.min(100, Math.round(peak * 180)) + '%';
+
+            // Adaptive sensitivity mapping:
+            // 82% (Soft + Loud) -> minDelta 0.038, minCrest 3.0, minHigh 14
+            // 62% (Balanced)    -> minDelta 0.085, minCrest 3.3, minHigh 24
+            // 38% (Loud Only)   -> minDelta 0.165, minCrest 3.6, minHigh 38
+            const sens = state.settings.micSensitivity / 100;
+            const minDelta = Math.max(0.035, 0.28 - (sens * 0.29));
+            const minCrest = 3.8 - (sens * 0.9);
+            const minHigh = Math.max(12, 55 - (sens * 48));
+            const peakDelta = peak - noiseFloorPeak;
+
+            // Fast transient decay verification (~115ms): sharp clap drops rapidly, speech sustains
+            if (pendingCandidate && now - pendingCandidate.time >= 115) {
+              const decayed = peak < pendingCandidate.peak * 0.62;
+              if (decayed && Date.now() - lastClapTrigger > 1200) {
+                lastClapTrigger = Date.now();
+                el.clapTestStatus.textContent = 'CLAP DETECTED!';
+                el.clapTestStatus.style.color = 'var(--accent-green)';
+                startClap();
+              } else {
+                el.clapTestStatus.textContent = 'Ignored: Sustained Voice/Noise';
+                el.clapTestStatus.style.color = 'var(--text-muted)';
+              }
+              pendingCandidate = null;
+            }
+
+            // Detect sudden transient spike above adaptive noise floor
+            if (!pendingCandidate && peakDelta >= minDelta && crest >= minCrest && highAvg >= minHigh) {
+              pendingCandidate = { time: now, peak };
+            } else if (!pendingCandidate && peak < noiseFloorPeak + minDelta * 0.6) {
+              // Update rolling baseline noise floor only during non-transient frames
+              noiseFloorPeak = noiseFloorPeak * 0.94 + peak * 0.06;
+            }
+
+            micRaf = requestAnimationFrame(analyzeLoop);
+          }
+
+          analyzeLoop();
+        } catch (err) {
+          showToast('Microphone permission required');
+        }
+      }
+
+      function stopMicClap() {
+        micActive = false;
+        if (micRaf) cancelAnimationFrame(micRaf);
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
+        el.btnMicClap.classList.remove('is-active-red');
+        el.btnMicClap.innerHTML = '<span>MIC CLAP: OFF</span>';
+        el.clapTestStatus.textContent = 'MIC OFF';
+        el.clapTestStatus.style.color = 'var(--text-muted)';
+        el.clapMeterFill.style.width = '0%';
+      }
+
+      /* -----------------------------------------------------------------------
+         7. ZERO-DEPENDENCY MULTI-DISPLAY LIVE SYNC (ntfy.sh SSE)
       ----------------------------------------------------------------------- */
       let pipTimer = null;
       let pipWarmed = false;
@@ -2513,18 +2664,20 @@
         el.inWifiStart.value = state.settings.wifiStartUrl || '';
         el.inWifiStop.value = state.settings.wifiStopUrl || '';
 
-        el.btnPipText.textContent = state.settings.autoPip ? 'AUTO PiP' : 'PiP';
-        el.chkAutopip.checked = !!state.settings.autoPip;
-
         el.prepBounce.value = s.bounce;
         el.prepAudio.value = s.audioCue || '';
         el.prepDialogue.value = s.dialogue || '';
 
         el.syncRoomInput.value = state.settings.roomId;
         el.inMicSens.value = state.settings.micSensitivity;
-        el.micSensLabel.textContent = state.settings.micSensitivity + '%';
+        updateMicSensLabel(state.settings.micSensitivity);
         el.chkFlash.checked = state.settings.syncFlash;
         el.chkAutotake.checked = state.settings.autoTake;
+      }
+
+      function updateMicSensLabel(val) {
+        const mode = val >= 75 ? 'Soft + Loud' : (val >= 50 ? 'Balanced' : 'Loud Only');
+        el.micSensLabel.textContent = `${mode} (${val}%)`;
       }
 
       function renderHub() {
@@ -2715,7 +2868,6 @@
       el.btnStop.addEventListener('click', () => stopAndLog());
       el.btnReset.addEventListener('click', () => resetTimer());
       el.btnMicClap.addEventListener('click', toggleMicClap);
-      el.btnPip.addEventListener('click', () => enterPiP(false));
 
       // Hub Navigation
       function openHub(tab = 'logs') {
@@ -2876,10 +3028,19 @@
 
       el.inMicSens.addEventListener('input', e => {
         state.settings.micSensitivity = parseInt(e.target.value, 10);
-        el.micSensLabel.textContent = state.settings.micSensitivity + '%';
+        updateMicSensLabel(state.settings.micSensitivity);
         saveState();
       });
-      el.chkAutopip.addEventListener('change', e => { state.settings.autoPip = e.target.checked; saveState(); syncUIFromState(); });
+      document.querySelectorAll('.mic-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.dataset.sens, 10);
+          state.settings.micSensitivity = val;
+          el.inMicSens.value = val;
+          updateMicSensLabel(val);
+          saveState();
+          showToast(`Mic Clap Mode: ${btn.textContent}`);
+        });
+      });
       el.chkFlash.addEventListener('change', e => { state.settings.syncFlash = e.target.checked; saveState(); });
       el.chkAutotake.addEventListener('change', e => { state.settings.autoTake = e.target.checked; saveState(); });
 
@@ -2916,11 +3077,8 @@
         }
       });
 
-      // Pre-warm PiP on first user touch/click anywhere
-      window.addEventListener('pointerdown', prewarmPiP, { once: true });
-
       /* -----------------------------------------------------------------------
-         14. INITIALIZE
+         13. INITIALIZE
       ----------------------------------------------------------------------- */
       syncUIFromState();
       connectSync();
