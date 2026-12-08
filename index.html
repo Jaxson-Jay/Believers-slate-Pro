@@ -3,44 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BELIEVERS SLATE" />
+  <meta name="theme-color" content="#000000" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Believers Slate" />
-  <meta name="theme-color" content="#000000" />
-  <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
   <link rel="apple-touch-icon" sizes="167x167" href="./icon.png" />
   <link rel="apple-touch-icon" sizes="152x152" href="./icon.png" />
-  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <link rel="shortcut icon" href="./icon.png" />
   <title>BELIEVERS SLATE PRO</title>
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & SYSTEM FONTS (100% OFFLINE / ZERO EXTERNAL FONTS)
+       1. DESIGN TOKENS & IPAD ROUNDED EDGE ARCHITECTURE (100% OFFLINE)
     ========================================================================= */
     :root {
-      --bg-void: #000000;
-      --bg-slate: #07080a;
-      --bg-row: #0b0d10;
-      --bg-panel: #101318;
-      --bg-elevated: #171b22;
-      --hairline: rgba(255, 255, 255, 0.12);
-      --hairline-strong: rgba(255, 255, 255, 0.22);
+      --bg-obsidian: #050608;
+      --bg-surface: #0b0d11;
+      --bg-elevated: #12151c;
+      --bg-dropdown: #151922;
+      --hairline: #1e232e;
+      --hairline-bright: #333b4d;
       --text-primary: #f4f6fa;
-      --text-secondary: #8c95a4;
-      --text-label: #7a8392;
-      --text-label-bright: #c8cdd6;
-      --accent-green: #10b981;
-      --accent-red: #ef4444;
+      --text-secondary: #98a2b3;
+      --text-label-bright: #d0d5dd;
+      --text-muted: #667085;
+      --accent-green: #22c55e;
+      --accent-red: #ff2a2a;
       --accent-amber: #f59e0b;
       --accent-blue: #38bdf8;
+      --ipad-radius: 26px;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -53,146 +54,132 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background-color: var(--bg-void);
+      background-color: #000000;
       color: var(--text-primary);
       font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
       touch-action: manipulation;
     }
 
-    /* =========================================================================
-       2. EDGE RECORDING BORDER (IPAD ROUNDED CORNERS + BOLD 5PX CRIMSON GLOW)
-    ========================================================================= */
-    #rec-edge-border {
+    /* Outer iPad Rounded Frame & Bold Glowing Crimson Recording Border */
+    #app-shell {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 900;
-      border-radius: 26px;
-      border: 0px solid rgba(239, 68, 68, 0);
-      box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0);
-      transition: border-width 0.16s ease, border-color 0.16s ease, box-shadow 0.22s ease;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-obsidian);
+      border-radius: var(--ipad-radius);
+      border: 2px solid #161920;
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    body.is-recording #rec-edge-border {
-      border-width: 5px;
-      border-color: rgba(239, 68, 68, 0.96);
+    #app-shell.is-recording {
+      border: 5px solid var(--accent-red);
       box-shadow:
-        inset 0 0 26px rgba(239, 68, 68, 0.55),
-        inset 0 0 8px rgba(255, 90, 90, 0.75);
-      animation: recEdgeBreath 2.2s ease-in-out infinite;
+        inset 0 0 28px rgba(255, 42, 42, 0.55),
+        inset 0 0 6px rgba(255, 80, 80, 0.9),
+        0 0 24px rgba(255, 42, 42, 0.65);
     }
 
-    @keyframes recEdgeBreath {
-      0%, 100% {
-        border-color: rgba(239, 68, 68, 0.96);
-        box-shadow: inset 0 0 26px rgba(239, 68, 68, 0.55), inset 0 0 8px rgba(255, 90, 90, 0.75);
-      }
-      50% {
-        border-color: rgba(255, 75, 75, 1);
-        box-shadow: inset 0 0 36px rgba(239, 68, 68, 0.72), inset 0 0 12px rgba(255, 110, 110, 0.9);
-      }
-    }
-
-    /* 1-Frame White Sync Flash */
+    /* 1-Frame Sync White Flash Overlay */
     #sync-flash {
       position: fixed;
       inset: 0;
       background: #ffffff;
       opacity: 0;
       pointer-events: none;
-      z-index: 950;
+      z-index: 9999;
+      border-radius: var(--ipad-radius);
       transition: opacity 0.04s linear;
     }
-
     #sync-flash.active {
-      opacity: 0.94;
+      opacity: 0.92;
+      transition: none;
     }
 
     /* =========================================================================
-       3. MAIN SLATE VIEWPORT GRID (EDGE-TO-EDGE PORTRAIT & LANDSCAPE FIT)
+       2. TOP FULL-WIDTH CLAPPER STRIPE BAR (FLUSH, DOUBLE-WIDE, NO EDGE)
     ========================================================================= */
-    #slate-app {
-      width: 100vw;
-      height: 100dvh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      background: var(--bg-void);
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-left: env(safe-area-inset-left, 0px);
-      padding-right: env(safe-area-inset-right, 0px);
-      border-radius: 26px;
-      overflow: hidden;
-    }
-
-    /* =========================================================================
-       4. TOP CLAPPER STRIPE BAR + UPPER METADATA BLOCK (50% HEIGHT PROPORTION)
-    ========================================================================= */
-    .upper-slate-zone {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-slate);
-      border-bottom: 1px solid var(--hairline-strong);
-      min-height: 49dvh;
-    }
-
-    /* Flush Double-Width Black & White Clapper Bar */
-    .clapper-strip {
+    #clapper-bar {
       width: 100%;
       height: clamp(36px, 5.4vh, 52px);
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
       background: repeating-linear-gradient(
         -58deg,
         #f5f7fa 0px,
-        #f5f7fa 24px,
-        #090a0d 24px,
-        #090a0d 48px
+        #f5f7fa 28px,
+        #090a0d 28px,
+        #090a0d 56px
       );
-      cursor: pointer;
-      position: relative;
-      transform-origin: left bottom;
-      transition: transform 0.08s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-      flex-shrink: 0;
+      transform-origin: left center;
+      transition: transform 0.09s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    #clapper-bar.clapping {
+      transform: scaleY(0.84);
     }
 
-    .clapper-strip.clapping {
-      transform: translateY(3px) scaleY(0.92);
-      filter: brightness(1.18);
-    }
-
-    /* Row 1: DIRECTOR & PRODUCTION (Larger Whitish-Grey Labels + Bold Names) */
-    .brand-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--hairline);
-      background: #07080b;
-      flex: 1.08;
-      min-height: clamp(58px, 9.2vh, 84px);
-    }
-
-    .brand-cell {
+    /* =========================================================================
+       3. UPPER SLATE METADATA (EXPANDED DOWN TO MEET TIMECODE CLEANLY)
+    ========================================================================= */
+    #slate-upper {
       display: flex;
-      align-items: center;
-      gap: clamp(8px, 1.4vw, 16px);
-      padding: 6px clamp(12px, 2vw, 24px);
-      cursor: pointer;
-      overflow: hidden;
-      transition: background 0.15s ease;
+      flex-direction: column;
+      flex: 1.08;
+      min-height: 0;
+      background: var(--bg-obsidian);
     }
 
-    .brand-cell:active {
-      background: rgba(255, 255, 255, 0.05);
+    .slate-row {
+      display: flex;
+      width: 100%;
+      border-bottom: 1px solid var(--hairline);
+      flex: 1;
+      min-height: 0;
     }
 
-    .brand-cell:first-child {
+    .slate-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(6px, 1.1vh, 12px) clamp(12px, 2vw, 22px);
       border-right: 1px solid var(--hairline);
+      position: relative;
+      min-width: 0;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .slate-cell:last-child {
+      border-right: none;
+    }
+    .slate-cell:active {
+      background: #10131a;
     }
 
-    .brand-cell.right-align {
+    /* Row 1: DIRECTOR (Left) | PRODUCTION (Right) */
+    .row-header-credits {
+      flex: 0.85;
+      background: #080a0e;
+    }
+    .row-header-credits .slate-cell {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: clamp(10px, 1.5vw, 18px);
+    }
+    .row-header-credits .slate-cell.right-align {
       justify-content: flex-end;
     }
-
-    .brand-key {
-      font-size: clamp(12px, 1.55vw, 17px);
+    .credit-label {
+      font-size: clamp(13px, 1.85vw, 19px);
       font-weight: 800;
       letter-spacing: 0.14em;
       color: var(--text-label-bright);
@@ -200,419 +187,295 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-
-    .brand-val {
-      font-size: clamp(20px, 3.1vw, 34px);
+    .credit-value {
+      font-size: clamp(22px, 3.3vw, 38px);
       font-weight: 900;
       letter-spacing: 0.04em;
-      color: #ffffff;
+      color: var(--text-primary);
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Row 2: SCENE | TAKE | ROLL (Extra-Large Numbers) */
-    .str-row {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1.15fr;
-      border-bottom: 1px solid var(--hairline);
-      background: #090b0f;
-      flex: 1.55;
-      min-height: clamp(84px, 14vh, 132px);
+    /* Row 2: SCENE | TAKE | ROLL */
+    .row-main-numbers {
+      flex: 1.45;
     }
-
-    .meta-cell {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 6px clamp(12px, 2vw, 24px);
-      position: relative;
-      cursor: pointer;
-      transition: background 0.15s ease;
-      overflow: hidden;
-    }
-
-    .meta-cell:active {
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .meta-cell:not(:last-child) {
-      border-right: 1px solid var(--hairline);
-    }
-
-    .cell-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+    .field-label {
+      font-size: clamp(10px, 1.25vw, 13px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
       margin-bottom: 2px;
     }
-
-    .cell-label {
-      font-size: clamp(10px, 1.1vw, 12px);
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: var(--text-label);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .cell-caret {
-      font-size: 10px;
-      color: var(--text-secondary);
-      opacity: 0.8;
-    }
-
-    .str-val {
-      font-size: clamp(36px, 5.8vw, 66px);
+    .field-big-val {
+      font-size: clamp(36px, 6.2vh, 68px);
       font-weight: 900;
-      line-height: 1.0;
+      line-height: 1.02;
       letter-spacing: 0.02em;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .take-wrap {
+    .take-controls {
+      position: absolute;
+      right: clamp(10px, 1.6vw, 18px);
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .take-steppers {
-      display: flex;
-      align-items: center;
       gap: 6px;
+      z-index: 5;
     }
-
-    .step-btn {
-      width: clamp(30px, 3.6vw, 40px);
-      height: clamp(30px, 3.6vw, 40px);
-      border-radius: 8px;
-      border: 1px solid var(--hairline-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
+    .mini-step-btn {
+      width: clamp(32px, 4vw, 42px);
+      height: clamp(32px, 4vw, 42px);
+      border-radius: 9px;
+      border: 1px solid var(--hairline-bright);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-
-    .step-btn:active {
-      background: rgba(255, 255, 255, 0.18);
+    .mini-step-btn:active {
+      background: #232938;
       transform: scale(0.95);
     }
 
     /* Row 3: CAMERA | DATE | FPS | INT/EXT · DAY/NIGHT */
-    .tech-row {
-      display: grid;
-      grid-template-columns: 1.35fr 1.1fr 0.85fr 1.15fr;
-      background: #07090c;
-      flex: 0.95;
-      min-height: clamp(54px, 8.2vh, 76px);
+    .row-tech-specs {
+      flex: 0.85;
     }
-
-    .tech-val {
-      font-size: clamp(16px, 2.3vw, 25px);
+    .field-med-val {
+      font-size: clamp(17px, 2.5vw, 27px);
       font-weight: 800;
       letter-spacing: 0.03em;
-      color: #f3f5f8;
+      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .pill-pair {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       margin-top: 2px;
     }
-
-    .env-pill {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--hairline-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      font-size: clamp(11px, 1.3vw, 14px);
+    .mode-pill {
+      padding: 4px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline-bright);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: clamp(12px, 1.5vw, 16px);
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
     }
 
-    .env-pill:active {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Optional Toggleable Crew Row: CAMERAMAN | PRODUCER | SOUND */
-    .crew-row {
-      display: none;
-      grid-template-columns: 1fr 1fr 1fr;
-      border-top: 1px solid var(--hairline);
+    /* Row 4 (Toggleable): CAMERAMAN | PRODUCER | SOUND */
+    .row-crew-bar {
+      flex: 0.68;
       background: #080a0e;
-      min-height: clamp(44px, 6.4vh, 58px);
     }
-
-    .crew-row.visible {
-      display: grid;
+    .row-crew-bar.hidden {
+      display: none;
     }
-
-    .crew-cell {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px clamp(12px, 2vw, 22px);
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .crew-cell:not(:last-child) {
-      border-right: 1px solid var(--hairline);
-    }
-
-    .crew-cell:active {
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .crew-key {
-      font-size: clamp(9px, 1vw, 11px);
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--text-label-bright);
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
     .crew-val {
-      font-size: clamp(13px, 1.65vw, 18px);
+      font-size: clamp(14px, 2vw, 21px);
       font-weight: 800;
-      color: #ffffff;
-      text-transform: uppercase;
+      color: var(--text-label-bright);
+      letter-spacing: 0.03em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     /* =========================================================================
-       5. LOWER TIMECODE STAGE (LARGE OLED NUMBERS & STATUS PILLS)
+       4. LOWER TIMECODE DISPLAY & HIGH-CONTRAST STATUS BADGES
     ========================================================================= */
-    .tc-stage {
+    #slate-lower {
+      flex: 1.05;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 14px;
-      background: var(--bg-void);
-      position: relative;
-      overflow: hidden;
+      padding: clamp(6px, 1.2vh, 14px) 16px;
+      background: radial-gradient(circle at center, #0c0f15 0%, #050608 75%);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .tc-digits {
+    #timecode-display {
       font-family: var(--font-mono);
-      font-size: clamp(46px, 11.2vw, 128px);
-      font-weight: 800;
-      line-height: 1.0;
-      letter-spacing: 0.03em;
+      font-size: clamp(50px, 11vw, 128px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
       color: #ffffff;
-      font-variant-numeric: tabular-nums;
       text-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
-      transition: color 0.15s ease, text-shadow 0.15s ease;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: color 0.12s ease, text-shadow 0.12s ease;
+    }
+    #app-shell.is-recording #timecode-display {
+      color: #ffeded;
+      text-shadow: 0 0 28px rgba(255, 42, 42, 0.45);
     }
 
-    body.is-recording .tc-digits {
-      color: #ffffff;
-      text-shadow: 0 0 28px rgba(239, 68, 68, 0.35);
-    }
-
-    .tc-sublabel {
+    #tc-sub-label {
       font-family: var(--font-mono);
-      font-size: clamp(11px, 1.35vw, 15px);
+      font-size: clamp(12px, 1.6vw, 17px);
       font-weight: 700;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.24em;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin-top: clamp(4px, 0.8vh, 8px);
+      margin-bottom: clamp(8px, 1.4vh, 14px);
     }
 
-    .status-strip {
+    #status-badges {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 1.4vw, 16px);
-      margin-top: clamp(8px, 1.5vh, 14px);
+      gap: clamp(8px, 1.4vw, 14px);
     }
 
-    .status-badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline-strong);
-      background: #0b0d11;
-      font-size: clamp(11px, 1.35vw, 15px);
-      font-weight: 800;
-      letter-spacing: 0.09em;
+      gap: 8px;
+      padding: clamp(6px, 0.9vh, 9px) clamp(12px, 1.8vw, 18px);
+      border-radius: 10px;
+      font-size: clamp(12px, 1.55vw, 17px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      border: 1px solid var(--hairline-bright);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
       cursor: pointer;
     }
 
-    .rec-badge {
-      color: var(--text-secondary);
-      cursor: default;
-    }
-
-    body.is-recording .rec-badge {
+    .status-pill.rec-pill.recording {
+      border-color: var(--accent-red);
+      background: rgba(255, 42, 42, 0.18);
       color: #ff6b6b;
-      border-color: rgba(239, 68, 68, 0.75);
-      background: rgba(239, 68, 68, 0.16);
     }
-
     .rec-dot {
-      width: 9px;
-      height: 9px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #4b5563;
     }
-
-    body.is-recording .rec-dot {
-      background: #ef4444;
-      box-shadow: 0 0 10px #ef4444;
-      animation: dotBlink 1s infinite;
+    .status-pill.rec-pill.recording .rec-dot {
+      background: var(--accent-red);
+      box-shadow: 0 0 10px var(--accent-red);
+      animation: pulseRec 1s infinite;
     }
-
-    @keyframes dotBlink {
+    @keyframes pulseRec {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      50% { opacity: 0.35; }
     }
 
-    .sound-badge.on {
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.12);
+    .status-pill.sound-on {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
     }
-
-    .sound-badge.off {
-      color: #9ca3af;
-    }
-
-    .bounce-badge {
-      color: #fbbf24;
+    .status-pill.bounce-pill {
       border-color: rgba(245, 158, 11, 0.55);
       background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
     }
 
     /* =========================================================================
-       6. UTILITY BAR + IPAD-SAFE BOTTOM ACTION DECK
+       5. UTILITY BAR & IPAD-SAFE BOTTOM ACTION BAR
     ========================================================================= */
-    .bottom-deck {
-      display: flex;
-      flex-direction: column;
-      background: #060709;
-      border-top: 1px solid var(--hairline);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    .util-bar {
+    #utility-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 6px;
-      padding: 6px clamp(10px, 1.6vw, 18px);
+      padding: clamp(6px, 0.9vh, 9px) clamp(10px, 1.6vw, 18px);
+      background: #080a0e;
       border-bottom: 1px solid var(--hairline);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .util-bar::-webkit-scrollbar {
-      display: none;
+      flex-shrink: 0;
     }
 
     .util-group {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .util-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--hairline-strong);
-      background: #0f1217;
-      color: var(--text-primary);
-      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-bright);
+      background: var(--bg-elevated);
+      color: var(--text-label-bright);
+      font-size: clamp(10px, 1.25vw, 12px);
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      white-space: nowrap;
       cursor: pointer;
+      white-space: nowrap;
     }
-
-    .util-chip:active {
-      background: #1c212b;
+    .util-chip.active-green {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
     }
-
-    .util-chip.sync-live {
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
-    .util-chip.mic-on {
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.6);
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .util-chip.cam-armed {
+    .util-chip.active-amber {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.16);
       color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.6);
-      background: rgba(245, 158, 11, 0.14);
+    }
+    .util-chip.active-blue {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
     }
 
-    .util-chip.cam-linked {
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.6);
-      background: rgba(16, 185, 129, 0.14);
-    }
-
-    .util-chip.crew-active {
-      color: #e2e8f0;
-      border-color: rgba(255, 255, 255, 0.38);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .chip-dot {
+    .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: currentColor;
+      background: #64748b;
+    }
+    .util-chip.active-green .sync-dot {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
     }
 
-    /* Main 4-Button Transport Deck */
-    .transport-grid {
+    /* Bottom Action Buttons (4-Column Grid, Never Clips on iPad) */
+    #bottom-actions {
       display: grid;
-      grid-template-columns: 1.35fr 1.2fr 0.75fr 0.85fr;
-      height: clamp(54px, 7.6vh, 68px);
+      grid-template-columns: 1.35fr 1.35fr 0.85fr 0.95fr;
+      width: 100%;
+      height: clamp(50px, 7.2vh, 66px);
+      flex-shrink: 0;
+      background: #07090d;
     }
 
-    .t-btn {
+    .action-btn {
       border: none;
       border-right: 1px solid var(--hairline);
       font-family: var(--font-sans);
-      font-size: clamp(13px, 1.6vw, 17px);
+      font-size: clamp(12px, 1.6vw, 16px);
       font-weight: 900;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -620,89 +483,66 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: filter 0.12s ease, background 0.12s ease;
+      gap: 6px;
+      padding: 0 8px;
+      transition: filter 0.1s ease;
     }
-
-    .t-btn:last-child {
+    .action-btn:last-child {
       border-right: none;
     }
-
-    .t-btn:active {
+    .action-btn:active {
       filter: brightness(1.25);
     }
 
-    .btn-start {
-      background: #0a2419;
-      color: #34d399;
+    #btn-start {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
     }
-
-    .btn-stop {
-      background: #280d11;
+    #btn-stop {
+      background: rgba(239, 68, 68, 0.16);
       color: #f87171;
     }
-
-    .btn-reset {
-      background: #0d1015;
-      color: #cbd5e1;
+    #btn-reset {
+      background: #0d1017;
+      color: var(--text-label-bright);
     }
-
-    .btn-hub {
-      background: #241908;
+    #btn-hub {
+      background: rgba(245, 158, 11, 0.16);
       color: #fbbf24;
     }
 
     /* =========================================================================
-       7. INLINE DROPDOWN POPOVER & CUSTOM VALUE MODAL
+       6. INLINE DROPDOWN LIST MENU & CUSTOM INPUT POPOVER
     ========================================================================= */
-    #dropdown-backdrop {
+    #inline-dropdown-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 800;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 4000;
       display: none;
     }
-
-    #dropdown-backdrop.open {
+    #inline-dropdown-backdrop.open {
       display: block;
     }
-
-    #inline-dropdown {
+    #inline-dropdown-menu {
       position: fixed;
       min-width: 210px;
       max-width: 300px;
-      max-height: 60dvh;
+      max-height: 56dvh;
       overflow-y: auto;
-      background: #12161d;
-      border: 1px solid var(--hairline-strong);
-      border-radius: 12px;
+      background: var(--bg-dropdown);
+      border: 1px solid var(--hairline-bright);
+      border-radius: 14px;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
-      z-index: 810;
       padding: 6px;
-      display: none;
+      z-index: 4001;
     }
-
-    #inline-dropdown.open {
-      display: block;
-    }
-
-    .dd-title {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      padding: 6px 10px;
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 4px;
-    }
-
     .dd-item {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
       border: none;
-      border-radius: 8px;
       background: transparent;
       color: var(--text-primary);
       font-size: 14px;
@@ -712,285 +552,214 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    .dd-item:hover, .dd-item:active {
-      background: rgba(255, 255, 255, 0.1);
+    .dd-item:active, .dd-item:hover {
+      background: #222836;
     }
-
-    .dd-item.selected {
-      color: var(--accent-green);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
     .dd-item.custom-opt {
       color: var(--accent-amber);
       border-top: 1px solid var(--hairline);
       margin-top: 4px;
-      border-radius: 0 0 8px 8px;
+      padding-top: 12px;
     }
 
-    /* Custom Input Modal (Replaces prompt/alert completely) */
+    /* Inline Text Edit Modal */
     #edit-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 850;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 4500;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
     }
-
     #edit-modal-backdrop.open {
       display: flex;
     }
-
-    .edit-modal {
+    #edit-modal-card {
       width: 100%;
       max-width: 400px;
-      background: #11151c;
-      border: 1px solid var(--hairline-strong);
+      background: var(--bg-elevated);
+      border: 1px solid var(--hairline-bright);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
     }
-
-    .edit-modal h3 {
-      font-size: 13px;
+    #edit-modal-title {
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.14em;
-      color: var(--text-label-bright);
+      color: var(--text-secondary);
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-
-    .edit-modal input {
+    #edit-modal-input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
-      border: 1px solid var(--hairline-strong);
-      background: #07090c;
+      border: 1px solid var(--hairline-bright);
+      background: #07090d;
       color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       outline: none;
       margin-bottom: 14px;
-      user-select: text;
-      -webkit-user-select: text;
     }
-
-    .modal-actions {
+    .modal-btn-row {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
     }
 
     /* =========================================================================
-       8. 6-TAB PRODUCTION HUB DRAWER
+       7. PRODUCTION HUB DRAWER (6 TABS)
     ========================================================================= */
     #hub-overlay {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 750;
+      z-index: 3000;
       display: none;
       flex-direction: column;
       padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px) 12px;
     }
-
     #hub-overlay.open {
       display: flex;
     }
-
-    .hub-shell {
-      width: 100%;
-      max-width: 1120px;
-      height: 100%;
-      margin: 0 auto;
-      background: #0c0f14;
-      border: 1px solid var(--hairline-strong);
-      border-radius: 18px;
+    #hub-panel {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline-bright);
+      border-radius: 20px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
-
-    .hub-header {
+    #hub-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
       border-bottom: 1px solid var(--hairline);
-      background: #090b0f;
+      background: #080a0e;
     }
-
-    .hub-title {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: var(--accent-amber);
-      text-transform: uppercase;
-    }
-
-    .hub-tabs {
+    #hub-tabs {
       display: flex;
+      overflow-x: auto;
       gap: 6px;
       padding: 8px 12px;
       border-bottom: 1px solid var(--hairline);
-      background: #0a0d12;
-      overflow-x: auto;
-      scrollbar-width: none;
+      background: #0a0c11;
+      flex-shrink: 0;
     }
-
-    .hub-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
     .hub-tab {
       padding: 8px 13px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--hairline);
-      background: #12161e;
+      background: var(--bg-elevated);
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       white-space: nowrap;
       cursor: pointer;
     }
-
     .hub-tab.active {
+      border-color: var(--accent-amber);
       background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.6);
       color: #fbbf24;
     }
-
-    .hub-body {
+    #hub-body {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
     }
-
     .tab-pane {
       display: none;
     }
-
     .tab-pane.active {
       display: block;
     }
 
-    .hub-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
     .hub-card {
-      background: #11151d;
+      background: var(--bg-elevated);
       border: 1px solid var(--hairline);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
+      margin-bottom: 12px;
     }
-
     .hub-card h4 {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--text-label-bright);
       text-transform: uppercase;
       margin-bottom: 10px;
     }
-
     .hub-input, .hub-select, .hub-textarea {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline-strong);
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline-bright);
       background: #07090d;
-      color: #ffffff;
+      color: var(--text-primary);
       font-size: 13px;
-      font-family: var(--font-sans);
+      font-weight: 600;
       margin-bottom: 8px;
-      user-select: text;
-      -webkit-user-select: text;
+      outline: none;
     }
-
     .hub-btn {
       padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--hairline-strong);
-      background: #191f2a;
-      color: #ffffff;
-      font-size: 11px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline-bright);
+      background: #1a1f2b;
+      color: var(--text-primary);
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
-
-    .hub-btn:active {
-      filter: brightness(1.2);
-    }
-
     .hub-btn.primary {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.6);
-      color: #34d399;
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
     }
-
     .hub-btn.amber {
-      background: rgba(245, 158, 11, 0.18);
       border-color: rgba(245, 158, 11, 0.6);
+      background: rgba(245, 158, 11, 0.18);
       color: #fbbf24;
     }
-
     .hub-btn.danger {
-      background: rgba(239, 68, 68, 0.18);
       border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(239, 68, 68, 0.18);
       color: #f87171;
     }
-
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
+    /* Shot Logs Table */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid var(--hairline);
-      border-radius: 10px;
-      background: #090b10;
     }
-
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
-      text-align: left;
     }
-
     th, td {
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--hairline);
+      text-align: left;
       white-space: nowrap;
     }
-
     th {
-      background: #10141c;
-      color: var(--text-label-bright);
-      font-size: 10px;
+      color: var(--text-secondary);
       font-weight: 800;
-      letter-spacing: 0.12em;
       text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.1em;
     }
 
     .list-row {
@@ -998,358 +767,284 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--hairline);
-      background: #0a0d12;
-      margin-bottom: 6px;
+      background: #0a0c11;
+      margin-bottom: 8px;
     }
-
     .list-row.active {
-      border-color: rgba(16, 185, 129, 0.6);
-      background: rgba(16, 185, 129, 0.08);
+      border-color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.08);
     }
 
-    /* Toast & Alarm Banners */
-    #toast-banner {
-      position: fixed;
-      top: calc(env(safe-area-inset-top, 10px) + 12px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-120%);
-      background: #151a23;
-      border: 1px solid var(--hairline-strong);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      z-index: 980;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
-      transition: transform 0.22s ease;
-      white-space: nowrap;
-    }
-
-    #toast-banner.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
+    /* Alarm Banner & Toast */
     #alarm-banner {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 10px) + 14px);
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px);
+      width: calc(100% - 28px);
       max-width: 520px;
-      background: #271206;
-      border: 2px solid #f59e0b;
-      color: #ffffff;
-      padding: 12px 16px;
+      background: #1a1207;
+      border: 2px solid var(--accent-amber);
       border-radius: 14px;
-      z-index: 990;
+      padding: 12px 16px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+      gap: 10px;
+      z-index: 6000;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9);
     }
-
-    #alarm-banner.show {
+    #alarm-banner.open {
       display: flex;
     }
 
-    /* Portrait Orientation Adjustments */
+    #toast-msg {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #181d27;
+      border: 1px solid var(--hairline-bright);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      z-index: 6500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    #toast-msg.show {
+      opacity: 1;
+    }
+
+    /* Portrait Mode Optimization */
     @media (orientation: portrait) {
-      .upper-slate-zone {
-        min-height: 44dvh;
+      .row-header-credits .slate-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
       }
-      .brand-row {
-        grid-template-columns: 1fr;
+      .row-header-credits .slate-cell.right-align {
+        align-items: flex-end;
       }
-      .brand-cell:first-child {
-        border-right: none;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .brand-cell.right-align {
-        justify-content: flex-start;
-      }
-      .tech-row {
+      .row-tech-specs {
+        display: grid;
         grid-template-columns: 1fr 1fr;
       }
-      .tech-row .meta-cell:nth-child(1),
-      .tech-row .meta-cell:nth-child(2) {
-        border-bottom: 1px solid var(--hairline);
-      }
-      .tech-row .meta-cell:nth-child(2) {
+      .row-tech-specs .slate-cell:nth-child(2) {
         border-right: none;
       }
-      .crew-row {
-        grid-template-columns: 1fr;
-      }
-      .crew-cell:not(:last-child) {
-        border-right: none;
+      .row-tech-specs .slate-cell:nth-child(1),
+      .row-tech-specs .slate-cell:nth-child(2) {
         border-bottom: 1px solid var(--hairline);
       }
-      .tc-digits {
-        font-size: clamp(42px, 12.2vw, 96px);
-      }
-      .transport-grid {
-        grid-template-columns: 1fr 1fr;
-        height: auto;
-      }
-      .t-btn {
-        height: 52px;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .t-btn:nth-child(2) {
-        border-right: none;
+      #timecode-display {
+        font-size: clamp(46px, 12.2vw, 96px);
       }
     }
   </style>
 </head>
 <body>
-  <!-- iPad Rounded Corner 5px Crimson Recording Edge Border -->
-  <div id="rec-edge-border"></div>
-  <!-- 1-Frame Sync Flash -->
   <div id="sync-flash"></div>
-  <!-- Toast & Alarm Banners -->
-  <div id="toast-banner"></div>
+
+  <!-- Alarm Alert Banner -->
   <div id="alarm-banner">
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:#fbbf24;">SHOOT ALARM</div>
-      <div id="alarm-banner-text" style="font-size:15px;font-weight:900;margin-top:2px;">Golden Hour</div>
+      <div style="font-size:10px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;">SHOOT ALARM</div>
+      <div id="alarm-banner-text" style="font-size:15px;font-weight:800;color:#fff;">Golden Hour</div>
     </div>
     <div class="btn-row">
-      <button class="hub-btn amber" id="alarm-snooze-btn">Snooze 5m</button>
-      <button class="hub-btn danger" id="alarm-dismiss-btn">Dismiss</button>
+      <button class="hub-btn amber" id="btn-alarm-snooze" type="button">SNOOZE 5M</button>
+      <button class="hub-btn primary" id="btn-alarm-dismiss" type="button">DISMISS</button>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MAIN SLATE VIEWPORT
-  ========================================================================= -->
-  <main id="slate-app">
-    <!-- UPPER METADATA ZONE (FLUSH CLAPPER + 50% HEIGHT PROPORTION) -->
-    <section class="upper-slate-zone">
-      <!-- Double-Width Flush Clapper Stripe Bar -->
-      <div class="clapper-strip" id="clapper-bar" title="Tap to Clap & Start"></div>
+  <div id="toast-msg"></div>
 
-      <!-- Row 1: DIRECTOR & PRODUCTION -->
-      <div class="brand-row">
-        <div class="brand-cell" data-edit="director" data-label="Director Name">
-          <span class="brand-key">DIRECTOR</span>
-          <span class="brand-val" id="val-director">JAXSON_JAY</span>
+  <!-- Main iPad Rounded Cinema Slate Shell -->
+  <div id="app-shell">
+    <!-- Top Double-Wide Flush Black & White Clapper Bar -->
+    <div id="clapper-bar" title="Tap to Clap & Start Timing"></div>
+
+    <!-- Upper Slate Metadata -->
+    <section id="slate-upper">
+      <!-- Row 1: DIRECTOR | PRODUCTION -->
+      <div class="slate-row row-header-credits">
+        <div class="slate-cell" id="cell-director" style="flex:1;">
+          <span class="credit-label">DIRECTOR</span>
+          <span class="credit-value" id="val-director">JAXSON_JAY</span>
         </div>
-        <div class="brand-cell right-align" data-edit="production" data-label="Production House">
-          <span class="brand-key">PRODUCTION</span>
-          <span class="brand-val" id="val-production">BELIEVERS</span>
+        <div class="slate-cell right-align" id="cell-production" style="flex:1;">
+          <span class="credit-label">PRODUCTION</span>
+          <span class="credit-value" id="val-production">BELIEVERS</span>
         </div>
       </div>
 
       <!-- Row 2: SCENE | TAKE | ROLL -->
-      <div class="str-row">
-        <div class="meta-cell" data-dropdown="scene">
-          <div class="cell-top">
-            <span class="cell-label">SCENE</span>
-            <span class="cell-caret">▾</span>
-          </div>
-          <div class="str-val" id="val-scene">24B</div>
+      <div class="slate-row row-main-numbers">
+        <div class="slate-cell" id="cell-scene" style="flex:1.15;">
+          <span class="field-label">SCENE</span>
+          <span class="field-big-val" id="val-scene">24B</span>
         </div>
-
-        <div class="meta-cell" data-edit="take" data-label="Take Number">
-          <div class="cell-top">
-            <span class="cell-label">TAKE</span>
-          </div>
-          <div class="take-wrap">
-            <div class="str-val" id="val-take">1</div>
-            <div class="take-steppers">
-              <button class="step-btn" id="take-dec" type="button">−</button>
-              <button class="step-btn" id="take-inc" type="button">+</button>
-            </div>
+        <div class="slate-cell" id="cell-take" style="flex:1.15;">
+          <span class="field-label">TAKE</span>
+          <span class="field-big-val" id="val-take">1</span>
+          <div class="take-controls">
+            <button class="mini-step-btn" id="btn-take-dec" type="button" aria-label="Decrease Take">−</button>
+            <button class="mini-step-btn" id="btn-take-inc" type="button" aria-label="Increase Take">+</button>
           </div>
         </div>
-
-        <div class="meta-cell" data-dropdown="roll">
-          <div class="cell-top">
-            <span class="cell-label">ROLL</span>
-            <span class="cell-caret">▾</span>
-          </div>
-          <div class="str-val" id="val-roll">A001</div>
+        <div class="slate-cell" id="cell-roll" style="flex:1;">
+          <span class="field-label">ROLL</span>
+          <span class="field-big-val" id="val-roll">A001</span>
         </div>
       </div>
 
       <!-- Row 3: CAMERA | DATE | FPS | INT/EXT · DAY/NIGHT -->
-      <div class="tech-row">
-        <div class="meta-cell" data-dropdown="camera">
-          <div class="cell-top">
-            <span class="cell-label">CAMERA</span>
-            <span class="cell-caret">▾</span>
-          </div>
-          <div class="tech-val" id="val-camera">NIKON Z8</div>
+      <div class="slate-row row-tech-specs">
+        <div class="slate-cell" id="cell-camera" style="flex:1.15;">
+          <span class="field-label">CAMERA</span>
+          <span class="field-med-val" id="val-camera">NIKON Z8</span>
         </div>
-
-        <div class="meta-cell" data-dropdown="date">
-          <div class="cell-top">
-            <span class="cell-label">DATE</span>
-            <span class="cell-caret">▾</span>
-          </div>
-          <div class="tech-val" id="val-date">08 DEC 2026</div>
+        <div class="slate-cell" id="cell-date" style="flex:1.05;">
+          <span class="field-label">DATE</span>
+          <span class="field-med-val" id="val-date">08 DEC 2026</span>
         </div>
-
-        <div class="meta-cell" data-dropdown="fps">
-          <div class="cell-top">
-            <span class="cell-label">FPS</span>
-            <span class="cell-caret">▾</span>
-          </div>
-          <div class="tech-val" id="val-fps">24 fps</div>
+        <div class="slate-cell" id="cell-fps" style="flex:0.8;">
+          <span class="field-label">FPS</span>
+          <span class="field-med-val" id="val-fps">24 fps</span>
         </div>
-
-        <div class="meta-cell" style="cursor:default;">
-          <div class="cell-top">
-            <span class="cell-label">INT/EXT · DAY/NIGHT</span>
-          </div>
+        <div class="slate-cell" id="cell-env" style="flex:1;">
+          <span class="field-label">INT/EXT · DAY/NIGHT</span>
           <div class="pill-pair">
-            <button class="env-pill" id="btn-intext" data-dropdown="intext" type="button">INT ▾</button>
-            <button class="env-pill" id="btn-daynight" data-dropdown="daynight" type="button">DAY ▾</button>
+            <button class="mode-pill" id="pill-intext" type="button">INT</button>
+            <button class="mode-pill" id="pill-daynight" type="button">DAY</button>
           </div>
         </div>
       </div>
 
-      <!-- Optional Crew Row: CAMERAMAN | PRODUCER | SOUND -->
-      <div class="crew-row" id="crew-row">
-        <div class="crew-cell" data-edit="cameraman" data-label="Cameraman / DOP">
-          <span class="crew-key">CAMERAMAN</span>
-          <span class="crew-val" id="val-cameraman">DOP_01</span>
+      <!-- Row 4 (Toggleable): CAMERAMAN | PRODUCER | SOUND -->
+      <div class="slate-row row-crew-bar hidden" id="row-crew">
+        <div class="slate-cell" id="cell-cameraman" style="flex:1;">
+          <span class="field-label">CAMERAMAN (DOP)</span>
+          <span class="crew-val" id="val-cameraman">DOP NAME</span>
         </div>
-        <div class="crew-cell" data-edit="producer" data-label="Producer Name">
-          <span class="crew-key">PRODUCER</span>
-          <span class="crew-val" id="val-producer">BELIEVERS PROD</span>
+        <div class="slate-cell" id="cell-producer" style="flex:1;">
+          <span class="field-label">PRODUCER</span>
+          <span class="crew-val" id="val-producer">BELIEVERS TEAM</span>
         </div>
-        <div class="crew-cell" data-edit="soundMixer" data-label="Sound Recordist">
-          <span class="crew-key">SOUND</span>
-          <span class="crew-val" id="val-soundMixer">SYNC AUDIO</span>
+        <div class="slate-cell" id="cell-soundman" style="flex:1;">
+          <span class="field-label">SOUND MIXER</span>
+          <span class="crew-val" id="val-soundman">BOOM OP</span>
         </div>
       </div>
     </section>
 
-    <!-- LOWER TIMECODE STAGE -->
-    <section class="tc-stage">
-      <div class="tc-digits" id="tc-display">00:00:00:00</div>
-      <div class="tc-sublabel">(HH:MM:SS:FR)</div>
-
-      <div class="status-strip">
-        <div class="status-badge rec-badge">
+    <!-- Lower OLED Timecode & Status Indicators -->
+    <section id="slate-lower">
+      <div id="timecode-display" title="Tap to Clap / Start">00:00:00:00</div>
+      <div id="tc-sub-label">(HH:MM:SS:FR)</div>
+      <div id="status-badges">
+        <div class="status-pill rec-pill" id="badge-rec">
           <span class="rec-dot"></span>
-          <span id="rec-text">STBY</span>
+          <span id="badge-rec-text">REC</span>
         </div>
-        <button class="status-badge sound-badge on" id="btn-sound-toggle" type="button">
-          SOUND: ON
-        </button>
-        <button class="status-badge bounce-badge" id="btn-bounce-dd" data-dropdown="bounce" type="button">
-          BOUNCE: WHITE BOUNCE ▾
-        </button>
+        <button class="status-pill sound-on" id="badge-sound" type="button">SOUND: ON</button>
+        <button class="status-pill bounce-pill" id="badge-bounce" type="button">BOUNCE: WHITE BOUNCE</button>
       </div>
     </section>
 
-    <!-- BOTTOM UTILITY BAR & 4-BUTTON TRANSPORT DECK -->
-    <section class="bottom-deck">
-      <div class="util-bar">
-        <div class="util-group">
-          <button class="util-chip sync-live" id="chip-sync" type="button">
-            <span class="chip-dot"></span>
-            <span id="chip-sync-text">SYNC LIVE</span>
-          </button>
-          <button class="util-chip" id="chip-active-file" type="button">
-            DAY 01 - MAIN SHOOT
-          </button>
-          <button class="util-chip" id="chip-crew-toggle" type="button">
-            CREW ▾
-          </button>
-        </div>
-
-        <div class="util-group">
-          <button class="util-chip" id="chip-cam-connect" type="button">
-            CAM: OFF
-          </button>
-          <button class="util-chip" id="chip-mic-clap" type="button">
-            MIC CLAP: OFF
-          </button>
-        </div>
+    <!-- Utility Bar -->
+    <section id="utility-bar">
+      <div class="util-group">
+        <button class="util-chip" id="chip-sync" type="button" title="Multi-Display Live Sync">
+          <span class="sync-dot"></span>
+          <span id="chip-sync-text">SYNCING...</span>
+        </button>
+        <button class="util-chip" id="chip-day" type="button" title="Active Shoot Day File">DAY 01 - MAIN SHOOT</button>
+        <button class="util-chip" id="chip-crew" type="button" title="Show/Hide Cameraman, Producer & Sound">CREW: OFF ▾</button>
+        <button class="util-chip" id="chip-cam" type="button" title="Wireless / Bluetooth Camera Trigger">CAM: OFF</button>
       </div>
-
-      <div class="transport-grid">
-        <button class="t-btn btn-start" id="btn-start" type="button">START / CLAP</button>
-        <button class="t-btn btn-stop" id="btn-stop" type="button">STOP &amp; LOG</button>
-        <button class="t-btn btn-reset" id="btn-reset" type="button">RESET</button>
-        <button class="t-btn btn-hub" id="btn-hub" type="button">HUB</button>
+      <div class="util-group">
+        <button class="util-chip" id="chip-mic-clap" type="button" title="Toggle Audio-Only Clap Trigger">MIC CLAP: OFF</button>
+        <button class="util-chip" id="chip-mic-sens" type="button" title="Clap Sensitivity">SENS: 85%</button>
       </div>
     </section>
-  </main>
 
-  <!-- =========================================================================
-       INLINE DROPDOWN POPOVER & CUSTOM EDIT MODAL
-  ========================================================================= -->
-  <div id="dropdown-backdrop"></div>
-  <div id="inline-dropdown"></div>
+    <!-- Bottom Action Bar -->
+    <footer id="bottom-actions">
+      <button class="action-btn" id="btn-start" type="button">START / CLAP</button>
+      <button class="action-btn" id="btn-stop" type="button">STOP &amp; LOG</button>
+      <button class="action-btn" id="btn-reset" type="button">RESET</button>
+      <button class="action-btn" id="btn-hub" type="button">HUB ●</button>
+    </footer>
+  </div>
 
+  <!-- Inline Dropdown Menu -->
+  <div id="inline-dropdown-backdrop">
+    <div id="inline-dropdown-menu"></div>
+  </div>
+
+  <!-- Inline Custom Text Modal -->
   <div id="edit-modal-backdrop">
-    <div class="edit-modal">
-      <h3 id="edit-modal-title">EDIT FIELD</h3>
-      <input type="text" id="edit-modal-input" autocomplete="off" spellcheck="false" />
-      <div class="modal-actions">
-        <button class="hub-btn" id="edit-modal-cancel" type="button">Cancel</button>
-        <button class="hub-btn primary" id="edit-modal-save" type="button">Apply</button>
+    <div id="edit-modal-card">
+      <div id="edit-modal-title">EDIT FIELD</div>
+      <input id="edit-modal-input" type="text" autocomplete="off" />
+      <div class="modal-btn-row">
+        <button class="hub-btn" id="btn-modal-cancel" type="button">CANCEL</button>
+        <button class="hub-btn primary" id="btn-modal-save" type="button">SAVE</button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       6-TAB PRODUCTION HUB OVERLAY
-  ========================================================================= -->
+  <!-- 6-Tab Production HUB Overlay -->
   <div id="hub-overlay">
-    <div class="hub-shell">
-      <div class="hub-header">
-        <span class="hub-title">BELIEVERS PRODUCTION HUB</span>
-        <button class="hub-btn danger" id="hub-close" type="button">CLOSE ✕</button>
+    <div id="hub-panel">
+      <div id="hub-header">
+        <div>
+          <span style="font-size:14px;font-weight:900;letter-spacing:0.1em;color:#fff;">BELIEVERS PRODUCTION HUB</span>
+          <span id="hub-active-file-label" style="font-size:11px;color:#fbbf24;margin-left:10px;font-weight:700;"></span>
+        </div>
+        <button class="hub-btn danger" id="btn-close-hub" type="button">CLOSE ✕</button>
       </div>
 
-      <div class="hub-tabs">
-        <button class="hub-tab active" data-tab="tab-files" type="button">Files &amp; Logs</button>
-        <button class="hub-tab" data-tab="tab-prep" type="button">Scene Prep</button>
-        <button class="hub-tab" data-tab="tab-vault" type="button">Patch Vault</button>
-        <button class="hub-tab" data-tab="tab-sync" type="button">Live Sync</button>
-        <button class="hub-tab" data-tab="tab-cam" type="button">Cam Connect</button>
-        <button class="hub-tab" data-tab="tab-settings" type="button">Alarms &amp; Settings</button>
+      <div id="hub-tabs">
+        <button class="hub-tab active" data-tab="tab-files" type="button">1. Files &amp; Logs</button>
+        <button class="hub-tab" data-tab="tab-prep" type="button">2. Scene Prep</button>
+        <button class="hub-tab" data-tab="tab-vault" type="button">3. Patch Vault</button>
+        <button class="hub-tab" data-tab="tab-sync" type="button">4. Live Sync</button>
+        <button class="hub-tab" data-tab="tab-cam" type="button">5. Cam Connect</button>
+        <button class="hub-tab" data-tab="tab-settings" type="button">6. Alarms &amp; Settings</button>
       </div>
 
-      <div class="hub-body">
+      <div id="hub-body">
         <!-- TAB 1: FILES & LOGS -->
         <div class="tab-pane active" id="tab-files">
-          <div class="hub-grid-2">
-            <div class="hub-card">
-              <h4>Create New Shoot File / Day</h4>
-              <input class="hub-input" id="new-file-name" placeholder="e.g. DAY 02 - NIGHT EXTERIOR" />
-              <div class="btn-row">
-                <button class="hub-btn primary" id="btn-create-file" type="button">+ Create Shoot File</button>
-              </div>
+          <div class="hub-card">
+            <h4>Shoot Day / Program Files</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input class="hub-input" id="new-file-name" placeholder="e.g. DAY 02 - OUTDOOR" style="flex:2;min-width:170px;margin-bottom:0;" />
+              <input class="hub-input" id="new-file-date" placeholder="08 DEC 2026" style="flex:1;min-width:120px;margin-bottom:0;" />
+              <button class="hub-btn primary" id="btn-create-file" type="button">+ NEW FILE</button>
             </div>
-
-            <div class="hub-card">
-              <h4>Active Shoot Files</h4>
-              <div id="files-list" style="max-height:140px;overflow-y:auto;"></div>
-            </div>
+            <div id="files-list"></div>
           </div>
 
           <div class="hub-card">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-              <h4 style="margin:0;">Logged Takes — <span id="active-file-heading" style="color:#fbbf24;">DAY 01 - MAIN SHOOT</span></h4>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <h4 style="margin-bottom:0;">Logged Takes (Active File)</h4>
               <div class="btn-row">
                 <button class="hub-btn primary" id="btn-export-csv" type="button">Export CSV</button>
                 <button class="hub-btn amber" id="btn-export-txt" type="button">Export TXT</button>
                 <button class="hub-btn" id="btn-copy-logs" type="button">Copy Report</button>
               </div>
             </div>
-
             <div class="table-wrap">
               <table>
                 <thead>
@@ -1369,159 +1064,144 @@
                 <tbody id="logs-tbody"></tbody>
               </table>
             </div>
-            <div id="logs-empty" style="text-align:center;color:var(--text-secondary);font-size:12px;padding:18px;">
-              No takes logged in this file yet. Press START / CLAP and STOP &amp; LOG to record takes.
+            <div id="logs-empty" style="font-size:12px;color:var(--text-muted);padding:14px 4px;text-align:center;">
+              No takes logged in this file yet. Tap START / CLAP and STOP &amp; LOG to record takes.
             </div>
           </div>
         </div>
 
         <!-- TAB 2: SCENE PREP -->
         <div class="tab-pane" id="tab-prep">
-          <div class="hub-grid-2">
-            <div class="hub-card">
-              <h4>Add Scene Script &amp; Lighting/Audio Cue</h4>
+          <div class="hub-card">
+            <h4>Add Scene Script, Dialogue &amp; Bounce Cue</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <input class="hub-input" id="prep-scene" placeholder="Scene (e.g. 25A)" />
-              <input class="hub-input" id="prep-bounce" placeholder="Lighting Bounce (e.g. Silver Bounce + Neg Fill)" />
-              <input class="hub-input" id="prep-audio" placeholder="Audio Cue (e.g. Boom + Lav Ch 1/2)" />
-              <textarea class="hub-textarea" id="prep-dialogue" rows="3" placeholder="Dialogue lines or blocking notes..."></textarea>
-              <button class="hub-btn primary" id="btn-add-prep" type="button">+ Save to Scene Script List</button>
+              <select class="hub-select" id="prep-bounce">
+                <option value="WHITE BOUNCE">WHITE BOUNCE</option>
+                <option value="SILVER BOUNCE">SILVER BOUNCE</option>
+                <option value="GOLD BOUNCE">GOLD BOUNCE</option>
+                <option value="NEGATIVE FILL">NEGATIVE FILL</option>
+                <option value="DIFFUSION 1/2">DIFFUSION 1/2</option>
+                <option value="NATURAL LIGHT">NATURAL LIGHT</option>
+              </select>
             </div>
+            <input class="hub-input" id="prep-audio-cue" placeholder="Audio / Lighting Note (e.g. Boom Overhead + Lav Ch1)" />
+            <textarea class="hub-textarea" id="prep-dialogue" rows="2" placeholder="Opening Dialogue / Action Line..."></textarea>
+            <button class="hub-btn primary" id="btn-add-prep" type="button">+ SAVE TO SCENE LIST</button>
+          </div>
 
-            <div class="hub-card">
-              <h4>Scene Script List (Tap Load to Send to Slate)</h4>
-              <div id="prep-list"></div>
-            </div>
+          <div class="hub-card">
+            <h4>Prepared Scene List (Tap Load to Send to Slate)</h4>
+            <div id="prep-list"></div>
           </div>
         </div>
 
         <!-- TAB 3: PATCH VAULT -->
         <div class="tab-pane" id="tab-vault">
-          <div class="hub-grid-2">
-            <div class="hub-card">
-              <h4>Zero-Data-Loss Backup &amp; Restore</h4>
-              <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">
-                Every logged take automatically creates an immutable IndexedDB snapshot. Save a full JSON backup directly to your iPad Files app anytime.
-              </p>
-              <div class="btn-row">
-                <button class="hub-btn primary" id="btn-save-ipad-backup" type="button">Save Full Backup to iPad Files</button>
-                <button class="hub-btn amber" id="btn-create-patch" type="button">+ Create Manual Patch</button>
-                <label class="hub-btn" style="cursor:pointer;">
-                  Restore JSON
-                  <input type="file" id="input-restore-json" accept=".json" style="display:none;" />
-                </label>
-              </div>
+          <div class="hub-card">
+            <h4>Zero-Data-Loss Patch Vault (IndexedDB + iPad Files)</h4>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.45;">
+              Every logged take automatically creates an immutable recovery patch snapshot in IndexedDB. Export a JSON backup directly to your iPad Files folder anytime.
+            </p>
+            <div class="btn-row">
+              <button class="hub-btn primary" id="btn-create-patch" type="button">+ Create Manual Patch</button>
+              <button class="hub-btn amber" id="btn-export-vault" type="button">Save Backup to iPad Files (.json)</button>
+              <label class="hub-btn" style="cursor:pointer;">
+                Restore Backup (.json)
+                <input type="file" id="input-import-vault" accept=".json" style="display:none;" />
+              </label>
             </div>
-
-            <div class="hub-card">
-              <h4>Auto-Saved IndexedDB Patch Snapshots</h4>
-              <div id="patch-list" style="max-height:240px;overflow-y:auto;"></div>
-            </div>
+          </div>
+          <div class="hub-card">
+            <h4>Saved Patch Snapshots</h4>
+            <div id="patches-list"></div>
           </div>
         </div>
 
         <!-- TAB 4: LIVE SYNC -->
         <div class="tab-pane" id="tab-sync">
-          <div class="hub-card" style="max-width:560px;">
-            <h4>PC ↔ iPad Multi-Display Live Sync (Zero-Server SSE)</h4>
-            <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;">
-              Open this same GitHub Pages link on both your PC and iPad using the same Room Channel. Starting a clap or editing any field on one screen instantly mirrors to the other.
+          <div class="hub-card">
+            <h4>PC ↔ iPad Real-Time Multi-Display Sync</h4>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;line-height:1.45;">
+              Open this same GitHub Pages link on both your PC and iPad using the same Room Channel. Starting, stopping, or editing on one device immediately syncs to the other.
             </p>
-            <label style="font-size:11px;font-weight:800;color:var(--text-label-bright);display:block;margin-bottom:4px;">SYNC ROOM CHANNEL</label>
+            <label style="font-size:11px;font-weight:800;color:var(--text-secondary);display:block;margin-bottom:4px;">ROOM CHANNEL CODE</label>
             <input class="hub-input" id="sync-room-input" value="believers-slate-jaxson-jay" />
-            <div class="btn-row" style="margin-top:6px;">
-              <button class="hub-btn primary" id="btn-sync-reconnect" type="button">Reconnect Live Sync</button>
-              <button class="hub-btn amber" id="btn-sync-ping" type="button">Send Ping to All Displays</button>
+            <div class="btn-row">
+              <button class="hub-btn primary" id="btn-sync-reconnect" type="button">Connect / Reconnect</button>
+              <button class="hub-btn amber" id="btn-sync-ping" type="button">Ping Other Display</button>
+              <button class="hub-btn" id="btn-sync-push" type="button">Push Slate State Now</button>
             </div>
-            <div id="sync-status-detail" style="margin-top:12px;font-size:12px;font-family:var(--font-mono);color:var(--accent-green);">
-              Status: Connected
+            <div id="sync-status-detail" style="margin-top:10px;font-size:12px;font-family:var(--font-mono);color:#4ade80;">
+              Status: Initializing...
             </div>
           </div>
         </div>
 
         <!-- TAB 5: CAM CONNECT -->
         <div class="tab-pane" id="tab-cam">
-          <div class="hub-grid-2">
-            <div class="hub-card">
-              <h4>1. Bluetooth Shutter / ESP32 HID Trigger</h4>
-              <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px;">
-                Pair any Bluetooth camera shutter remote or ESP32 clapper switch to your iPad. Arm Camera Connect, then tap "Learn Button" and press your remote.
-              </p>
-              <div class="btn-row" style="margin-bottom:10px;">
-                <button class="hub-btn primary" id="btn-cam-arm" type="button">Arm Camera Trigger</button>
-                <button class="hub-btn danger" id="btn-cam-disarm" type="button">Turn Off</button>
-                <button class="hub-btn amber" id="btn-cam-learn" type="button">Learn Button</button>
-              </div>
-              <div id="cam-hid-status" style="font-size:12px;font-family:var(--font-mono);color:var(--text-secondary);">
-                Bound Key: Enter / Space / VolumeUp (Armed: OFF)
-              </div>
+          <div class="hub-card">
+            <h4>Camera &amp; Hardware Trigger Connect (On / Off Anytime)</h4>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <button class="hub-btn primary" id="btn-cam-toggle" type="button">Enable Cam Connect</button>
+              <button class="hub-btn amber" id="btn-cam-learn" type="button">Learn Bluetooth Shutter Button</button>
+              <button class="hub-btn" id="btn-cam-ble" type="button">Pair Web Bluetooth (BLE)</button>
             </div>
-
-            <div class="hub-card">
-              <h4>2. Direct Web Bluetooth (BLE) &amp; Wi-Fi Webhook</h4>
-              <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px;">
-                Connect directly to a BLE slate controller or trigger a local Wi-Fi camera/ESP32 HTTP endpoint whenever START or STOP is pressed.
-              </p>
-              <button class="hub-btn amber" id="btn-ble-scan" type="button" style="margin-bottom:12px;">Pair BLE Device</button>
-              <input class="hub-input" id="wifi-start-url" placeholder="Wi-Fi Start URL (e.g. http://192.168.1.50/rec/start)" />
-              <input class="hub-input" id="wifi-stop-url" placeholder="Wi-Fi Stop URL (e.g. http://192.168.1.50/rec/stop)" />
-              <button class="hub-btn primary" id="btn-save-wifi" type="button">Save Wi-Fi Hooks</button>
+            <div id="cam-connect-status" style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
+              Cam Connect is currently OFF. Enable to trigger Start/Stop from Bluetooth shutters, ESP32 clapboxes, or Wi-Fi camera endpoints.
             </div>
+            <label style="font-size:11px;font-weight:800;color:var(--text-secondary);display:block;margin-bottom:4px;">OPTIONAL WI-FI CAMERA START WEBHOOK URL</label>
+            <input class="hub-input" id="cam-wifi-start" placeholder="http://192.168.1.50/trigger/start" />
+            <label style="font-size:11px;font-weight:800;color:var(--text-secondary);display:block;margin-bottom:4px;">OPTIONAL WI-FI CAMERA STOP WEBHOOK URL</label>
+            <input class="hub-input" id="cam-wifi-stop" placeholder="http://192.168.1.50/trigger/stop" />
+            <button class="hub-btn primary" id="btn-save-cam-urls" type="button">Save Wi-Fi Trigger URLs</button>
           </div>
         </div>
 
         <!-- TAB 6: ALARMS & SETTINGS -->
         <div class="tab-pane" id="tab-settings">
-          <div class="hub-grid-2">
-            <div class="hub-card">
-              <h4>Crew Row Visibility &amp; Slate Options</h4>
-              <div class="list-row">
-                <span style="font-size:12px;font-weight:700;">Show Crew Row (Cameraman / Producer / Sound)</span>
-                <input type="checkbox" id="chk-show-crew" style="width:18px;height:18px;" />
-              </div>
-              <div class="list-row">
-                <span style="font-size:12px;font-weight:700;">1-Frame White Sync Flash on Clap</span>
-                <input type="checkbox" id="chk-sync-flash" checked style="width:18px;height:18px;" />
-              </div>
-              <div class="list-row">
-                <span style="font-size:12px;font-weight:700;">Auto-Increment Take on Stop &amp; Log</span>
-                <input type="checkbox" id="chk-auto-take" checked style="width:18px;height:18px;" />
-              </div>
-              <div class="btn-row" style="margin-top:12px;">
-                <button class="hub-btn amber" id="btn-force-refresh" type="button">Force Refresh App (Clear Cache)</button>
-              </div>
-            </div>
-
-            <div class="hub-card">
-              <h4>Audio-Only Clap Detector (Soft + Loud Claps)</h4>
-              <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;margin-bottom:10px;">
-                Uses pure microphone audio only (no camera/video). Detects both soft and loud claps while rejecting normal speech and steady background noise.
-              </p>
-              <label style="font-size:11px;font-weight:800;color:var(--text-label-bright);display:block;margin-bottom:4px;">
-                CLAP SENSITIVITY: <span id="clap-sens-val">75%</span>
-              </label>
-              <input type="range" id="clap-sens-slider" min="20" max="95" value="75" style="width:100%;margin-bottom:8px;" />
-              <div class="btn-row" style="margin-bottom:10px;">
-                <button class="hub-btn primary" id="btn-sens-soft" type="button">Soft + Loud (75%)</button>
-                <button class="hub-btn" id="btn-sens-med" type="button">Balanced (55%)</button>
-                <button class="hub-btn" id="btn-sens-loud" type="button">Loud Only (35%)</button>
-              </div>
-              <div id="clap-tester-readout" style="font-family:var(--font-mono);font-size:12px;padding:8px 10px;border-radius:8px;background:#07090d;border:1px solid var(--hairline);color:var(--text-secondary);">
-                Mic Clap Detector: OFF (Tap MIC CLAP: OFF on slate to enable)
-              </div>
+          <div class="hub-card">
+            <h4>Crew Visibility &amp; Slate Preferences</h4>
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="hub-btn" id="btn-toggle-crew-setting" type="button">Crew Row: HIDDEN</button>
+              <button class="hub-btn" id="btn-toggle-flash-setting" type="button">1-Frame Sync Flash: ON</button>
+              <button class="hub-btn amber" id="btn-force-refresh" type="button">Force Refresh App</button>
             </div>
           </div>
 
           <div class="hub-card">
-            <h4>Shoot Alarms &amp; Countdowns</h4>
+            <h4>Shoot Schedule &amp; Countdown Alarms</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <input class="hub-input" id="alarm-label" placeholder="e.g. Golden Hour / Lunch" style="flex:2;min-width:140px;margin-bottom:0;" />
+              <input class="hub-input" id="alarm-time" type="time" style="flex:1;min-width:110px;margin-bottom:0;" />
+              <button class="hub-btn primary" id="btn-add-time-alarm" type="button">+ Set Time</button>
+            </div>
             <div class="btn-row" style="margin-bottom:10px;">
-              <input class="hub-input" id="alarm-label" placeholder="Label (e.g. Golden Hour)" style="max-width:220px;margin:0;" />
-              <input class="hub-input" id="alarm-time" type="time" style="max-width:140px;margin:0;" />
-              <button class="hub-btn primary" id="btn-add-time-alarm" type="button">+ Set Time Alarm</button>
-              <button class="hub-btn amber" data-countdown="5" type="button">+5m</button>
-              <button class="hub-btn amber" data-countdown="15" type="button">+15m</button>
-              <button class="hub-btn amber" data-countdown="30" type="button">+30m</button>
+              <button class="hub-btn" data-cd="5" type="button">+5 Min</button>
+              <button class="hub-btn" data-cd="15" type="button">+15 Min</button>
+              <button class="hub-btn" data-cd="30" type="button">+30 Min</button>
             </div>
             <div id="alarms-list"></div>
+          </div>
+
+          <div class="hub-card">
+            <h4>Audio-Only Clap Detector (Soft + Loud Claps)</h4>
+            <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;margin-bottom:10px;">
+              Uses pure microphone audio only (no camera/video). Detects both soft and loud claps while rejecting normal speech and steady background noise.
+            </p>
+            <label style="font-size:11px;font-weight:800;color:var(--text-label-bright);display:block;margin-bottom:4px;">
+              CLAP SENSITIVITY: <span id="clap-sens-val">85%</span>
+            </label>
+            <input type="range" id="clap-sens-slider" min="20" max="100" value="85" style="width:100%;margin-bottom:8px;" />
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="hub-btn primary" id="btn-sens-max" type="button">Max Soft (98%)</button>
+              <button class="hub-btn" id="btn-sens-soft" type="button">High (85%)</button>
+              <button class="hub-btn" id="btn-sens-med" type="button">Balanced (65%)</button>
+              <button class="hub-btn" id="btn-sens-loud" type="button">Loud (40%)</button>
+            </div>
+            <div id="clap-tester-readout" style="font-family:var(--font-mono);font-size:12px;padding:8px 10px;border-radius:8px;background:#07090d;border:1px solid var(--hairline);color:var(--text-secondary);">
+              Mic Clap Detector: OFF (Tap MIC CLAP: OFF on slate to enable)
+            </div>
           </div>
         </div>
       </div>
@@ -1529,17 +1209,16 @@
   </div>
 
   <script>
-    (function () {
+    (() => {
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. STATE & STORAGE ENGINE
+         1. STATE MANAGEMENT & LOCAL STORAGE PERSISTENCE
       ----------------------------------------------------------------------- */
       const STORAGE_KEY = 'believers_slate_pro_v5';
-      const DB_NAME = 'BelieversSlateVaultDB';
-      const STORE_NAME = 'patches';
+      const DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
 
-      function getTodayFormatted() {
+      function todayFormatted() {
         const d = new Date();
         const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
         const dd = String(d.getDate()).padStart(2, '0');
@@ -1554,73 +1233,68 @@
           take: 1,
           roll: 'A001',
           camera: 'NIKON Z8',
-          date: getTodayFormatted(),
-          fps: '24 fps',
-          intext: 'INT',
-          daynight: 'DAY',
+          date: todayFormatted(),
+          fps: 24,
+          intExt: 'INT',
+          dayNight: 'DAY',
           bounce: 'WHITE BOUNCE',
-          cameraman: 'DOP_01',
-          producer: 'BELIEVERS PROD',
-          soundMixer: 'SYNC AUDIO'
+          cameraman: 'DOP NAME',
+          producer: 'BELIEVERS TEAM',
+          soundman: 'BOOM OP'
+        },
+        timer: {
+          running: false,
+          startEpoch: 0,
+          elapsedMs: 0
         },
         settings: {
           soundOn: true,
-          syncFlash: true,
-          autoTake: true,
+          flashOn: true,
           showCrew: false,
-          clapSensitivity: 75,
+          clapSensitivity: 85,
           syncRoom: 'believers-slate-jaxson-jay',
-          camArmed: false,
-          camKey: 'Enter',
+          camConnectEnabled: false,
+          hidKeyCode: 'AudioVolumeUp',
           wifiStartUrl: '',
           wifiStopUrl: ''
         },
-        activeFileId: 'file_day_01',
+        activeFileId: 'file_day1',
         files: [
           {
-            id: 'file_day_01',
+            id: 'file_day1',
             name: 'DAY 01 - MAIN SHOOT',
-            date: getTodayFormatted(),
+            date: todayFormatted(),
             logs: []
           }
         ],
-        scenePreps: [
+        scenePrep: [
           {
             id: 'prep_1',
             scene: '24B',
             bounce: 'WHITE BOUNCE',
-            audio: 'Boom + Lav Ch 1',
-            dialogue: 'Hero enters frame slowly as rain begins outside the window.'
+            audioCue: 'Boom Overhead + Lav Ch1',
+            dialogue: 'Action starts on wide dolly push-in.'
           }
         ],
         alarms: []
       };
 
       let state = loadState();
-      let isRecording = false;
-      let recStartEpoch = 0;
-      let elapsedBeforePauseMs = 0;
-      let rafId = null;
-      let currentDropdownKey = null;
-      let currentEditKey = null;
-      let learnButtonMode = false;
-      let bleCharacteristic = null;
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
           return {
+            ...structuredClone(defaultState),
+            ...parsed,
             slate: { ...defaultState.slate, ...(parsed.slate || {}) },
-            settings: { ...defaultState.settings, ...(parsed.settings || {}) },
-            activeFileId: parsed.activeFileId || defaultState.activeFileId,
-            files: Array.isArray(parsed.files) && parsed.files.length ? parsed.files : defaultState.files,
-            scenePreps: Array.isArray(parsed.scenePreps) ? parsed.scenePreps : defaultState.scenePreps,
-            alarms: Array.isArray(parsed.alarms) ? parsed.alarms : []
+            timer: { ...defaultState.timer, ...(parsed.timer || {}) },
+            settings: { ...defaultState.settings, ...(parsed.settings || {}) }
           };
         } catch (e) {
-          return JSON.parse(JSON.stringify(defaultState));
+          return structuredClone(defaultState);
         }
       }
 
@@ -1634,6 +1308,10 @@
         let f = state.files.find(x => x.id === state.activeFileId);
         if (!f) {
           f = state.files[0];
+          if (!f) {
+            f = { id: 'file_' + Date.now(), name: 'DAY 01 - MAIN SHOOT', date: todayFormatted(), logs: [] };
+            state.files.push(f);
+          }
           state.activeFileId = f.id;
         }
         return f;
@@ -1643,11 +1321,9 @@
          2. DOM REFERENCES
       ----------------------------------------------------------------------- */
       const el = {
+        shell: document.getElementById('app-shell'),
+        flash: document.getElementById('sync-flash'),
         clapperBar: document.getElementById('clapper-bar'),
-        syncFlash: document.getElementById('sync-flash'),
-        toast: document.getElementById('toast-banner'),
-        alarmBanner: document.getElementById('alarm-banner'),
-        alarmBannerText: document.getElementById('alarm-banner-text'),
         valDirector: document.getElementById('val-director'),
         valProduction: document.getElementById('val-production'),
         valScene: document.getElementById('val-scene'),
@@ -1656,38 +1332,45 @@
         valCamera: document.getElementById('val-camera'),
         valDate: document.getElementById('val-date'),
         valFps: document.getElementById('val-fps'),
-        btnIntext: document.getElementById('btn-intext'),
-        btnDaynight: document.getElementById('btn-daynight'),
-        crewRow: document.getElementById('crew-row'),
+        pillIntExt: document.getElementById('pill-intext'),
+        pillDayNight: document.getElementById('pill-daynight'),
+        rowCrew: document.getElementById('row-crew'),
         valCameraman: document.getElementById('val-cameraman'),
         valProducer: document.getElementById('val-producer'),
-        valSoundMixer: document.getElementById('val-soundMixer'),
-        tcDisplay: document.getElementById('tc-display'),
-        recText: document.getElementById('rec-text'),
-        btnSoundToggle: document.getElementById('btn-sound-toggle'),
-        btnBounceDd: document.getElementById('btn-bounce-dd'),
+        valSoundman: document.getElementById('val-soundman'),
+        tcDisplay: document.getElementById('timecode-display'),
+        badgeRec: document.getElementById('badge-rec'),
+        badgeRecText: document.getElementById('badge-rec-text'),
+        badgeSound: document.getElementById('badge-sound'),
+        badgeBounce: document.getElementById('badge-bounce'),
         chipSync: document.getElementById('chip-sync'),
         chipSyncText: document.getElementById('chip-sync-text'),
-        chipActiveFile: document.getElementById('chip-active-file'),
-        chipCrewToggle: document.getElementById('chip-crew-toggle'),
-        chipCamConnect: document.getElementById('chip-cam-connect'),
+        chipDay: document.getElementById('chip-day'),
+        chipCrew: document.getElementById('chip-crew'),
+        chipCam: document.getElementById('chip-cam'),
         chipMicClap: document.getElementById('chip-mic-clap'),
-        ddBackdrop: document.getElementById('dropdown-backdrop'),
-        ddMenu: document.getElementById('inline-dropdown'),
-        editBackdrop: document.getElementById('edit-modal-backdrop'),
-        editTitle: document.getElementById('edit-modal-title'),
-        editInput: document.getElementById('edit-modal-input'),
+        chipMicSens: document.getElementById('chip-mic-sens'),
+        btnStart: document.getElementById('btn-start'),
+        btnStop: document.getElementById('btn-stop'),
+        btnReset: document.getElementById('btn-reset'),
+        btnHub: document.getElementById('btn-hub'),
+        ddBackdrop: document.getElementById('inline-dropdown-backdrop'),
+        ddMenu: document.getElementById('inline-dropdown-menu'),
+        modalBackdrop: document.getElementById('edit-modal-backdrop'),
+        modalTitle: document.getElementById('edit-modal-title'),
+        modalInput: document.getElementById('edit-modal-input'),
         hubOverlay: document.getElementById('hub-overlay'),
+        hubActiveFileLabel: document.getElementById('hub-active-file-label'),
         filesList: document.getElementById('files-list'),
-        activeFileHeading: document.getElementById('active-file-heading'),
         logsTbody: document.getElementById('logs-tbody'),
         logsEmpty: document.getElementById('logs-empty'),
         prepList: document.getElementById('prep-list'),
-        patchList: document.getElementById('patch-list'),
+        patchesList: document.getElementById('patches-list'),
         alarmsList: document.getElementById('alarms-list'),
         clapSensSlider: document.getElementById('clap-sens-slider'),
         clapSensVal: document.getElementById('clap-sens-val'),
-        clapTesterReadout: document.getElementById('clap-tester-readout')
+        clapTesterReadout: document.getElementById('clap-tester-readout'),
+        toast: document.getElementById('toast-msg')
       };
 
       let toastTimer = null;
@@ -1695,65 +1378,72 @@
         el.toast.textContent = msg;
         el.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2400);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
       }
 
       /* -----------------------------------------------------------------------
-         3. INDEXEDDB PATCH VAULT
+         3. INDEXEDDB PATCH VAULT (ZERO DATA LOSS)
       ----------------------------------------------------------------------- */
-      function openVaultDB() {
-        return new Promise((resolve, reject) => {
-          if (!window.indexedDB) return reject(new Error('No IndexedDB'));
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
+      let dbPromise = null;
+      function openPatchDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          try {
+            const req = indexedDB.open('BelieversSlateVaultDB', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('patches')) {
+                db.createObjectStore('patches', { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
         });
+        return dbPromise;
       }
 
       async function savePatchSnapshot(reason) {
+        const db = await openPatchDB();
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+        const patch = {
+          id: 'PATCH_' + stamp + '_' + Math.random().toString(36).slice(2, 5).toUpperCase(),
+          createdAt: now.toISOString(),
+          reason,
+          snapshot: structuredClone(state)
+        };
+        if (!db) return;
         try {
-          const db = await openVaultDB();
-          const now = new Date();
-          const iso = now.toISOString().replace(/[:.]/g, '-');
-          const patch = {
-            id: 'patch_' + Date.now(),
-            filename: `PATCH_${iso}_${reason}.json`,
-            createdAt: now.toLocaleString(),
-            reason,
-            snapshot: JSON.parse(JSON.stringify(state))
-          };
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(patch);
-          tx.oncomplete = () => {
-            db.close();
-            renderPatchList();
+          const tx = db.transaction('patches', 'readwrite');
+          tx.objectStore('patches').put(patch);
+          // Keep latest 40 patches
+          const getAllReq = tx.objectStore('patches').getAllKeys();
+          getAllReq.onsuccess = () => {
+            const keys = getAllReq.result || [];
+            if (keys.length > 40) {
+              keys.slice(0, keys.length - 40).forEach(k => tx.objectStore('patches').delete(k));
+            }
           };
         } catch (e) {}
       }
 
-      async function getAllPatches() {
-        try {
-          const db = await openVaultDB();
-          return new Promise((resolve) => {
-            const tx = db.transaction(STORE_NAME, 'readonly');
-            const req = tx.objectStore(STORE_NAME).getAll();
-            req.onsuccess = () => {
-              db.close();
-              const arr = req.result || [];
-              arr.sort((a, b) => (b.id > a.id ? 1 : -1));
-              resolve(arr);
-            };
-            req.onerror = () => { db.close(); resolve([]); };
-          });
-        } catch (e) {
-          return [];
-        }
+      async function loadAllPatches() {
+        const db = await openPatchDB();
+        if (!db) return [];
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('patches', 'readonly');
+            const req = tx.objectStore('patches').getAll();
+            req.onsuccess = () => resolve((req.result || []).reverse());
+            req.onerror = () => resolve([]);
+          } catch (e) {
+            resolve([]);
+          }
+        });
       }
 
       /* -----------------------------------------------------------------------
@@ -1840,7 +1530,6 @@
 
       initClapWavPool();
 
-      // Unlock & resume AudioContext + HTMLAudio pool on touch/visibility in iPad standalone PWA mode
       ['pointerdown', 'touchstart', 'touchend', 'click'].forEach(evt => {
         window.addEventListener(evt, () => {
           initClapWavPool();
@@ -1952,309 +1641,143 @@
         }
       }
 
-      function playAlarmChime() {
-        try {
-          const ctx = getAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          [880, 1174.66, 1318.5].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-            g.gain.setValueAtTime(0.18, now + idx * 0.14);
-            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
-            osc.connect(g);
-            g.connect(ctx.destination);
-            osc.start(now + idx * 0.14);
-            osc.stop(now + idx * 0.14 + 0.36);
-          });
-        } catch (e) {}
-      }
-
-      /* -----------------------------------------------------------------------
-         5. TIMECODE ENGINE & RECORDING TRANSPORT
-      ----------------------------------------------------------------------- */
-      function parseFpsNumber() {
-        const num = parseFloat(state.slate.fps);
-        return isNaN(num) || num <= 0 ? 24 : num;
-      }
-
-      function formatTimecode(ms) {
-        const fps = parseFpsNumber();
-        const totalSeconds = Math.floor(ms / 1000);
-        const hrs = Math.floor(totalSeconds / 3600);
-        const mins = Math.floor((totalSeconds % 3600) / 60);
-        const secs = totalSeconds % 60;
-        const frames = Math.floor(((ms % 1000) / 1000) * fps);
-        return (
-          String(hrs).padStart(2, '0') + ':' +
-          String(mins).padStart(2, '0') + ':' +
-          String(secs).padStart(2, '0') + ':' +
-          String(frames).padStart(2, '0')
-        );
-      }
-
-      function formatClock(epoch) {
-        const d = new Date(epoch);
-        return (
-          String(d.getHours()).padStart(2, '0') + ':' +
-          String(d.getMinutes()).padStart(2, '0') + ':' +
-          String(d.getSeconds()).padStart(2, '0')
-        );
-      }
-
-      function updateTcLoop() {
-        if (!isRecording) return;
-        const currentMs = elapsedBeforePauseMs + (Date.now() - recStartEpoch);
-        const tcStr = formatTimecode(currentMs);
-        el.tcDisplay.textContent = tcStr;
-        rafId = requestAnimationFrame(updateTcLoop);
-      }
-
       function triggerVisualClap() {
         el.clapperBar.classList.remove('clapping');
         void el.clapperBar.offsetWidth;
         el.clapperBar.classList.add('clapping');
         setTimeout(() => el.clapperBar.classList.remove('clapping'), 130);
 
-        if (state.settings.syncFlash) {
-          el.syncFlash.classList.add('active');
-          setTimeout(() => el.syncFlash.classList.remove('active'), 48);
+        if (state.settings.flashOn) {
+          el.flash.classList.add('active');
+          setTimeout(() => el.flash.classList.remove('active'), 45);
         }
       }
 
-      function triggerWifiWebhook(url) {
-        if (!url) return;
+      /* -----------------------------------------------------------------------
+         5. TIMECODE ENGINE & RECORDING CONTROLS
+      ----------------------------------------------------------------------- */
+      function formatTimecode(ms, fps) {
+        const safeMs = Math.max(0, ms);
+        const totalSeconds = Math.floor(safeMs / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        const frames = Math.floor(((safeMs % 1000) / 1000) * (fps || 24));
+        const p = n => String(n).padStart(2, '0');
+        return `${p(hours)}:${p(minutes)}:${p(seconds)}:${p(frames)}`;
+      }
+
+      function formatClock(epoch) {
+        const d = new Date(epoch);
+        const p = n => String(n).padStart(2, '0');
+        return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function getCurrentElapsedMs() {
+        if (state.timer.running) {
+          return state.timer.elapsedMs + (Date.now() - state.timer.startEpoch);
+        }
+        return state.timer.elapsedMs;
+      }
+
+      function fireCamWebhook(url) {
+        if (!state.settings.camConnectEnabled || !url) return;
         try {
           fetch(url, { mode: 'no-cors' }).catch(() => {});
         } catch (e) {}
       }
 
-      function startClapRecording(fromRemote = false, remoteStartEpoch = null) {
+      function startClap(fromRemote = false, remoteEpoch = null) {
         playClapSound();
         triggerVisualClap();
 
-        if (!isRecording) {
-          isRecording = true;
-          recStartEpoch = remoteStartEpoch || Date.now();
-          document.body.classList.add('is-recording');
-          el.recText.textContent = 'REC';
-          cancelAnimationFrame(rafId);
-          updateTcLoop();
-          if (state.settings.camArmed) triggerWifiWebhook(state.settings.wifiStartUrl);
-        }
-
-        if (!fromRemote) {
-          publishSyncEvent('START', {
-            startEpoch: recStartEpoch,
-            elapsedMs: elapsedBeforePauseMs,
-            slate: state.slate
-          });
-        }
-      }
-
-      function stopAndLogRecording(fromRemote = false) {
-        if (!isRecording && elapsedBeforePauseMs === 0) {
-          showToast('Standby — Tap START / CLAP first');
-          return;
-        }
-
-        const endEpoch = Date.now();
-        const totalMs = isRecording
-          ? elapsedBeforePauseMs + (endEpoch - recStartEpoch)
-          : elapsedBeforePauseMs;
-        const startEpoch = endEpoch - totalMs;
-        const duration = formatTimecode(totalMs);
-
-        isRecording = false;
-        elapsedBeforePauseMs = 0;
-        cancelAnimationFrame(rafId);
-        document.body.classList.remove('is-recording');
-        el.recText.textContent = 'STBY';
-        el.tcDisplay.textContent = '00:00:00:00';
-
-        const af = getActiveFile();
-        const crewParts = [];
-        if (state.slate.cameraman) crewParts.push('Cam:' + state.slate.cameraman);
-        if (state.slate.producer) crewParts.push('Prod:' + state.slate.producer);
-        if (state.slate.soundMixer) crewParts.push('Snd:' + state.slate.soundMixer);
-
-        const entry = {
-          id: 'log_' + endEpoch,
-          date: state.slate.date,
-          scene: state.slate.scene,
-          take: state.slate.take,
-          roll: state.slate.roll,
-          camera: state.slate.camera,
-          fps: state.slate.fps,
-          startTime: formatClock(startEpoch),
-          endTime: formatClock(endEpoch),
-          duration,
-          crew: crewParts.join(' · ') || '—'
-        };
-
-        af.logs.unshift(entry);
-        if (state.settings.autoTake) {
-          state.slate.take = (parseInt(state.slate.take, 10) || 1) + 1;
-        }
-        saveState();
-        syncUIFromState();
-        savePatchSnapshot(`Sc${entry.scene}_Tk${entry.take}`);
-        showToast(`Logged Sc ${entry.scene} / Tk ${entry.take} (${duration})`);
-
-        if (state.settings.camArmed) triggerWifiWebhook(state.settings.wifiStopUrl);
-
-        if (!fromRemote) {
-          publishSyncEvent('STOP_LOG', { slate: state.slate });
-        }
-      }
-
-      function resetSlateTimer(fromRemote = false) {
-        isRecording = false;
-        elapsedBeforePauseMs = 0;
-        cancelAnimationFrame(rafId);
-        document.body.classList.remove('is-recording');
-        el.recText.textContent = 'STBY';
-        el.tcDisplay.textContent = '00:00:00:00';
-        showToast('Timecode Reset');
-        if (!fromRemote) publishSyncEvent('RESET', {});
-      }
-
-      /* -----------------------------------------------------------------------
-         6. INLINE DROPDOWNS & CUSTOM FIELD EDITING
-      ----------------------------------------------------------------------- */
-      const DROPDOWN_OPTIONS = {
-        scene: ['1', '2A', '4B', '12', '18A', '24B', '25A', '30'],
-        roll: ['A001', 'A002', 'A003', 'B001', 'B002', 'C001'],
-        camera: ['NIKON Z8', 'NIKON Z9', 'ARRI ALEXA MINI LF', 'RED V-RAPTOR', 'SONY FX6', 'SONY VENICE 2', 'BLACKMAGIC 6K', 'IPHONE PROLOG'],
-        date: () => {
-          const today = getTodayFormatted();
-          return [today, '09 DEC 2026', '10 DEC 2026', '11 DEC 2026'];
-        },
-        fps: ['23.976 fps', '24 fps', '25 fps', '29.97 fps', '30 fps', '48 fps', '50 fps', '60 fps', '120 fps'],
-        intext: ['INT', 'EXT', 'INT/EXT', 'STUDIO'],
-        daynight: ['DAY', 'NIGHT', 'DAWN', 'DUSK', 'GOLDEN HOUR'],
-        bounce: ['WHITE BOUNCE', 'SILVER BOUNCE', 'GOLD BOUNCE', 'NEGATIVE FILL', 'SILK DIFFUSION', 'NO BOUNCE']
-      };
-
-      const FIELD_TITLES = {
-        director: 'Director Name',
-        production: 'Production Name',
-        scene: 'Scene Number',
-        take: 'Take Number',
-        roll: 'Camera Roll',
-        camera: 'Camera Model',
-        date: 'Shoot Date',
-        fps: 'Frame Rate (FPS)',
-        intext: 'Interior / Exterior',
-        daynight: 'Time of Day',
-        bounce: 'Lighting Bounce',
-        cameraman: 'Cameraman / DOP',
-        producer: 'Producer Name',
-        soundMixer: 'Sound Recordist'
-      };
-
-      function openDropdown(key, anchorEl) {
-        currentDropdownKey = key;
-        const rawOpts = typeof DROPDOWN_OPTIONS[key] === 'function' ? DROPDOWN_OPTIONS[key]() : DROPDOWN_OPTIONS[key];
-        const currentVal = String(state.slate[key] || '');
-
-        el.ddMenu.innerHTML = `<div class="dd-title">Select ${FIELD_TITLES[key] || key}</div>`;
-        rawOpts.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dd-item' + (opt === currentVal ? ' selected' : '');
-          btn.innerHTML = `<span>${opt}</span>${opt === currentVal ? '<span>✓</span>' : ''}`;
-          btn.addEventListener('click', () => {
-            state.slate[key] = opt;
-            saveState();
-            syncUIFromState();
-            publishSyncEvent('STATE_UPDATE', { slate: state.slate });
-            closeDropdown();
-          });
-          el.ddMenu.appendChild(btn);
-        });
-
-        const customBtn = document.createElement('button');
-        customBtn.type = 'button';
-        customBtn.className = 'dd-item custom-opt';
-        customBtn.innerHTML = '<span>+ Custom Value...</span><span>✎</span>';
-        customBtn.addEventListener('click', () => {
-          const k = currentDropdownKey;
-          closeDropdown();
-          openEditModal(k);
-        });
-        el.ddMenu.appendChild(customBtn);
-
-        const rect = anchorEl.getBoundingClientRect();
-        el.ddBackdrop.classList.add('open');
-        el.ddMenu.classList.add('open');
-
-        const menuW = 240;
-        let left = rect.left;
-        if (left + menuW > window.innerWidth - 12) left = window.innerWidth - menuW - 12;
-        if (left < 12) left = 12;
-
-        let top = rect.bottom + 6;
-        if (top + 260 > window.innerHeight - 12) {
-          top = Math.max(12, rect.top - 250);
-        }
-
-        el.ddMenu.style.left = left + 'px';
-        el.ddMenu.style.top = top + 'px';
-      }
-
-      function closeDropdown() {
-        el.ddBackdrop.classList.remove('open');
-        el.ddMenu.classList.remove('open');
-        currentDropdownKey = null;
-      }
-
-      function openEditModal(key) {
-        currentEditKey = key;
-        el.editTitle.textContent = 'EDIT ' + (FIELD_TITLES[key] || key);
-        el.editInput.value = state.slate[key] || '';
-        el.editBackdrop.classList.add('open');
-        setTimeout(() => {
-          el.editInput.focus();
-          el.editInput.select();
-        }, 40);
-      }
-
-      function closeEditModal() {
-        el.editBackdrop.classList.remove('open');
-        currentEditKey = null;
-      }
-
-      function saveEditModal() {
-        if (!currentEditKey) return;
-        const val = el.editInput.value.trim();
-        if (val) {
-          state.slate[currentEditKey] = currentEditKey === 'take' ? (parseInt(val, 10) || 1) : val.toUpperCase();
+        if (!state.timer.running) {
+          state.timer.startEpoch = remoteEpoch || Date.now();
+          state.timer.running = true;
           saveState();
           syncUIFromState();
-          publishSyncEvent('STATE_UPDATE', { slate: state.slate });
+          fireCamWebhook(state.settings.wifiStartUrl);
+          if (!fromRemote) {
+            broadcastSync('START', { startEpoch: state.timer.startEpoch, elapsedMs: state.timer.elapsedMs });
+          }
+        } else if (!fromRemote) {
+          // Re-clap mark while already recording
+          broadcastSync('CLAP_MARK', {});
         }
-        closeEditModal();
+      }
+
+      function stopAndLog(fromRemote = false) {
+        const finalMs = getCurrentElapsedMs();
+        const endEpoch = Date.now();
+        const startEpoch = state.timer.running
+          ? (state.timer.startEpoch - state.timer.elapsedMs)
+          : (endEpoch - finalMs);
+
+        state.timer.running = false;
+        state.timer.elapsedMs = 0;
+        state.timer.startEpoch = 0;
+
+        if (finalMs > 120) {
+          const af = getActiveFile();
+          const duration = formatTimecode(finalMs, state.slate.fps);
+          const crewParts = [];
+          if (state.slate.cameraman) crewParts.push('DOP:' + state.slate.cameraman);
+          if (state.slate.producer) crewParts.push('PROD:' + state.slate.producer);
+          if (state.slate.soundman) crewParts.push('SND:' + state.slate.soundman);
+
+          const entry = {
+            id: 'log_' + endEpoch,
+            date: state.slate.date,
+            scene: state.slate.scene,
+            take: state.slate.take,
+            roll: state.slate.roll,
+            camera: state.slate.camera,
+            fps: state.slate.fps,
+            startTime: formatClock(startEpoch),
+            endTime: formatClock(endEpoch),
+            duration,
+            crew: crewParts.join(' · ') || '—'
+          };
+          af.logs.unshift(entry);
+          state.slate.take = Number(state.slate.take || 1) + 1;
+          savePatchSnapshot(`Logged Sc ${entry.scene} Tk ${entry.take - 1}`);
+          showToast(`Logged Sc ${entry.scene} · ${duration}`);
+        }
+
+        saveState();
+        syncUIFromState();
+        fireCamWebhook(state.settings.wifiStopUrl);
+        if (!fromRemote) {
+          broadcastSync('STOP_LOG', { slate: state.slate, files: state.files, activeFileId: state.activeFileId });
+        }
+      }
+
+      function resetTimer(fromRemote = false) {
+        state.timer.running = false;
+        state.timer.elapsedMs = 0;
+        state.timer.startEpoch = 0;
+        saveState();
+        syncUIFromState();
+        if (!fromRemote) broadcastSync('RESET', {});
+      }
+
+      function tickLoop() {
+        const ms = getCurrentElapsedMs();
+        el.tcDisplay.textContent = formatTimecode(ms, state.slate.fps);
+        requestAnimationFrame(tickLoop);
       }
 
       /* -----------------------------------------------------------------------
-         7. AUDIO-ONLY CLAP DETECTOR (SOFT + LOUD CLAPS, NO VIDEO/CAMERA)
+         6. HIGH-SENSITIVITY AUDIO-ONLY CLAP DETECTOR (IPAD HOME PWA READY)
       ----------------------------------------------------------------------- */
-      let micActive = false;
       let micStream = null;
-      let micSource = null;
-      let micProcessor = null;
-      let micPreGain = null;
-      let micHighPass = null;
-      let lastMicTrigger = 0;
-
-      // Energy envelope & spectral sharpness tracking for soft + loud claps
-      let noiseFloor = 0.004;
-      let prevSample = 0;
-      let lastPeakEpoch = 0;
-      let lastPeakVal = 0;
+      let micAnalyser = null;
+      let micInterval = null;
+      let micWatchdog = null;
+      let micActive = false;
+      let lastClapTriggerAt = 0;
+      let noiseFloor = 0.015;
+      let prevRms = 0;
 
       async function toggleMicClap() {
         if (micActive) {
@@ -2263,7 +1786,7 @@
         }
         try {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            showToast('Microphone API unavailable');
+            showToast('Mic not supported in this browser');
             return;
           }
           // Strictly audio-only (video: false) with voiceProcessing off so iPad PWA mic never throttles output
@@ -2277,197 +1800,571 @@
             video: false
           });
           const ctx = getAudioCtx();
+          if (!ctx) return;
           if (ctx.state !== 'running') await ctx.resume();
 
-          micSource = ctx.createMediaStreamSource(micStream);
+          const source = ctx.createMediaStreamSource(micStream);
+          // Boost mic level & focus on crisp clap frequencies (1.4 kHz - 6 kHz)
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 1100;
 
-          // High-pass filter at 750 Hz removes low voice fundamentals, footsteps & room rumble
-          micHighPass = ctx.createBiquadFilter();
-          micHighPass.type = 'highpass';
-          micHighPass.frequency.value = 750;
-          micHighPass.Q.value = 0.8;
+          const preGain = ctx.createGain();
+          preGain.gain.value = 4.5;
 
-          // Clean preamp boost so even soft / distant claps register cleanly
-          micPreGain = ctx.createGain();
-          micPreGain.gain.value = 2.4;
+          micAnalyser = ctx.createAnalyser();
+          micAnalyser.fftSize = 512;
+          micAnalyser.smoothingTimeConstant = 0.05;
 
-          micProcessor = ctx.createScriptProcessor(1024, 1, 1);
-          noiseFloor = 0.004;
+          source.connect(hp);
+          hp.connect(preGain);
+          preGain.connect(micAnalyser);
 
-          micProcessor.onaudioprocess = (ev) => {
-            if (!micActive) return;
+          const timeData = new Float32Array(micAnalyser.fftSize);
+          const freqData = new Uint8Array(micAnalyser.frequencyBinCount);
+
+          micActive = true;
+          noiseFloor = 0.015;
+          prevRms = 0;
+          el.chipMicClap.textContent = 'MIC CLAP: ON';
+          el.chipMicClap.classList.add('active-green');
+          showToast('Mic Clap Listening (Audio-Only)');
+
+          // Poll at 16ms intervals (reliable in iPad Home Screen PWA where ScriptProcessor suspends)
+          micInterval = setInterval(() => {
+            if (!micActive || !micAnalyser) return;
             const now = performance.now();
-            // Ignore slate's own speaker 'TAK!' sound
             if (now < clapMuteUntil) return;
 
-            const input = ev.inputBuffer.getChannelData(0);
+            micAnalyser.getFloatTimeDomainData(timeData);
+            micAnalyser.getByteFrequencyData(freqData);
+
             let peak = 0;
             let sumSq = 0;
-            let highFreqDiff = 0;
-            let localPrev = prevSample;
-
-            for (let i = 0; i < input.length; i++) {
-              const s = input[i];
-              const abs = Math.abs(s);
-              if (abs > peak) peak = abs;
-              sumSq += s * s;
-              highFreqDiff += Math.abs(s - localPrev);
-              localPrev = s;
+            for (let i = 0; i < timeData.length; i++) {
+              const v = Math.abs(timeData[i]);
+              if (v > peak) peak = v;
+              sumSq += timeData[i] * timeData[i];
             }
-            prevSample = localPrev;
+            const rms = Math.sqrt(sumSq / timeData.length);
+            const crest = rms > 0.0001 ? peak / rms : 0;
 
-            const rms = Math.sqrt(sumSq / input.length) || 0.0001;
-            const crest = peak / rms; // Claps are sharp impulses (crest > 3.1), sustained speech is ~1.8-2.6
-            const zcrEnergy = highFreqDiff / input.length;
+            // High-frequency clap snap energy (bins ~1.5kHz to 7kHz)
+            let hfSum = 0;
+            let hfCount = 0;
+            for (let b = 16; b < Math.min(85, freqData.length); b++) {
+              hfSum += freqData[b];
+              hfCount++;
+            }
+            const hfAvg = hfCount ? hfSum / hfCount : 0;
 
-            // Smoothly track ambient room noise floor when quiet
-            if (rms < noiseFloor * 2.2) {
+            // Adapt ambient noise floor slowly when quiet
+            if (rms < noiseFloor * 2.5) {
               noiseFloor = noiseFloor * 0.94 + rms * 0.06;
             }
 
-            // Sensitivity 20..95 -> soft claps trigger easily at 75%+, loud claps at lower %
-            const sens = state.settings.clapSensitivity / 100;
-            const minPeak = 0.14 - sens * 0.105; // 75% => ~0.061 peak threshold (catches soft & loud claps)
-            const minCrest = 3.5 - sens * 0.7;  // 75% => ~2.97 impulse sharpness
+            // Sensitivity 20..100 -> at 95-100% catches even very soft finger/hand claps in Home Screen PWA
+            const sens = (state.settings.clapSensitivity || 85) / 100;
+            const minPeak = Math.max(0.012, 0.23 - sens * 0.215); // 85% => 0.047, 98% => 0.019
+            const minHf = Math.max(8, 70 - sens * 61);            // 85% => 18.1, 98% => 10.2
+            const minCrest = Math.max(1.75, 3.5 - sens * 1.7);    // 85% => 2.05, 98% => 1.83
 
-            // Check if this frame is a sharp transient clap impulse
-            const isSharpTransient =
-              peak > Math.max(minPeak, noiseFloor * 4.2) &&
-              crest >= minCrest &&
-              zcrEnergy > rms * 0.42;
+            const isClap =
+              peak > Math.max(minPeak, noiseFloor * 2.2) &&
+              hfAvg >= minHf &&
+              crest >= minCrest;
 
-            if (isSharpTransient) {
-              // Confirm transient decay within 45ms so continuous clapping/screaming doesn't false-fire
-              lastPeakEpoch = now;
-              lastPeakVal = peak;
-              if (now - lastMicTrigger > 950) {
-                lastMicTrigger = now;
-                el.clapTesterReadout.textContent = `CLAP DETECTED! (Peak ${(peak * 100).toFixed(0)}%, Crest ${crest.toFixed(1)})`;
-                el.clapTesterReadout.style.color = '#34d399';
-                startClapRecording(false);
-              }
-            } else if (peak > minPeak * 0.8 && now - lastPeakEpoch > 180) {
-              el.clapTesterReadout.textContent = `Ignored non-clap sound (Crest ${crest.toFixed(1)})`;
-              el.clapTesterReadout.style.color = '#9ca3af';
+            if (el.clapTesterReadout) {
+              el.clapTesterReadout.textContent =
+                `LIVE | Peak:${peak.toFixed(3)} (need ${minPeak.toFixed(3)}) | HF:${hfAvg.toFixed(0)}/${minHf.toFixed(0)} | Crest:${crest.toFixed(1)}/${minCrest.toFixed(1)}`;
             }
-          };
 
-          micSource.connect(micHighPass);
-          micHighPass.connect(micPreGain);
-          micPreGain.connect(micProcessor);
-          micProcessor.connect(ctx.destination);
+            if (isClap && now - lastClapTriggerAt > 650) {
+              lastClapTriggerAt = now;
+              if (el.clapTesterReadout) {
+                el.clapTesterReadout.style.color = '#4ade80';
+                el.clapTesterReadout.textContent = `CLAP DETECTED! Peak:${peak.toFixed(3)} · HF:${hfAvg.toFixed(0)}`;
+                setTimeout(() => {
+                  if (el.clapTesterReadout) el.clapTesterReadout.style.color = 'var(--text-secondary)';
+                }, 600);
+              }
+              startClap(false);
+            }
+            prevRms = rms;
+          }, 16);
 
-          micActive = true;
-          el.chipMicClap.classList.add('mic-on');
-          el.chipMicClap.textContent = 'MIC CLAP: ON';
-          el.clapTesterReadout.textContent = 'Listening (Audio-Only)... Clap soft or loud to trigger';
-          el.clapTesterReadout.style.color = '#38bdf8';
-          showToast('Audio-Only Clap Detector ON');
+          // Watchdog keeps iPad PWA AudioContext & mic track alive if interrupted
+          micWatchdog = setInterval(() => {
+            if (!micActive) return;
+            if (audioCtx && audioCtx.state !== 'running') {
+              audioCtx.resume().catch(() => {});
+            }
+            const track = micStream && micStream.getAudioTracks()[0];
+            if (!track || track.readyState === 'ended') {
+              stopMicClap();
+              toggleMicClap();
+            }
+          }, 300);
         } catch (err) {
           showToast('Mic permission denied or unavailable');
+          stopMicClap();
         }
       }
 
       function stopMicClap() {
         micActive = false;
-        if (micProcessor) { try { micProcessor.disconnect(); } catch (e) {} micProcessor = null; }
-        if (micPreGain) { try { micPreGain.disconnect(); } catch (e) {} micPreGain = null; }
-        if (micHighPass) { try { micHighPass.disconnect(); } catch (e) {} micHighPass = null; }
-        if (micSource) { try { micSource.disconnect(); } catch (e) {} micSource = null; }
+        clearInterval(micInterval);
+        clearInterval(micWatchdog);
+        micInterval = null;
+        micWatchdog = null;
         if (micStream) {
           micStream.getTracks().forEach(t => t.stop());
           micStream = null;
         }
-        el.chipMicClap.classList.remove('mic-on');
+        micAnalyser = null;
         el.chipMicClap.textContent = 'MIC CLAP: OFF';
-        el.clapTesterReadout.textContent = 'Mic Clap Detector: OFF';
-        el.clapTesterReadout.style.color = 'var(--text-secondary)';
+        el.chipMicClap.classList.remove('active-green');
+        if (el.clapTesterReadout) {
+          el.clapTesterReadout.textContent = 'Mic Clap Detector: OFF (Tap MIC CLAP: OFF on slate to enable)';
+        }
       }
 
       /* -----------------------------------------------------------------------
-         8. MULTI-DISPLAY LIVE SYNC (ZERO-DEPENDENCY NTFY.SH SSE)
+         7. ZERO-DEPENDENCY MULTI-DISPLAY LIVE SYNC (NTFY.SH SSE)
       ----------------------------------------------------------------------- */
-      const CLIENT_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
       let syncEventSource = null;
+      let syncConnected = false;
+
+      function updateSyncUI(connected, label) {
+        syncConnected = connected;
+        el.chipSyncText.textContent = label;
+        el.chipSync.classList.toggle('active-green', connected);
+        const detail = document.getElementById('sync-status-detail');
+        if (detail) {
+          detail.textContent = `Status: ${label} · Room: ${state.settings.syncRoom}`;
+          detail.style.color = connected ? '#4ade80' : '#fbbf24';
+        }
+      }
 
       function connectLiveSync() {
         if (syncEventSource) {
           try { syncEventSource.close(); } catch (e) {}
+          syncEventSource = null;
         }
         const room = (state.settings.syncRoom || 'believers-slate-jaxson-jay').trim();
-        const url = `https://ntfy.sh/${encodeURIComponent(room)}/sse`;
-        el.chipSyncText.textContent = 'SYNCING...';
-
+        if (!room) return;
+        updateSyncUI(false, 'SYNCING...');
         try {
+          const url = `https://ntfy.sh/${encodeURIComponent(room)}/sse`;
           syncEventSource = new EventSource(url);
           syncEventSource.onopen = () => {
-            el.chipSync.classList.add('sync-live');
-            el.chipSyncText.textContent = 'SYNC LIVE';
-            const detail = document.getElementById('sync-status-detail');
-            if (detail) detail.textContent = `Connected to Room: ${room}`;
+            updateSyncUI(true, 'SYNC LIVE');
           };
           syncEventSource.onmessage = (ev) => {
             try {
-              const packet = JSON.parse(ev.data);
-              if (!packet || !packet.message) return;
-              const payload = JSON.parse(packet.message);
-              if (!payload || payload.sender === CLIENT_ID) return;
+              const wrapper = JSON.parse(ev.data);
+              if (!wrapper || !wrapper.message) return;
+              const msg = JSON.parse(wrapper.message);
+              if (!msg || msg.sender === DEVICE_ID) return;
 
-              if (payload.slate) {
-                state.slate = { ...state.slate, ...payload.slate };
+              if (msg.type === 'START') {
+                startClap(true, msg.payload.startEpoch);
+                showToast('Remote Start Synced');
+              } else if (msg.type === 'CLAP_MARK') {
+                playClapSound();
+                triggerVisualClap();
+              } else if (msg.type === 'STOP_LOG') {
+                if (msg.payload.slate) state.slate = { ...state.slate, ...msg.payload.slate };
+                if (msg.payload.files) state.files = msg.payload.files;
+                if (msg.payload.activeFileId) state.activeFileId = msg.payload.activeFileId;
+                state.timer.running = false;
+                state.timer.elapsedMs = 0;
+                state.timer.startEpoch = 0;
                 saveState();
                 syncUIFromState();
-              }
-
-              if (payload.type === 'START') {
-                elapsedBeforePauseMs = payload.elapsedMs || 0;
-                startClapRecording(true, payload.startEpoch || Date.now());
-              } else if (payload.type === 'STOP_LOG') {
-                stopAndLogRecording(true);
-              } else if (payload.type === 'RESET') {
-                resetSlateTimer(true);
-              } else if (payload.type === 'PING') {
+                showToast('Remote Stop & Log Synced');
+              } else if (msg.type === 'RESET') {
+                resetTimer(true);
+                showToast('Remote Reset Synced');
+              } else if (msg.type === 'STATE_UPDATE') {
+                if (msg.payload.slate) state.slate = { ...state.slate, ...msg.payload.slate };
+                saveState();
+                syncUIFromState();
+              } else if (msg.type === 'PING') {
+                broadcastSync('PONG', {});
                 showToast('Ping received from paired display!');
+              } else if (msg.type === 'PONG') {
+                showToast('Paired display responded: ONLINE!');
               }
             } catch (e) {}
           };
           syncEventSource.onerror = () => {
-            el.chipSyncText.textContent = 'SYNC RETRY';
+            updateSyncUI(false, 'OFFLINE / RETRY');
           };
         } catch (e) {
-          el.chipSyncText.textContent = 'SYNC OFFLINE';
+          updateSyncUI(false, 'SYNC OFFLINE');
         }
       }
 
-      function publishSyncEvent(type, data) {
-        const room = (state.settings.syncRoom || 'believers-slate-jaxson-jay').trim();
+      function broadcastSync(type, payload) {
+        const room = (state.settings.syncRoom || '').trim();
         if (!room) return;
-        const body = JSON.stringify({
-          sender: CLIENT_ID,
-          type,
-          ...data
-        });
-        fetch(`https://ntfy.sh/${encodeURIComponent(room)}`, {
-          method: 'POST',
-          body
-        }).catch(() => {});
+        try {
+          fetch(`https://ntfy.sh/${encodeURIComponent(room)}`, {
+            method: 'POST',
+            body: JSON.stringify({ sender: DEVICE_ID, type, payload, ts: Date.now() })
+          }).catch(() => {});
+        } catch (e) {}
       }
 
       /* -----------------------------------------------------------------------
-         9. HUB RENDERERS (FILES, LOGS, PREP, VAULT, ALARMS)
+         8. INLINE DROPDOWN LISTS & CUSTOM TEXT MODAL
+      ----------------------------------------------------------------------- */
+      function openInlineDropdown(anchorEl, options, onSelect, customPromptTitle = null) {
+        el.ddMenu.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dd-item';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            closeInlineDropdown();
+            onSelect(opt.value);
+          });
+          el.ddMenu.appendChild(btn);
+        });
+
+        if (customPromptTitle) {
+          const customBtn = document.createElement('button');
+          customBtn.type = 'button';
+          customBtn.className = 'dd-item custom-opt';
+          customBtn.textContent = '✎ Custom Value...';
+          customBtn.addEventListener('click', () => {
+            closeInlineDropdown();
+            openCustomEditModal(customPromptTitle, '', onSelect);
+          });
+          el.ddMenu.appendChild(customBtn);
+        }
+
+        const rect = anchorEl.getBoundingClientRect();
+        el.ddBackdrop.classList.add('open');
+        const left = Math.min(window.innerWidth - 230, Math.max(10, rect.left));
+        const top = Math.min(window.innerHeight - 260, Math.max(10, rect.bottom + 6));
+        el.ddMenu.style.left = left + 'px';
+        el.ddMenu.style.top = top + 'px';
+      }
+
+      function closeInlineDropdown() {
+        el.ddBackdrop.classList.remove('open');
+      }
+
+      el.ddBackdrop.addEventListener('click', (e) => {
+        if (e.target === el.ddBackdrop) closeInlineDropdown();
+      });
+
+      let modalCallback = null;
+      function openCustomEditModal(title, currentVal, cb) {
+        el.modalTitle.textContent = title;
+        el.modalInput.value = currentVal;
+        modalCallback = cb;
+        el.modalBackdrop.classList.add('open');
+        setTimeout(() => {
+          el.modalInput.focus();
+          el.modalInput.select();
+        }, 40);
+      }
+
+      function closeCustomEditModal() {
+        el.modalBackdrop.classList.remove('open');
+        modalCallback = null;
+      }
+
+      document.getElementById('btn-modal-cancel').addEventListener('click', closeCustomEditModal);
+      document.getElementById('btn-modal-save').addEventListener('click', () => {
+        const val = el.modalInput.value.trim();
+        if (val && modalCallback) modalCallback(val.toUpperCase());
+        closeCustomEditModal();
+      });
+      el.modalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('btn-modal-save').click();
+        if (e.key === 'Escape') closeCustomEditModal();
+      });
+
+      /* -----------------------------------------------------------------------
+         9. UI SYNCHRONIZATION & FIELD BINDINGS
+      ----------------------------------------------------------------------- */
+      function syncUIFromState() {
+        const s = state.slate;
+        el.valDirector.textContent = s.director;
+        el.valProduction.textContent = s.production;
+        el.valScene.textContent = s.scene;
+        el.valTake.textContent = s.take;
+        el.valRoll.textContent = s.roll;
+        el.valCamera.textContent = s.camera;
+        el.valDate.textContent = s.date;
+        el.valFps.textContent = `${s.fps} fps`;
+        el.pillIntExt.textContent = s.intExt;
+        el.pillDayNight.textContent = s.dayNight;
+        el.valCameraman.textContent = s.cameraman;
+        el.valProducer.textContent = s.producer;
+        el.valSoundman.textContent = s.soundman;
+
+        // Crew Row visibility
+        el.rowCrew.classList.toggle('hidden', !state.settings.showCrew);
+        el.chipCrew.textContent = state.settings.showCrew ? 'CREW: ON ▴' : 'CREW: OFF ▾';
+        el.chipCrew.classList.toggle('active-blue', state.settings.showCrew);
+
+        // Recording state & iPad Rounded Glowing Red Border
+        const rec = state.timer.running;
+        el.shell.classList.toggle('is-recording', rec);
+        el.badgeRec.classList.toggle('recording', rec);
+        el.badgeRecText.textContent = rec ? 'REC ● LIVE' : 'REC';
+
+        // Sound & Bounce Badges
+        el.badgeSound.textContent = state.settings.soundOn ? 'SOUND: ON' : 'SOUND: OFF';
+        el.badgeSound.classList.toggle('sound-on', state.settings.soundOn);
+        el.badgeBounce.textContent = `BOUNCE: ${s.bounce}`;
+
+        // Active File Chip
+        const af = getActiveFile();
+        el.chipDay.textContent = af.name;
+        el.hubActiveFileLabel.textContent = `Active File: ${af.name} (${af.date})`;
+
+        // Cam Connect Chip
+        el.chipCam.textContent = state.settings.camConnectEnabled ? 'CAM: ARMED' : 'CAM: OFF';
+        el.chipCam.classList.toggle('active-amber', state.settings.camConnectEnabled);
+
+        // Settings buttons
+        const btnCrewSet = document.getElementById('btn-toggle-crew-setting');
+        if (btnCrewSet) btnCrewSet.textContent = `Crew Row: ${state.settings.showCrew ? 'VISIBLE' : 'HIDDEN'}`;
+        const btnFlashSet = document.getElementById('btn-toggle-flash-setting');
+        if (btnFlashSet) btnFlashSet.textContent = `1-Frame Sync Flash: ${state.settings.flashOn ? 'ON' : 'OFF'}`;
+        const btnCamTog = document.getElementById('btn-cam-toggle');
+        if (btnCamTog) btnCamTog.textContent = state.settings.camConnectEnabled ? 'Disable Cam Connect' : 'Enable Cam Connect';
+
+        const sens = state.settings.clapSensitivity || 85;
+        el.clapSensSlider.value = sens;
+        el.clapSensVal.textContent = sens + '%';
+        if (el.chipMicSens) el.chipMicSens.textContent = 'SENS: ' + sens + '%';
+      }
+
+      function updateSlateField(key, val) {
+        state.slate[key] = val;
+        saveState();
+        syncUIFromState();
+        broadcastSync('STATE_UPDATE', { slate: state.slate });
+      }
+
+      // Upper Slate Interactive Cells
+      document.getElementById('cell-director').addEventListener('click', () => {
+        openCustomEditModal('DIRECTOR NAME', state.slate.director, v => updateSlateField('director', v));
+      });
+      document.getElementById('cell-production').addEventListener('click', () => {
+        openCustomEditModal('PRODUCTION HOUSE', state.slate.production, v => updateSlateField('production', v));
+      });
+
+      document.getElementById('cell-scene').addEventListener('click', (e) => {
+        const presetScenes = state.scenePrep.map(p => ({ label: `Scene ${p.scene}`, value: p.scene }));
+        const defaults = ['1A', '12A', '24B', '32C', '45A'].map(x => ({ label: `Scene ${x}`, value: x }));
+        const merged = [...presetScenes, ...defaults].filter((v, i, a) => a.findIndex(t => t.value === v.value) === i);
+        openInlineDropdown(e.currentTarget, merged, v => updateSlateField('scene', v), 'CUSTOM SCENE NUMBER');
+      });
+
+      document.getElementById('btn-take-dec').addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateSlateField('take', Math.max(1, Number(state.slate.take || 1) - 1));
+      });
+      document.getElementById('btn-take-inc').addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateSlateField('take', Number(state.slate.take || 1) + 1);
+      });
+      document.getElementById('cell-take').addEventListener('click', (e) => {
+        if (e.target.closest('.take-controls')) return;
+        const opts = [1, 2, 3, 4, 5, 6, 8, 10].map(n => ({ label: `Take ${n}`, value: n }));
+        openInlineDropdown(e.currentTarget, opts, v => updateSlateField('take', Number(v)), 'CUSTOM TAKE NUMBER');
+      });
+
+      document.getElementById('cell-roll').addEventListener('click', (e) => {
+        const rolls = ['A001', 'A002', 'A003', 'B001', 'B002', 'C001'].map(r => ({ label: `Roll ${r}`, value: r }));
+        openInlineDropdown(e.currentTarget, rolls, v => updateSlateField('roll', v), 'CUSTOM CAMERA ROLL');
+      });
+
+      document.getElementById('cell-camera').addEventListener('click', (e) => {
+        const cams = [
+          'NIKON Z8', 'NIKON Z9', 'ARRI ALEXA MINI LF', 'RED V-RAPTOR',
+          'SONY FX6', 'SONY VENICE 2', 'BLACKMAGIC 6K PRO', 'A-CAM', 'B-CAM'
+        ].map(c => ({ label: c, value: c }));
+        openInlineDropdown(e.currentTarget, cams, v => updateSlateField('camera', v), 'CUSTOM CAMERA MODEL');
+      });
+
+      document.getElementById('cell-date').addEventListener('click', (e) => {
+        const today = todayFormatted();
+        const opts = [
+          { label: `Today (${today})`, value: today }
+        ];
+        openInlineDropdown(e.currentTarget, opts, v => updateSlateField('date', v), 'CUSTOM SHOOT DATE');
+      });
+
+      document.getElementById('cell-fps').addEventListener('click', (e) => {
+        const fpsList = [23.98, 24, 25, 29.97, 30, 48, 50, 60, 120].map(f => ({ label: `${f} fps`, value: f }));
+        openInlineDropdown(e.currentTarget, fpsList, v => updateSlateField('fps', Number(v)), 'CUSTOM FPS');
+      });
+
+      document.getElementById('pill-intext').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInlineDropdown(e.currentTarget, [
+          { label: 'INT (Interior)', value: 'INT' },
+          { label: 'EXT (Exterior)', value: 'EXT' },
+          { label: 'INT/EXT', value: 'INT/EXT' }
+        ], v => updateSlateField('intExt', v));
+      });
+
+      document.getElementById('pill-daynight').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInlineDropdown(e.currentTarget, [
+          { label: 'DAY', value: 'DAY' },
+          { label: 'NIGHT', value: 'NIGHT' },
+          { label: 'DAWN / GOLDEN HOUR', value: 'DAWN' },
+          { label: 'DUSK / BLUE HOUR', value: 'DUSK' }
+        ], v => updateSlateField('dayNight', v));
+      });
+
+      document.getElementById('cell-cameraman').addEventListener('click', () => {
+        openCustomEditModal('CAMERAMAN / DOP NAME', state.slate.cameraman, v => updateSlateField('cameraman', v));
+      });
+      document.getElementById('cell-producer').addEventListener('click', () => {
+        openCustomEditModal('PRODUCER NAME', state.slate.producer, v => updateSlateField('producer', v));
+      });
+      document.getElementById('cell-soundman').addEventListener('click', () => {
+        openCustomEditModal('SOUND MIXER / BOOM OP', state.slate.soundman, v => updateSlateField('soundman', v));
+      });
+
+      // Lower Status Badges & Clapper Triggers
+      el.clapperBar.addEventListener('click', () => startClap(false));
+      el.tcDisplay.addEventListener('click', () => startClap(false));
+      el.btnStart.addEventListener('click', () => startClap(false));
+      el.btnStop.addEventListener('click', () => stopAndLog(false));
+      el.btnReset.addEventListener('click', () => resetTimer(false));
+
+      el.badgeSound.addEventListener('click', () => {
+        state.settings.soundOn = !state.settings.soundOn;
+        saveState();
+        syncUIFromState();
+        if (state.settings.soundOn) playClapSound();
+      });
+
+      el.badgeBounce.addEventListener('click', (e) => {
+        const bounces = [
+          'WHITE BOUNCE', 'SILVER BOUNCE', 'GOLD BOUNCE',
+          'NEGATIVE FILL', 'DIFFUSION 1/2', 'NATURAL LIGHT'
+        ].map(b => ({ label: b, value: b }));
+        openInlineDropdown(e.currentTarget, bounces, v => updateSlateField('bounce', v), 'CUSTOM LIGHTING / BOUNCE');
+      });
+
+      // Utility Chips
+      el.chipSync.addEventListener('click', () => {
+        connectLiveSync();
+        showToast('Reconnecting Live Sync...');
+      });
+
+      el.chipDay.addEventListener('click', (e) => {
+        const opts = state.files.map(f => ({ label: `${f.name} (${f.logs.length})`, value: f.id }));
+        openInlineDropdown(e.currentTarget, opts, (fileId) => {
+          state.activeFileId = fileId;
+          saveState();
+          syncUIFromState();
+          showToast('Switched to ' + getActiveFile().name);
+        });
+      });
+
+      el.chipCrew.addEventListener('click', () => {
+        state.settings.showCrew = !state.settings.showCrew;
+        saveState();
+        syncUIFromState();
+      });
+
+      el.chipCam.addEventListener('click', () => {
+        state.settings.camConnectEnabled = !state.settings.camConnectEnabled;
+        saveState();
+        syncUIFromState();
+        showToast(state.settings.camConnectEnabled ? 'Cam Connect ARMED' : 'Cam Connect OFF');
+      });
+
+      el.chipMicClap.addEventListener('click', toggleMicClap);
+      el.chipMicSens.addEventListener('click', () => {
+        openInlineDropdown(el.chipMicSens, [
+          { label: '98% — Max Soft Clap (Home App)', value: 98 },
+          { label: '85% — High Sensitivity', value: 85 },
+          { label: '65% — Balanced', value: 65 },
+          { label: '40% — Loud Clap Only', value: 40 }
+        ], (v) => {
+          state.settings.clapSensitivity = Number(v);
+          saveState();
+          syncUIFromState();
+          showToast('Clap Sensitivity: ' + v + '%');
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         10. BLUETOOTH SHUTTER / HARDWARE KEY TRIGGER (CAM CONNECT)
+      ----------------------------------------------------------------------- */
+      let learningHidKey = false;
+      window.addEventListener('keydown', (e) => {
+        if (el.modalBackdrop.classList.contains('open') || el.hubOverlay.classList.contains('open')) return;
+        if (learningHidKey) {
+          e.preventDefault();
+          state.settings.hidKeyCode = e.code || e.key;
+          learningHidKey = false;
+          saveState();
+          const st = document.getElementById('cam-connect-status');
+          if (st) st.textContent = `Learned Bluetooth/HID Button: "${state.settings.hidKeyCode}"`;
+          showToast(`Learned Button: ${state.settings.hidKeyCode}`);
+          return;
+        }
+        if (e.code === 'Space') {
+          e.preventDefault();
+          startClap(false);
+        } else if (state.settings.camConnectEnabled && (e.code === state.settings.hidKeyCode || e.key === state.settings.hidKeyCode)) {
+          e.preventDefault();
+          if (state.timer.running) stopAndLog(false);
+          else startClap(false);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         11. HUB DRAWER, EXPORTS, ALARMS & SETTINGS
       ----------------------------------------------------------------------- */
       function esc(str) {
-        return String(str || '')
+        return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
 
-      function renderHub() {
-        const af = getActiveFile();
-        el.activeFileHeading.textContent = af.name;
+      el.btnHub.addEventListener('click', () => {
+        el.hubOverlay.classList.add('open');
+        renderHub();
+      });
+      document.getElementById('btn-close-hub').addEventListener('click', () => {
+        el.hubOverlay.classList.remove('open');
+      });
 
+      document.querySelectorAll('.hub-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(tab.dataset.tab).classList.add('active');
+          renderHub();
+        });
+      });
+
+      async function renderHub() {
+        const af = getActiveFile();
+        el.hubActiveFileLabel.textContent = `Active File: ${af.name} (${af.date})`;
+
+        // 1. Files & Logs
         el.filesList.innerHTML = '';
         state.files.forEach(f => {
           const row = document.createElement('div');
@@ -2517,268 +2414,100 @@
           el.logsTbody.appendChild(tr);
         });
 
-        // Scene Prep List
+        // 2. Scene Prep
         el.prepList.innerHTML = '';
-        state.scenePreps.forEach(p => {
-          const card = document.createElement('div');
-          card.className = 'list-row';
-          card.style.flexDirection = 'column';
-          card.style.alignItems = 'stretch';
-          card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="color:#fbbf24;">SCENE ${esc(p.scene)}</strong>
-              <div class="btn-row">
-                <button class="hub-btn primary load-prep">Load to Slate</button>
-                <button class="hub-btn danger del-prep">✕</button>
-              </div>
+        state.scenePrep.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+          row.innerHTML = `
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:12px;font-weight:900;color:#fbbf24;">SCENE ${esc(p.scene)} · ${esc(p.bounce)}</div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${esc(p.dialogue || '')}</div>
+              <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${esc(p.audioCue || '')}</div>
             </div>
-            <div style="font-size:11px;color:var(--text-label-bright);margin-top:4px;">Bounce: ${esc(p.bounce)} · Audio: ${esc(p.audio)}</div>
-            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">"${esc(p.dialogue)}"</div>
+            <button class="hub-btn primary load-prep-btn" type="button">LOAD</button>
           `;
-          card.querySelector('.load-prep').addEventListener('click', () => {
+          row.querySelector('.load-prep-btn').addEventListener('click', () => {
             state.slate.scene = p.scene;
-            if (p.bounce) state.slate.bounce = p.bounce.toUpperCase();
+            state.slate.bounce = p.bounce;
+            state.slate.take = 1;
             saveState();
             syncUIFromState();
-            publishSyncEvent('STATE_UPDATE', { slate: state.slate });
+            broadcastSync('STATE_UPDATE', { slate: state.slate });
             el.hubOverlay.classList.remove('open');
             showToast(`Loaded Scene ${p.scene}`);
           });
-          card.querySelector('.del-prep').addEventListener('click', () => {
-            state.scenePreps = state.scenePreps.filter(x => x.id !== p.id);
-            saveState();
-            renderHub();
-          });
-          el.prepList.appendChild(card);
+          el.prepList.appendChild(row);
         });
 
-        renderPatchList();
-        renderAlarmsList();
-      }
-
-      async function renderPatchList() {
-        const patches = await getAllPatches();
-        el.patchList.innerHTML = patches.length
-          ? ''
-          : '<div style="font-size:12px;color:var(--text-secondary);">No patches saved yet.</div>';
-        patches.forEach(p => {
+        // 3. Patch Vault
+        const patches = await loadAllPatches();
+        el.patchesList.innerHTML = patches.length ? '' : '<div style="font-size:12px;color:var(--text-muted);">No patches saved yet.</div>';
+        patches.forEach(pt => {
           const row = document.createElement('div');
           row.className = 'list-row';
           row.innerHTML = `
             <div>
-              <div style="font-size:11px;font-family:var(--font-mono);font-weight:700;">${esc(p.filename)}</div>
-              <div style="font-size:10px;color:var(--text-secondary);">${esc(p.createdAt)}</div>
+              <div style="font-size:12px;font-weight:800;font-family:var(--font-mono);">${esc(pt.id)}</div>
+              <div style="font-size:11px;color:var(--text-secondary);">${esc(pt.reason)}</div>
             </div>
-            <button class="hub-btn amber">Restore</button>
+            <button class="hub-btn amber restore-patch-btn" type="button">RESTORE</button>
           `;
-          row.querySelector('button').addEventListener('click', () => {
-            if (p.snapshot) {
-              state = p.snapshot;
+          row.querySelector('.restore-patch-btn').addEventListener('click', () => {
+            if (pt.snapshot) {
+              state = pt.snapshot;
               saveState();
               syncUIFromState();
               renderHub();
-              showToast('Restored from Patch');
+              showToast('Restored from Patch!');
             }
           });
-          el.patchList.appendChild(row);
+          el.patchesList.appendChild(row);
         });
-      }
 
-      function renderAlarmsList() {
-        el.alarmsList.innerHTML = '';
-        state.alarms.forEach(a => {
+        // 4. Sync & Cam inputs
+        document.getElementById('sync-room-input').value = state.settings.syncRoom;
+        document.getElementById('cam-wifi-start').value = state.settings.wifiStartUrl || '';
+        document.getElementById('cam-wifi-stop').value = state.settings.wifiStopUrl || '';
+
+        // 5. Alarms list
+        el.alarmsList.innerHTML = state.alarms.length ? '' : '<div style="font-size:12px;color:var(--text-muted);">No active alarms.</div>';
+        state.alarms.forEach(al => {
+          const d = new Date(al.triggerAt);
           const row = document.createElement('div');
           row.className = 'list-row';
           row.innerHTML = `
             <div>
-              <strong>${esc(a.label)}</strong>
-              <span style="font-family:var(--font-mono);color:#fbbf24;margin-left:8px;">${esc(a.display)}</span>
+              <div style="font-size:12px;font-weight:800;">${esc(al.label)}</div>
+              <div style="font-size:11px;color:#fbbf24;font-family:var(--font-mono);">${formatClock(d.getTime())}</div>
             </div>
-            <button class="hub-btn danger">✕</button>
+            <button class="hub-btn danger del-al-btn" type="button">✕</button>
           `;
-          row.querySelector('button').addEventListener('click', () => {
-            state.alarms = state.alarms.filter(x => x.id !== a.id);
+          row.querySelector('.del-al-btn').addEventListener('click', () => {
+            state.alarms = state.alarms.filter(x => x.id !== al.id);
             saveState();
-            renderAlarmsList();
+            renderHub();
           });
           el.alarmsList.appendChild(row);
         });
       }
 
-      // Alarm Ticker
-      let activeAlarmId = null;
-      setInterval(() => {
-        const now = new Date();
-        const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-        state.alarms.forEach(a => {
-          if (a.fired) return;
-          if ((a.type === 'time' && a.target === hhmm) || (a.type === 'countdown' && Date.now() >= a.targetEpoch)) {
-            a.fired = true;
-            activeAlarmId = a.id;
-            saveState();
-            el.alarmBannerText.textContent = `${a.label} (${a.display})`;
-            el.alarmBanner.classList.add('show');
-            playAlarmChime();
-          }
-        });
-      }, 1000);
-
-      /* -----------------------------------------------------------------------
-         10. SYNC UI FROM STATE
-      ----------------------------------------------------------------------- */
-      function syncUIFromState() {
-        const s = state.slate;
-        const st = state.settings;
-        const af = getActiveFile();
-
-        el.valDirector.textContent = s.director;
-        el.valProduction.textContent = s.production;
-        el.valScene.textContent = s.scene;
-        el.valTake.textContent = s.take;
-        el.valRoll.textContent = s.roll;
-        el.valCamera.textContent = s.camera;
-        el.valDate.textContent = s.date;
-        el.valFps.textContent = s.fps;
-        el.btnIntext.textContent = s.intext + ' ▾';
-        el.btnDaynight.textContent = s.daynight + ' ▾';
-        el.valCameraman.textContent = s.cameraman;
-        el.valProducer.textContent = s.producer;
-        el.valSoundMixer.textContent = s.soundMixer;
-        el.btnBounceDd.textContent = `BOUNCE: ${s.bounce} ▾`;
-
-        el.btnSoundToggle.textContent = st.soundOn ? 'SOUND: ON' : 'SOUND: OFF';
-        el.btnSoundToggle.className = 'status-badge sound-badge ' + (st.soundOn ? 'on' : 'off');
-
-        el.crewRow.classList.toggle('visible', !!st.showCrew);
-        el.chipCrewToggle.classList.toggle('crew-active', !!st.showCrew);
-        el.chipActiveFile.textContent = af.name;
-
-        el.chipCamConnect.className = 'util-chip' + (st.camArmed ? ' cam-armed' : '');
-        el.chipCamConnect.textContent = st.camArmed ? 'CAM: ARMED' : 'CAM: OFF';
-
-        document.getElementById('chk-show-crew').checked = !!st.showCrew;
-        document.getElementById('chk-sync-flash').checked = !!st.syncFlash;
-        document.getElementById('chk-auto-take').checked = !!st.autoTake;
-        document.getElementById('sync-room-input').value = st.syncRoom;
-        document.getElementById('wifi-start-url').value = st.wifiStartUrl || '';
-        document.getElementById('wifi-stop-url').value = st.wifiStopUrl || '';
-        el.clapSensSlider.value = st.clapSensitivity;
-        el.clapSensVal.textContent = st.clapSensitivity + '%';
-        document.getElementById('cam-hid-status').textContent =
-          `Bound Key: ${st.camKey} (Armed: ${st.camArmed ? 'ON' : 'OFF'})`;
-      }
-
-      /* -----------------------------------------------------------------------
-         11. EVENT LISTENERS
-      ----------------------------------------------------------------------- */
-      el.clapperBar.addEventListener('click', () => startClapRecording(false));
-      document.getElementById('btn-start').addEventListener('click', () => startClapRecording(false));
-      document.getElementById('btn-stop').addEventListener('click', () => stopAndLogRecording(false));
-      document.getElementById('btn-reset').addEventListener('click', () => resetSlateTimer(false));
-
-      document.getElementById('take-dec').addEventListener('click', (e) => {
-        e.stopPropagation();
-        state.slate.take = Math.max(1, (parseInt(state.slate.take, 10) || 1) - 1);
-        saveState();
-        syncUIFromState();
-        publishSyncEvent('STATE_UPDATE', { slate: state.slate });
-      });
-
-      document.getElementById('take-inc').addEventListener('click', (e) => {
-        e.stopPropagation();
-        state.slate.take = (parseInt(state.slate.take, 10) || 1) + 1;
-        saveState();
-        syncUIFromState();
-        publishSyncEvent('STATE_UPDATE', { slate: state.slate });
-      });
-
-      document.querySelectorAll('[data-dropdown]').forEach(node => {
-        node.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openDropdown(node.getAttribute('data-dropdown'), node);
-        });
-      });
-
-      document.querySelectorAll('[data-edit]').forEach(node => {
-        node.addEventListener('click', () => openEditModal(node.getAttribute('data-edit')));
-      });
-
-      el.ddBackdrop.addEventListener('click', closeDropdown);
-      document.getElementById('edit-modal-cancel').addEventListener('click', closeEditModal);
-      document.getElementById('edit-modal-save').addEventListener('click', saveEditModal);
-      el.editInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') saveEditModal();
-        if (e.key === 'Escape') closeEditModal();
-      });
-
-      el.btnSoundToggle.addEventListener('click', () => {
-        state.settings.soundOn = !state.settings.soundOn;
-        saveState();
-        syncUIFromState();
-        if (state.settings.soundOn) playClapSound();
-      });
-
-      el.chipCrewToggle.addEventListener('click', () => {
-        state.settings.showCrew = !state.settings.showCrew;
-        saveState();
-        syncUIFromState();
-      });
-
-      el.chipMicClap.addEventListener('click', toggleMicClap);
-
-      el.chipCamConnect.addEventListener('click', () => {
-        state.settings.camArmed = !state.settings.camArmed;
-        saveState();
-        syncUIFromState();
-        showToast(state.settings.camArmed ? 'Camera Trigger Armed' : 'Camera Trigger Off');
-      });
-
-      // HUB Navigation
-      function openHub(tabId) {
-        renderHub();
-        el.hubOverlay.classList.add('open');
-        if (tabId) {
-          document.querySelectorAll('.hub-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
-          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === tabId));
-        }
-      }
-
-      document.getElementById('btn-hub').addEventListener('click', () => openHub());
-      el.chipActiveFile.addEventListener('click', () => openHub('tab-files'));
-      el.chipSync.addEventListener('click', () => openHub('tab-sync'));
-      document.getElementById('hub-close').addEventListener('click', () => el.hubOverlay.classList.remove('open'));
-
-      document.querySelectorAll('.hub-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-          tab.classList.add('active');
-          document.getElementById(tab.dataset.tab).classList.add('active');
-        });
-      });
-
-      // Create Shoot File
+      // Create New Shoot Day File
       document.getElementById('btn-create-file').addEventListener('click', () => {
-        const inp = document.getElementById('new-file-name');
-        const name = inp.value.trim().toUpperCase();
+        const name = document.getElementById('new-file-name').value.trim().toUpperCase();
+        const date = document.getElementById('new-file-date').value.trim().toUpperCase() || state.slate.date;
         if (!name) return;
-        const newFile = {
-          id: 'file_' + Date.now(),
-          name,
-          date: state.slate.date,
-          logs: []
-        };
-        state.files.unshift(newFile);
-        state.activeFileId = newFile.id;
-        inp.value = '';
+        const nf = { id: 'file_' + Date.now(), name, date, logs: [] };
+        state.files.unshift(nf);
+        state.activeFileId = nf.id;
+        document.getElementById('new-file-name').value = '';
         saveState();
+        savePatchSnapshot(`Created File ${name}`);
         syncUIFromState();
         renderHub();
-        savePatchSnapshot('NewFile');
-        showToast('Created ' + name);
       });
 
-      // Export CSV / TXT / Copy
+      // Exports (CSV, TXT, Clipboard)
       function downloadFile(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -2793,65 +2522,66 @@
 
       document.getElementById('btn-export-csv').addEventListener('click', () => {
         const af = getActiveFile();
-        const header = 'Production,Director,File,Date,Scene,Take,Roll,Camera,FPS,Start,End,Duration,Crew\n';
+        const header = 'Production,Director,File,Date,Scene,Take,Roll,Camera,FPS,StartTime,EndTime,Duration,Crew\n';
         const rows = af.logs.map(l =>
-          [state.slate.production, state.slate.director, af.name, l.date || af.date, l.scene, l.take, l.roll, l.camera, l.fps, l.startTime, l.endTime, l.duration, l.crew]
-            .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')
+          [state.slate.production, state.slate.director, af.name, l.date || af.date, l.scene, l.take, l.roll, l.camera, l.fps, l.startTime, l.endTime, l.duration, `"${l.crew || ''}"`].join(',')
         ).join('\n');
         downloadFile(`${af.name.replace(/\s+/g, '_')}.csv`, header + rows, 'text/csv');
       });
 
       document.getElementById('btn-export-txt').addEventListener('click', () => {
         const af = getActiveFile();
-        let out = `BELIEVERS SLATE PRO — CAMERA REPORT\nProduction: ${state.slate.production} | Director: ${state.slate.director}\nFile: ${af.name} (${af.date})\n${'='.repeat(64)}\n`;
+        let txt = `PRODUCTION: ${state.slate.production} | DIRECTOR: ${state.slate.director}\nFILE: ${af.name} (${af.date})\n${'='.repeat(64)}\n`;
         af.logs.forEach(l => {
-          out += `[${l.date || af.date}] Sc ${l.scene} / Tk ${l.take} | Roll ${l.roll} | ${l.camera} (${l.fps}) | ${l.startTime} - ${l.endTime} | Dur: ${l.duration} | ${l.crew}\n`;
+          txt += `[${l.date || af.date}] Sc ${l.scene} / Tk ${l.take} | Roll ${l.roll} | ${l.camera} (${l.fps}fps) | ${l.startTime} -> ${l.endTime} | DUR: ${l.duration} | ${l.crew || ''}\n`;
         });
-        downloadFile(`${af.name.replace(/\s+/g, '_')}.txt`, out, 'text/plain');
+        downloadFile(`${af.name.replace(/\s+/g, '_')}.txt`, txt, 'text/plain');
       });
 
       document.getElementById('btn-copy-logs').addEventListener('click', () => {
         const af = getActiveFile();
-        const text = af.logs.map(l => `[${l.date || af.date}] Sc ${l.scene} Tk ${l.take} | ${l.camera} ${l.fps} | ${l.startTime}-${l.endTime} (${l.duration})`).join('\n') || 'No logs';
+        let txt = `${state.slate.production} — ${af.name} (${af.date})\n`;
+        af.logs.forEach(l => {
+          txt += `• [${l.date || af.date}] Sc ${l.scene} Tk ${l.take} | ${l.camera} @ ${l.fps}fps | ${l.startTime}-${l.endTime} (${l.duration})\n`;
+        });
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = txt;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showToast('Report Copied to Clipboard');
+        showToast('Shot Report Copied!');
       });
 
-      // Scene Prep
+      // Scene Prep Add
       document.getElementById('btn-add-prep').addEventListener('click', () => {
         const scene = document.getElementById('prep-scene').value.trim().toUpperCase();
         if (!scene) return;
-        state.scenePreps.unshift({
+        state.scenePrep.unshift({
           id: 'prep_' + Date.now(),
           scene,
-          bounce: document.getElementById('prep-bounce').value.trim().toUpperCase() || 'WHITE BOUNCE',
-          audio: document.getElementById('prep-audio').value.trim() || 'Sync Audio',
+          bounce: document.getElementById('prep-bounce').value,
+          audioCue: document.getElementById('prep-audio-cue').value.trim(),
           dialogue: document.getElementById('prep-dialogue').value.trim()
         });
         document.getElementById('prep-scene').value = '';
         document.getElementById('prep-dialogue').value = '';
         saveState();
         renderHub();
-        showToast('Added Scene ' + scene);
       });
 
-      // Patch Vault
-      document.getElementById('btn-save-ipad-backup').addEventListener('click', () => {
+      // Patch Vault Actions
+      document.getElementById('btn-create-patch').addEventListener('click', async () => {
+        await savePatchSnapshot('Manual User Snapshot');
+        renderHub();
+        showToast('Patch Saved to Vault');
+      });
+
+      document.getElementById('btn-export-vault').addEventListener('click', () => {
         downloadFile(`BELIEVERS_SLATE_BACKUP_${Date.now()}.json`, JSON.stringify(state, null, 2), 'application/json');
-        showToast('Saved JSON Backup to iPad Files');
       });
 
-      document.getElementById('btn-create-patch').addEventListener('click', () => {
-        savePatchSnapshot('Manual');
-        showToast('Manual Patch Saved');
-      });
-
-      document.getElementById('input-restore-json').addEventListener('change', (e) => {
+      document.getElementById('input-import-vault').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -2861,182 +2591,164 @@
             saveState();
             syncUIFromState();
             renderHub();
-            showToast('Backup Restored');
+            showToast('Backup Restored!');
           } catch (err) {
-            showToast('Invalid JSON File');
+            showToast('Invalid JSON backup file');
           }
         };
         reader.readAsText(file);
       });
 
-      // Live Sync Controls
+      // Sync Controls
       document.getElementById('btn-sync-reconnect').addEventListener('click', () => {
         state.settings.syncRoom = document.getElementById('sync-room-input').value.trim() || 'believers-slate-jaxson-jay';
         saveState();
         connectLiveSync();
-        showToast('Reconnected Live Sync');
       });
-
-      document.getElementById('btn-sync-ping').addEventListener('click', () => {
-        publishSyncEvent('PING', {});
-        showToast('Ping Sent');
+      document.getElementById('btn-sync-ping').addEventListener('click', () => broadcastSync('PING', {}));
+      document.getElementById('btn-sync-push').addEventListener('click', () => {
+        broadcastSync('STATE_UPDATE', { slate: state.slate });
+        showToast('Slate State Pushed');
       });
 
       // Cam Connect Controls
-      document.getElementById('btn-cam-arm').addEventListener('click', () => {
-        state.settings.camArmed = true;
+      document.getElementById('btn-cam-toggle').addEventListener('click', () => {
+        state.settings.camConnectEnabled = !state.settings.camConnectEnabled;
         saveState();
         syncUIFromState();
-        showToast('Camera Trigger Armed');
       });
-
-      document.getElementById('btn-cam-disarm').addEventListener('click', () => {
-        state.settings.camArmed = false;
-        saveState();
-        syncUIFromState();
-        showToast('Camera Trigger Off');
-      });
-
       document.getElementById('btn-cam-learn').addEventListener('click', () => {
-        learnButtonMode = true;
-        showToast('Press your Bluetooth shutter button now...');
+        learningHidKey = true;
+        document.getElementById('cam-connect-status').textContent = 'Press your Bluetooth shutter or wireless button now...';
+        showToast('Press Bluetooth button now...');
       });
-
-      document.getElementById('btn-ble-scan').addEventListener('click', async () => {
+      document.getElementById('btn-cam-ble').addEventListener('click', async () => {
         if (!navigator.bluetooth) {
-          showToast('Use iPad Bluetooth Settings for HID Shutter');
+          showToast('Use Bluetooth HID Shutter on iPad Safari');
           return;
         }
         try {
-          const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
-          showToast('Paired BLE: ' + (device.name || 'Slate Device'));
+          const dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
+          document.getElementById('cam-connect-status').textContent = `Paired BLE Device: ${dev.name || 'Wireless Trigger'}`;
+          state.settings.camConnectEnabled = true;
+          saveState();
+          syncUIFromState();
         } catch (e) {}
       });
-
-      document.getElementById('btn-save-wifi').addEventListener('click', () => {
-        state.settings.wifiStartUrl = document.getElementById('wifi-start-url').value.trim();
-        state.settings.wifiStopUrl = document.getElementById('wifi-stop-url').value.trim();
+      document.getElementById('btn-save-cam-urls').addEventListener('click', () => {
+        state.settings.wifiStartUrl = document.getElementById('cam-wifi-start').value.trim();
+        state.settings.wifiStopUrl = document.getElementById('cam-wifi-stop').value.trim();
         saveState();
-        showToast('Saved Wi-Fi Camera Hooks');
+        showToast('Wi-Fi Trigger URLs Saved');
       });
 
-      // Settings Checkboxes & Sensitivity
-      document.getElementById('chk-show-crew').addEventListener('change', (e) => {
-        state.settings.showCrew = e.target.checked;
+      // Settings & Alarms
+      document.getElementById('btn-toggle-crew-setting').addEventListener('click', () => {
+        state.settings.showCrew = !state.settings.showCrew;
+        saveState();
+        syncUIFromState();
+      });
+      document.getElementById('btn-toggle-flash-setting').addEventListener('click', () => {
+        state.settings.flashOn = !state.settings.flashOn;
         saveState();
         syncUIFromState();
       });
-
-      document.getElementById('chk-sync-flash').addEventListener('change', (e) => {
-        state.settings.syncFlash = e.target.checked;
-        saveState();
-      });
-
-      document.getElementById('chk-auto-take').addEventListener('change', (e) => {
-        state.settings.autoTake = e.target.checked;
-        saveState();
-      });
-
-      el.clapSensSlider.addEventListener('input', (e) => {
-        state.settings.clapSensitivity = parseInt(e.target.value, 10);
-        el.clapSensVal.textContent = state.settings.clapSensitivity + '%';
-        saveState();
-      });
-
-      document.getElementById('btn-sens-soft').addEventListener('click', () => {
-        state.settings.clapSensitivity = 75;
-        saveState();
-        syncUIFromState();
-        showToast('Soft + Loud Clap Sensitivity (75%)');
-      });
-
-      document.getElementById('btn-sens-med').addEventListener('click', () => {
-        state.settings.clapSensitivity = 55;
-        saveState();
-        syncUIFromState();
-        showToast('Balanced Clap Sensitivity (55%)');
-      });
-
-      document.getElementById('btn-sens-loud').addEventListener('click', () => {
-        state.settings.clapSensitivity = 35;
-        saveState();
-        syncUIFromState();
-        showToast('Loud Clap Only (35%)');
-      });
-
       document.getElementById('btn-force-refresh').addEventListener('click', () => {
         const cleanUrl = window.location.href.split('?')[0] + '?v=' + Date.now();
         window.location.replace(cleanUrl);
       });
 
-      // Alarms
+      el.clapSensSlider.addEventListener('input', () => {
+        state.settings.clapSensitivity = Number(el.clapSensSlider.value);
+        saveState();
+        syncUIFromState();
+      });
+      document.getElementById('btn-sens-max').addEventListener('click', () => {
+        state.settings.clapSensitivity = 98;
+        saveState();
+        syncUIFromState();
+        showToast('Max Soft Clap Sensitivity (98%)');
+      });
+      document.getElementById('btn-sens-soft').addEventListener('click', () => {
+        state.settings.clapSensitivity = 85;
+        saveState();
+        syncUIFromState();
+        showToast('High Clap Sensitivity (85%)');
+      });
+      document.getElementById('btn-sens-med').addEventListener('click', () => {
+        state.settings.clapSensitivity = 65;
+        saveState();
+        syncUIFromState();
+        showToast('Balanced Clap Sensitivity (65%)');
+      });
+      document.getElementById('btn-sens-loud').addEventListener('click', () => {
+        state.settings.clapSensitivity = 40;
+        saveState();
+        syncUIFromState();
+        showToast('Loud Clap Only (40%)');
+      });
+
       document.getElementById('btn-add-time-alarm').addEventListener('click', () => {
         const label = document.getElementById('alarm-label').value.trim() || 'Shoot Cue';
-        const time = document.getElementById('alarm-time').value;
-        if (!time) return;
-        state.alarms.push({ id: 'alm_' + Date.now(), type: 'time', label, target: time, display: time, fired: false });
+        const timeStr = document.getElementById('alarm-time').value;
+        if (!timeStr) return;
+        const [hh, mm] = timeStr.split(':').map(Number);
+        const target = new Date();
+        target.setHours(hh, mm, 0, 0);
+        if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
+        state.alarms.push({ id: 'al_' + Date.now(), label, triggerAt: target.getTime(), fired: false });
         saveState();
-        renderAlarmsList();
+        renderHub();
       });
 
-      document.querySelectorAll('[data-countdown]').forEach(btn => {
+      document.querySelectorAll('[data-cd]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const mins = parseInt(btn.dataset.countdown, 10);
+          const mins = Number(btn.dataset.cd);
           const label = document.getElementById('alarm-label').value.trim() || `${mins}m Timer`;
-          state.alarms.push({
-            id: 'alm_' + Date.now(),
-            type: 'countdown',
-            label,
-            targetEpoch: Date.now() + mins * 60000,
-            display: `+${mins} min`,
-            fired: false
-          });
+          state.alarms.push({ id: 'al_' + Date.now(), label, triggerAt: Date.now() + mins * 60000, fired: false });
           saveState();
-          renderAlarmsList();
+          renderHub();
         });
       });
 
-      document.getElementById('alarm-dismiss-btn').addEventListener('click', () => {
-        el.alarmBanner.classList.remove('show');
-      });
-
-      document.getElementById('alarm-snooze-btn').addEventListener('click', () => {
-        el.alarmBanner.classList.remove('show');
-        state.alarms.push({
-          id: 'alm_' + Date.now(),
-          type: 'countdown',
-          label: 'Snoozed Alarm',
-          targetEpoch: Date.now() + 5 * 60000,
-          display: '+5 min',
-          fired: false
+      let activeAlarmId = null;
+      setInterval(() => {
+        const now = Date.now();
+        state.alarms.forEach(al => {
+          if (!al.fired && now >= al.triggerAt) {
+            al.fired = true;
+            activeAlarmId = al.id;
+            saveState();
+            document.getElementById('alarm-banner-text').textContent = al.label;
+            document.getElementById('alarm-banner').classList.add('open');
+            playClapSound();
+          }
         });
+      }, 1000);
+
+      document.getElementById('btn-alarm-dismiss').addEventListener('click', () => {
+        document.getElementById('alarm-banner').classList.remove('open');
+        state.alarms = state.alarms.filter(x => x.id !== activeAlarmId);
         saveState();
-        renderAlarmsList();
+        renderHub();
+      });
+      document.getElementById('btn-alarm-snooze').addEventListener('click', () => {
+        document.getElementById('alarm-banner').classList.remove('open');
+        const al = state.alarms.find(x => x.id === activeAlarmId);
+        if (al) {
+          al.triggerAt = Date.now() + 5 * 60000;
+          al.fired = false;
+        }
+        saveState();
+        renderHub();
       });
 
-      // Global Keyboard / Bluetooth HID Listener
-      window.addEventListener('keydown', (e) => {
-        if (el.editBackdrop.classList.contains('open')) return;
-        if (learnButtonMode) {
-          e.preventDefault();
-          learnButtonMode = false;
-          state.settings.camKey = e.key;
-          state.settings.camArmed = true;
-          saveState();
-          syncUIFromState();
-          showToast('Bound Bluetooth Key: ' + e.key);
-          return;
-        }
-        if (state.settings.camArmed && (e.key === state.settings.camKey || e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          if (!isRecording) startClapRecording(false);
-          else stopAndLogRecording(false);
-        }
-      });
-
-      // Boot
+      /* -----------------------------------------------------------------------
+         12. INITIAL BOOT
+      ----------------------------------------------------------------------- */
       syncUIFromState();
       connectLiveSync();
+      requestAnimationFrame(tickLoop);
     })();
   </script>
 </body>
