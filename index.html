@@ -332,13 +332,15 @@
     .crew-cell {
       flex: 1;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: clamp(6px, 0.9vh, 10px) clamp(14px, 2vw, 24px);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      padding: clamp(11px, 1.7vh, 18px) clamp(14px, 2vw, 24px);
       border-right: 1px solid var(--hairline);
       cursor: pointer;
       min-width: 0;
+      transition: background 0.12s ease;
     }
     .crew-cell.hidden {
       display: none;
@@ -350,20 +352,23 @@
       background: rgba(255, 255, 255, 0.04);
     }
     .crew-role {
-      font-size: 10px;
+      font-size: clamp(11px, 1.15vw, 13px);
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--text-secondary);
+      letter-spacing: 0.13em;
+      color: var(--text-whitish-gray);
       text-transform: uppercase;
       flex-shrink: 0;
     }
     .crew-name {
-      font-size: clamp(12px, 1.4vw, 15px);
-      font-weight: 800;
-      color: var(--text-whitish-gray);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     /* =========================================================================
