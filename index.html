@@ -25,11 +25,11 @@
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & IPAD ROUNDED FRAME SYSTEM
+       1. DESIGN TOKENS & IPAD 2360x1640 (1180x820 CSS) EXACT-FIT SHELL
     ========================================================================= */
     :root {
       --bg-obsidian: #050608;
-      --bg-surface: #0a0c10;
+      --bg-surface: #090b0f;
       --bg-elevated: #11151d;
       --hairline: rgba(255, 255, 255, 0.09);
       --hairline-strong: rgba(255, 255, 255, 0.16);
@@ -43,7 +43,8 @@
       --accent-blue: #38bdf8;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --ipad-radius: clamp(20px, 3vw, 34px);
+      --ipad-radius: 18px;
+      --app-h: 100dvh;
     }
 
     * {
@@ -54,7 +55,7 @@
 
     html, body {
       width: 100%;
-      height: 100%;
+      height: var(--app-h);
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -62,36 +63,34 @@
       color: var(--text-primary);
       font-family: var(--font-sans);
       touch-action: manipulation;
+      overscroll-behavior: none;
     }
 
-    /* Outer iPad Rounded Frame & Bold Glowing Crimson Recording Border */
+    /* Locked Full-Screen iPad Frame (2360x1640 @2x = 1180x820 CSS px) */
     #app-shell {
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      bottom: 0;
       width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      height: var(--app-h);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: var(--bg-obsidian);
       border-radius: var(--ipad-radius);
-      border: 2px solid #161920;
+      border: 2px solid #14171f;
       overflow: hidden;
-      padding-top: max(env(safe-area-inset-top, 0px), 10px);
-      padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+      padding-top: env(safe-area-inset-top, 0px);
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: 0;
       transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
+    /* In Standalone Home Screen mode, flush outer radius matches physical iPad bezel */
     @media all and (display-mode: standalone) {
       #app-shell {
-        padding-top: max(env(safe-area-inset-top, 0px), 22px);
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
+        border-radius: 22px;
       }
     }
 
@@ -99,7 +98,7 @@
       border: 5px solid var(--accent-red);
       box-shadow:
         inset 0 0 28px rgba(239, 35, 60, 0.34),
-        0 0 24px rgba(239, 35, 60, 0.45);
+        0 0 22px rgba(239, 35, 60, 0.45);
     }
 
     /* 1-Frame Sync Flash Overlay */
@@ -118,20 +117,20 @@
     }
 
     /* =========================================================================
-       2. TOP FULL-WIDTH CLAPPER STRIPE BAR (WIDER, CRISP & TOGGLEABLE)
+       2. EXTRA-THICK, CRISP TOP CLAPPER STRIPE BAR (TOGGLEABLE IN SETTINGS)
     ========================================================================= */
     #clapper-bar {
       width: 100%;
-      height: clamp(54px, 7.6vh, 72px);
+      height: clamp(68px, 10.2vh, 94px);
       flex-shrink: 0;
       cursor: pointer;
       position: relative;
       background: repeating-linear-gradient(
-        -58deg,
+        -56deg,
         #ffffff 0px,
-        #ffffff 34px,
-        #050608 34px,
-        #050608 68px
+        #ffffff 42px,
+        #050608 42px,
+        #050608 84px
       );
       border-bottom: 2px solid #1e232e;
       transform-origin: left center;
@@ -145,7 +144,7 @@
     }
 
     /* =========================================================================
-       3. UPPER SLATE METADATA GRID (COMPACT & CLOSER TO TIMECODE)
+       3. UPPER SLATE METADATA GRID (PROPORTIONED FOR 1180x820 IPAD DISPLAY)
     ========================================================================= */
     #slate-upper {
       width: 100%;
@@ -172,8 +171,8 @@
     .credit-cell {
       display: flex;
       align-items: baseline;
-      gap: clamp(8px, 1.4vw, 16px);
-      padding: clamp(9px, 1.4vh, 15px) clamp(14px, 2.2vw, 24px);
+      gap: clamp(10px, 1.4vw, 16px);
+      padding: clamp(8px, 1.3vh, 13px) clamp(14px, 2vw, 24px);
       cursor: pointer;
       min-width: 0;
       transition: background 0.12s ease;
@@ -185,7 +184,7 @@
       background: rgba(255, 255, 255, 0.04);
     }
     .credit-label {
-      font-size: clamp(12px, 1.45vw, 16px);
+      font-size: clamp(12px, 1.35vw, 15px);
       font-weight: 800;
       letter-spacing: 0.11em;
       color: var(--text-whitish-gray);
@@ -193,7 +192,7 @@
       flex-shrink: 0;
     }
     .credit-value {
-      font-size: clamp(20px, 2.7vw, 32px);
+      font-size: clamp(20px, 2.5vw, 30px);
       font-weight: 900;
       letter-spacing: 0.03em;
       color: #ffffff;
@@ -202,12 +201,12 @@
       text-overflow: ellipsis;
     }
 
-    /* Row 2: SCENE | TAKE | ROLL (EXTRA LARGE NUMBERS) */
+    /* Row 2: SCENE | TAKE | ROLL (EXTRA LARGE HERO NUMBERS) */
     .row-primary {
       grid-template-columns: 1.05fr 1fr 1.05fr;
     }
     .slate-cell {
-      padding: clamp(8px, 1.2vh, 14px) clamp(14px, 2.2vw, 24px);
+      padding: clamp(7px, 1.1vh, 12px) clamp(14px, 2vw, 24px);
       border-right: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
@@ -230,7 +229,7 @@
       gap: 6px;
     }
     .cell-label {
-      font-size: clamp(10px, 1.1vw, 12px);
+      font-size: clamp(10px, 1.05vw, 12px);
       font-weight: 800;
       letter-spacing: 0.14em;
       color: var(--text-secondary);
@@ -249,7 +248,7 @@
       margin-top: 2px;
     }
     .cell-hero-val {
-      font-size: clamp(36px, 5.2vw, 62px);
+      font-size: clamp(34px, 4.8vw, 58px);
       font-weight: 900;
       line-height: 1.02;
       letter-spacing: -0.02em;
@@ -265,9 +264,9 @@
       flex-shrink: 0;
     }
     .step-btn {
-      width: clamp(32px, 3.6vw, 40px);
-      height: clamp(32px, 3.6vw, 40px);
-      border-radius: 9px;
+      width: clamp(32px, 3.4vw, 38px);
+      height: clamp(32px, 3.4vw, 38px);
+      border-radius: 8px;
       border: 1px solid var(--hairline-strong);
       background: var(--bg-elevated);
       color: #ffffff;
@@ -292,10 +291,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .tech-val {
-      font-size: clamp(15px, 1.9vw, 22px);
+      font-size: clamp(15px, 1.8vw, 21px);
       font-weight: 800;
       color: #ffffff;
       white-space: nowrap;
@@ -320,23 +319,29 @@
       background: #1a202c;
     }
 
-    /* Row 4: OPTIONAL CREW ROW (CAMERAMAN | PRODUCER | SOUND) */
+    /* Row 4: DYNAMIC INDIVIDUAL CREW ROW (CAMERAMAN | PRODUCER | SOUND) */
     .row-crew {
-      grid-template-columns: 1fr 1fr 1fr;
+      display: flex;
+      width: 100%;
       background: #07090d;
+      border-bottom: none;
     }
     .row-crew.hidden {
       display: none;
     }
     .crew-cell {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: clamp(7px, 1vh, 10px) clamp(14px, 2.2vw, 24px);
+      padding: clamp(6px, 0.9vh, 10px) clamp(14px, 2vw, 24px);
       border-right: 1px solid var(--hairline);
       cursor: pointer;
       min-width: 0;
+    }
+    .crew-cell.hidden {
+      display: none;
     }
     .crew-cell:last-child {
       border-right: none;
@@ -353,7 +358,7 @@
       flex-shrink: 0;
     }
     .crew-name {
-      font-size: clamp(12px, 1.45vw, 16px);
+      font-size: clamp(12px, 1.4vw, 15px);
       font-weight: 800;
       color: var(--text-whitish-gray);
       white-space: nowrap;
@@ -362,7 +367,7 @@
     }
 
     /* =========================================================================
-       4. CENTER OLED TIMECODE STAGE (PULLED UP CLOSER TO METADATA)
+       4. CENTER OLED TIMECODE STAGE
     ========================================================================= */
     #timecode-stage {
       flex: 1;
@@ -370,14 +375,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(6px, 1.4vh, 16px) 16px;
-      background: radial-gradient(circle at 50% 45%, #0c1018 0%, #050608 75%);
+      padding: clamp(6px, 1.2vh, 14px) 16px;
+      background: radial-gradient(circle at 50% 48%, #0c1018 0%, #050608 75%);
       min-height: 0;
     }
 
     #timecode-readout {
       font-family: var(--font-mono);
-      font-size: clamp(44px, 9.2vw, 114px);
+      font-size: clamp(44px, 9vw, 112px);
       font-weight: 800;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -393,7 +398,7 @@
 
     #timecode-sub {
       font-family: var(--font-mono);
-      font-size: clamp(10px, 1.15vw, 12px);
+      font-size: clamp(10px, 1.1vw, 12px);
       letter-spacing: 0.34em;
       color: var(--text-muted);
       margin-top: clamp(4px, 0.8vh, 8px);
@@ -406,7 +411,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-top: clamp(10px, 1.6vh, 18px);
+      margin-top: clamp(10px, 1.5vh, 16px);
     }
 
     .status-pill {
@@ -414,8 +419,8 @@
       align-items: center;
       gap: 7px;
       padding: 6px 13px;
-      border-radius: 9px;
-      font-size: clamp(11px, 1.15vw, 12px);
+      border-radius: 8px;
+      font-size: clamp(11px, 1.1vw, 12px);
       font-weight: 800;
       letter-spacing: 0.08em;
       border: 1px solid var(--hairline-strong);
@@ -447,7 +452,7 @@
     }
 
     /* =========================================================================
-       5. LOWER UTILITY BAR & IPAD-SAFE 4-BUTTON DECK
+       5. LOWER UTILITY STRIP & PREMIUM FLUSH EDGE-TO-EDGE ACTION DECK
     ========================================================================= */
     #bottom-dock {
       width: 100%;
@@ -462,7 +467,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 8px clamp(12px, 2vw, 22px);
+      padding: 7px clamp(12px, 1.8vw, 20px);
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -511,65 +516,67 @@
       background: currentColor;
     }
 
-    /* 4-Button Transport Deck — Fits iPad Portrait & Landscape Perfectly */
+    /* Premium Seamless Flush 4-Button Transport Deck (Original Slate Look) */
     #action-deck {
       display: grid;
-      grid-template-columns: 1.35fr 1.25fr 0.75fr 0.85fr;
+      grid-template-columns: 1.45fr 1.25fr 0.72fr 0.88fr;
       width: 100%;
-      padding: 8px clamp(10px, 1.8vw, 18px) 6px;
-      gap: clamp(8px, 1.2vw, 12px);
+      padding: 0;
+      gap: 0;
+      background: #050608;
     }
 
     .deck-btn {
-      height: clamp(48px, 6.4vh, 58px);
-      border-radius: 12px;
-      border: 1px solid var(--hairline-strong);
+      min-height: clamp(54px, 7.2vh, 68px);
+      padding: 0 10px env(safe-area-inset-bottom, 0px);
+      border: none;
+      border-right: 1px solid var(--hairline);
+      border-radius: 0;
       font-family: var(--font-sans);
-      font-size: clamp(12px, 1.4vw, 15px);
+      font-size: clamp(13px, 1.35vw, 15px);
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       cursor: pointer;
-      padding: 0 8px;
       white-space: nowrap;
-      transition: transform 0.1s ease, filter 0.12s ease;
+      transition: filter 0.12s ease, background-color 0.12s ease;
+    }
+    .deck-btn:last-child {
+      border-right: none;
     }
     .deck-btn:active {
-      transform: scale(0.97);
+      filter: brightness(1.35);
     }
     .btn-start {
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.24) 0%, rgba(20, 83, 45, 0.34) 100%);
-      border-color: rgba(34, 197, 94, 0.5);
-      color: #4ade80;
+      background: #0a2013;
+      color: #22c55e;
     }
     .btn-stop {
-      background: linear-gradient(180deg, rgba(239, 35, 60, 0.24) 0%, rgba(127, 29, 29, 0.34) 100%);
-      border-color: rgba(239, 35, 60, 0.5);
-      color: #fb7185;
+      background: #230c10;
+      color: #ef233c;
     }
     .btn-reset {
-      background: var(--bg-elevated);
-      color: var(--text-whitish-gray);
+      background: #07090d;
+      color: #e2e8f0;
     }
     .btn-hub {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(120, 53, 15, 0.3) 100%);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
+      background: #1b1407;
+      color: #f59e0b;
     }
 
     /* =========================================================================
-       6. INLINE DROPDOWN POPOVER (TAP ANY SLATE FIELD TO PICK FROM LIST)
+       6. INLINE DROPDOWN POPOVER (TAP ANY SLATE FIELD OR CREW CHECKLIST)
     ========================================================================= */
     #inline-popover {
       position: fixed;
       z-index: 3000;
-      min-width: 210px;
-      max-width: 300px;
-      max-height: 310px;
+      min-width: 220px;
+      max-width: 310px;
+      max-height: 330px;
       overflow-y: auto;
       background: #10141d;
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -611,6 +618,18 @@
     .pop-item.selected {
       background: rgba(56, 189, 248, 0.18);
       color: #7dd3fc;
+    }
+    .pop-toggle-pill {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+    .pop-toggle-pill.on {
+      background: rgba(34, 197, 94, 0.22);
+      color: #4ade80;
     }
     .pop-custom-row {
       display: flex;
@@ -859,7 +878,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Responsive Mobile/Portrait Tweaks */
+    /* Portrait / Narrow Screen Adaptations */
     @media (max-width: 720px) {
       .row-credits {
         grid-template-columns: 1fr;
@@ -879,7 +898,7 @@
         border-bottom: 1px solid var(--hairline);
       }
       .row-crew {
-        grid-template-columns: 1fr;
+        flex-direction: column;
       }
       .crew-cell {
         border-right: none;
@@ -891,6 +910,9 @@
       #action-deck {
         grid-template-columns: 1fr 1fr;
       }
+      .deck-btn {
+        border-bottom: 1px solid var(--hairline);
+      }
     }
   </style>
 </head>
@@ -899,7 +921,7 @@
   <div id="toast"></div>
 
   <div id="app-shell">
-    <!-- 1. WIDER, CRISP & TOGGLEABLE TOP CLAPPER STRIPE BAR -->
+    <!-- 1. EXTRA-THICK, CRISP TOP CLAPPER STRIPE BAR -->
     <div id="clapper-bar" title="Tap to Clap &amp; Start Recording"></div>
 
     <!-- 2. UPPER METADATA GRID -->
@@ -998,17 +1020,17 @@
         </div>
       </div>
 
-      <!-- Row 4: OPTIONAL CREW ROW (CAMERAMAN | PRODUCER | SOUND) -->
+      <!-- Row 4: INDIVIDUAL TOGGLEABLE CREW ROW (CAMERAMAN | PRODUCER | SOUND) -->
       <div class="slate-row row-crew hidden" id="row-crew">
-        <div class="crew-cell" data-field="cameraman">
+        <div class="crew-cell" id="crew-cell-cameraman" data-field="cameraman">
           <span class="crew-role">CAMERAMAN</span>
           <span class="crew-name" id="val-cameraman">DOP UNIT A ▾</span>
         </div>
-        <div class="crew-cell" data-field="producer">
+        <div class="crew-cell" id="crew-cell-producer" data-field="producer">
           <span class="crew-role">PRODUCER</span>
           <span class="crew-name" id="val-producer">BELIEVERS PROD ▾</span>
         </div>
-        <div class="crew-cell" data-field="sound">
+        <div class="crew-cell" id="crew-cell-sound" data-field="sound">
           <span class="crew-role">SOUND</span>
           <span class="crew-name" id="val-sound">BOOM / MIXER ▾</span>
         </div>
@@ -1036,7 +1058,7 @@
       </div>
     </main>
 
-    <!-- 4. LOWER UTILITY STRIP & 4-BUTTON DECK -->
+    <!-- 4. LOWER UTILITY STRIP & PREMIUM FLUSH 4-BUTTON DECK -->
     <footer id="bottom-dock">
       <div id="utility-strip">
         <div class="util-group">
@@ -1050,7 +1072,7 @@
           </button>
 
           <button class="util-chip" id="chip-crew-toggle" type="button">
-            CREW: OFF ▾
+            CREW (0/3) ▾
           </button>
         </div>
 
@@ -1258,10 +1280,16 @@
           </div>
 
           <div class="hub-card">
-            <h4>Crew Visibility &amp; Slate Preferences</h4>
+            <h4>Individual Crew Field Visibility (Show / Hide Separately)</h4>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <button class="hub-btn" id="btn-toggle-cam-field" type="button">CAMERAMAN: OFF</button>
+              <button class="hub-btn" id="btn-toggle-prod-field" type="button">PRODUCER: OFF</button>
+              <button class="hub-btn" id="btn-toggle-snd-field" type="button">SOUND: OFF</button>
+            </div>
+
+            <h4>Slate Display &amp; Backup Preferences</h4>
             <div class="btn-row" style="margin-bottom:10px;">
               <button class="hub-btn primary" id="btn-toggle-clapper-setting" type="button">Top Clapper Bar: VISIBLE</button>
-              <button class="hub-btn" id="btn-toggle-crew-setting" type="button">Crew Row: HIDDEN</button>
               <button class="hub-btn" id="btn-toggle-flash-setting" type="button">1-Frame Sync Flash: ON</button>
               <button class="hub-btn amber" id="btn-force-refresh" type="button">Force Refresh App</button>
             </div>
@@ -1286,9 +1314,23 @@
       'use strict';
 
       /* -----------------------------------------------------------------------
+         0. EXACT IPAD 2360x1640 VIEWPORT LOCK (SAFARI + STANDALONE PWA)
+      ----------------------------------------------------------------------- */
+      function syncViewportHeight() {
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+      }
+      syncViewportHeight();
+      window.addEventListener('resize', syncViewportHeight);
+      window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 120));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportHeight);
+      }
+
+      /* -----------------------------------------------------------------------
          1. STATE & PERSISTENCE (WITH ALWAYS-ON REOPEN DEFAULTS)
       ----------------------------------------------------------------------- */
-      const STORAGE_KEY = 'BELIEVERS_SLATE_PRO_STATE_V5';
+      const STORAGE_KEY = 'BELIEVERS_SLATE_PRO_STATE_V6';
       const DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
 
       const defaultState = {
@@ -1317,7 +1359,9 @@
           soundOn: true,
           flashOn: true,
           showClapper: true,
-          showCrew: false,
+          showCameraman: false,
+          showProducer: false,
+          showSound: false,
           clapSensitivity: 85,
           syncRoom: 'believers-slate-jaxson-jay',
           camConnectEnabled: false,
@@ -1337,7 +1381,7 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('BELIEVERS_SLATE_PRO_STATE_V5');
           if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
           const mergedSettings = {
@@ -1396,6 +1440,9 @@
         pillIntExt: document.getElementById('pill-intext'),
         pillDayNight: document.getElementById('pill-daynight'),
         rowCrew: document.getElementById('row-crew'),
+        crewCellCam: document.getElementById('crew-cell-cameraman'),
+        crewCellProd: document.getElementById('crew-cell-producer'),
+        crewCellSnd: document.getElementById('crew-cell-sound'),
         valCameraman: document.getElementById('val-cameraman'),
         valProducer: document.getElementById('val-producer'),
         valSound: document.getElementById('val-sound'),
@@ -1446,7 +1493,6 @@
       let clapAudioPool = [];
       let clapPoolIdx = 0;
 
-      // Pre-render 16-bit PCM WAV data URL so iPad Home Screen PWA plays full 'TAK!' with zero clipping
       function initClapWavPool() {
         if (clapWavUrl) return;
         try {
@@ -1707,9 +1753,9 @@
         const duration = formatTimecode(totalMs, state.slate.fps);
 
         const crewParts = [];
-        if (state.slate.cameraman) crewParts.push(`CAM:${state.slate.cameraman}`);
-        if (state.slate.producer) crewParts.push(`PROD:${state.slate.producer}`);
-        if (state.slate.sound) crewParts.push(`SND:${state.slate.sound}`);
+        if (state.settings.showCameraman && state.slate.cameraman) crewParts.push(`CAM:${state.slate.cameraman}`);
+        if (state.settings.showProducer && state.slate.producer) crewParts.push(`PROD:${state.slate.producer}`);
+        if (state.settings.showSound && state.slate.sound) crewParts.push(`SND:${state.slate.sound}`);
 
         const entry = {
           id: 'log_' + endEpoch,
@@ -1781,7 +1827,6 @@
           micStream.getTracks().forEach(t => t.stop());
           micStream = null;
         }
-        // Strictly audio-only (video: false) with voiceProcessing off so iPad PWA never throttles
         micStream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: false,
@@ -1796,7 +1841,6 @@
 
         micSource = ctx.createMediaStreamSource(micStream);
 
-        // High-frequency clap snap filter (1.8 kHz – 5 kHz) + 4.5x pre-gain for soft claps
         const hp = ctx.createBiquadFilter();
         hp.type = 'highpass';
         hp.frequency.value = 1400;
@@ -1845,7 +1889,6 @@
           const now = performance.now();
           if (now < clapMuteUntil) return;
 
-          // Map sensitivity 20..100 -> threshold 0.42 down to 0.025 (98% catches soft claps easily)
           const sens = Number(state.settings.clapSensitivity) || 85;
           const threshold = Math.max(0.022, 0.48 * Math.pow(1 - sens / 104, 1.55));
           const crestRatio = peak / Math.max(0.004, baselineNoise);
@@ -1858,7 +1901,6 @@
           }
         }, 16);
 
-        // Watchdog auto-reconnects mic if iPad PWA suspends audio track after backgrounding
         micWatchdogTimer = setInterval(async () => {
           if (!micActive) return;
           const track = micStream && micStream.getAudioTracks()[0];
@@ -1965,7 +2007,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         7. INLINE DROPDOWN POPOVER SYSTEM FOR EVERY FIELD
+         7. INLINE DROPDOWN POPOVER (FIELDS + INDIVIDUAL CREW TOGGLE CHECKLIST)
       ----------------------------------------------------------------------- */
       const FIELD_OPTIONS = {
         director: ['JAXSON_JAY', 'GUEST DIRECTOR', '2ND UNIT DIR'],
@@ -1992,6 +2034,51 @@
 
       function closePopover() {
         el.popover.classList.remove('open');
+      }
+
+      function positionPopover(anchorEl) {
+        const rect = anchorEl.getBoundingClientRect();
+        el.popover.classList.add('open');
+        const popRect = el.popover.getBoundingClientRect();
+        let left = Math.min(window.innerWidth - popRect.width - 12, Math.max(12, rect.left));
+        let top = rect.bottom + 6;
+        if (top + popRect.height > window.innerHeight - 12) {
+          top = Math.max(12, rect.top - popRect.height - 6);
+        }
+        el.popover.style.left = `${left}px`;
+        el.popover.style.top = `${top}px`;
+      }
+
+      function openCrewTogglePopover(anchorEl) {
+        el.popover.innerHTML = '';
+        const hdr = document.createElement('div');
+        hdr.className = 'pop-header';
+        hdr.textContent = 'SHOW / HIDE CREW FIELDS';
+        el.popover.appendChild(hdr);
+
+        const items = [
+          { key: 'showCameraman', label: 'CAMERAMAN' },
+          { key: 'showProducer', label: 'PRODUCER' },
+          { key: 'showSound', label: 'SOUND' }
+        ];
+
+        items.forEach(item => {
+          const isOn = !!state.settings[item.key];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pop-item' + (isOn ? ' selected' : '');
+          btn.innerHTML = `<span>${item.label}</span><span class="pop-toggle-pill ${isOn ? 'on' : ''}">${isOn ? 'ON' : 'OFF'}</span>`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.settings[item.key] = !state.settings[item.key];
+            saveState();
+            syncUIFromState();
+            openCrewTogglePopover(anchorEl);
+          });
+          el.popover.appendChild(btn);
+        });
+
+        positionPopover(anchorEl);
       }
 
       function openFieldPopover(field, anchorEl) {
@@ -2040,16 +2127,7 @@
           el.popover.appendChild(customRow);
         }
 
-        const rect = anchorEl.getBoundingClientRect();
-        el.popover.classList.add('open');
-        const popRect = el.popover.getBoundingClientRect();
-        let left = Math.min(window.innerWidth - popRect.width - 12, Math.max(12, rect.left));
-        let top = rect.bottom + 6;
-        if (top + popRect.height > window.innerHeight - 12) {
-          top = Math.max(12, rect.top - popRect.height - 6);
-        }
-        el.popover.style.left = `${left}px`;
-        el.popover.style.top = `${top}px`;
+        positionPopover(anchorEl);
       }
 
       function applyFieldSelection(field, val) {
@@ -2121,11 +2199,39 @@
         el.valProducer.textContent = `${state.slate.producer} ▾`;
         el.valSound.textContent = `${state.slate.sound} ▾`;
 
-        // Crew Row & Top Clapper Bar visibility
+        // Top Clapper Bar visibility
         el.clapperBar.classList.toggle('hidden', state.settings.showClapper === false);
-        el.rowCrew.classList.toggle('hidden', !state.settings.showCrew);
-        el.chipCrew.textContent = state.settings.showCrew ? 'CREW: ON ▴' : 'CREW: OFF ▾';
-        el.chipCrew.classList.toggle('active-blue', state.settings.showCrew);
+
+        // Individual Crew fields visibility
+        const showCam = !!state.settings.showCameraman;
+        const showProd = !!state.settings.showProducer;
+        const showSnd = !!state.settings.showSound;
+        const activeCrewCount = (showCam ? 1 : 0) + (showProd ? 1 : 0) + (showSnd ? 1 : 0);
+
+        el.crewCellCam.classList.toggle('hidden', !showCam);
+        el.crewCellProd.classList.toggle('hidden', !showProd);
+        el.crewCellSnd.classList.toggle('hidden', !showSnd);
+        el.rowCrew.classList.toggle('hidden', activeCrewCount === 0);
+
+        el.chipCrew.textContent = activeCrewCount > 0 ? `CREW (${activeCrewCount}/3) ▾` : 'CREW: OFF ▾';
+        el.chipCrew.classList.toggle('active-blue', activeCrewCount > 0);
+
+        // Settings buttons for individual crew fields
+        const btnCamF = document.getElementById('btn-toggle-cam-field');
+        const btnProdF = document.getElementById('btn-toggle-prod-field');
+        const btnSndF = document.getElementById('btn-toggle-snd-field');
+        if (btnCamF) {
+          btnCamF.textContent = `CAMERAMAN: ${showCam ? 'ON' : 'OFF'}`;
+          btnCamF.classList.toggle('primary', showCam);
+        }
+        if (btnProdF) {
+          btnProdF.textContent = `PRODUCER: ${showProd ? 'ON' : 'OFF'}`;
+          btnProdF.classList.toggle('primary', showProd);
+        }
+        if (btnSndF) {
+          btnSndF.textContent = `SOUND: ${showSnd ? 'ON' : 'OFF'}`;
+          btnSndF.classList.toggle('primary', showSnd);
+        }
 
         // Sound pill
         el.pillSound.textContent = state.settings.soundOn ? 'SOUND: ON' : 'SOUND: OFF';
@@ -2153,8 +2259,6 @@
         // Settings buttons
         const btnClapSet = document.getElementById('btn-toggle-clapper-setting');
         if (btnClapSet) btnClapSet.textContent = `Top Clapper Bar: ${state.settings.showClapper !== false ? 'VISIBLE' : 'HIDDEN'}`;
-        const btnCrewSet = document.getElementById('btn-toggle-crew-setting');
-        if (btnCrewSet) btnCrewSet.textContent = `Crew Row: ${state.settings.showCrew ? 'VISIBLE' : 'HIDDEN'}`;
         const btnFlashSet = document.getElementById('btn-toggle-flash-setting');
         if (btnFlashSet) btnFlashSet.textContent = `1-Frame Sync Flash: ${state.settings.flashOn ? 'ON' : 'OFF'}`;
         const btnCamTog = document.getElementById('btn-cam-toggle');
@@ -2218,7 +2322,6 @@
           el.logsTbody.appendChild(tr);
         });
 
-        // Prep shots
         el.prepList.innerHTML = '';
         state.prepShots.forEach(p => {
           const row = document.createElement('div');
@@ -2293,17 +2396,16 @@
         openFieldPopover('sens', el.chipSens);
       });
 
+      el.chipCrew.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openCrewTogglePopover(el.chipCrew);
+      });
+
       el.pillSound.addEventListener('click', () => {
         state.settings.soundOn = !state.settings.soundOn;
         saveState();
         syncUIFromState();
         if (state.settings.soundOn) playClapSound();
-      });
-
-      el.chipCrew.addEventListener('click', () => {
-        state.settings.showCrew = !state.settings.showCrew;
-        saveState();
-        syncUIFromState();
       });
 
       el.chipMic.addEventListener('click', toggleMicClap);
@@ -2474,17 +2576,29 @@
         });
       });
 
+      // Individual Crew toggles inside HUB Settings
+      document.getElementById('btn-toggle-cam-field').addEventListener('click', () => {
+        state.settings.showCameraman = !state.settings.showCameraman;
+        saveState();
+        syncUIFromState();
+      });
+      document.getElementById('btn-toggle-prod-field').addEventListener('click', () => {
+        state.settings.showProducer = !state.settings.showProducer;
+        saveState();
+        syncUIFromState();
+      });
+      document.getElementById('btn-toggle-snd-field').addEventListener('click', () => {
+        state.settings.showSound = !state.settings.showSound;
+        saveState();
+        syncUIFromState();
+      });
+
       // Settings & Alarms
       document.getElementById('btn-toggle-clapper-setting').addEventListener('click', () => {
         state.settings.showClapper = state.settings.showClapper === false ? true : false;
         saveState();
         syncUIFromState();
         showToast(state.settings.showClapper ? 'Top Clapper Bar: VISIBLE' : 'Top Clapper Bar: HIDDEN');
-      });
-      document.getElementById('btn-toggle-crew-setting').addEventListener('click', () => {
-        state.settings.showCrew = !state.settings.showCrew;
-        saveState();
-        syncUIFromState();
       });
       document.getElementById('btn-toggle-flash-setting').addEventListener('click', () => {
         state.settings.flashOn = !state.settings.flashOn;
